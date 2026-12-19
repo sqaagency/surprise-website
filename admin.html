@@ -49,6 +49,30 @@ img.thumb{width:132px;height:132px;object-fit:cover;border-radius:12px;border:1p
 .stats{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 .stats .big{font-size:26px;font-weight:700;color:var(--rose)}
 a{text-decoration:none}
+
+/* ===== Video look: pink scheme, one italic serif font ===== */
+:root{--plum:#4a1030;--plum2:#701a45;--rose:#e91e63;--rose2:#ff5c8a;--ink:#3d1226;
+ --muted:#8a5a70;--line:#f6cddc;--shadow:0 18px 45px rgba(112,26,69,.16)}
+body{background:radial-gradient(900px 500px at 15% -5%,#ffd6e4 0,transparent 60%),
+ radial-gradient(800px 500px at 95% 10%,#ffe9d6 0,transparent 55%),
+ linear-gradient(180deg,#fff5f8,#fff 55%,#fff5f8);color:var(--ink);font-size:15px}
+body::before{display:none}
+*{font-family:Georgia,'Times New Roman',serif!important;font-style:italic!important}
+h1{font-size:34px;font-weight:700;color:var(--plum)}
+h2,.title{font-weight:700;color:var(--plum)}
+.eyebrow{color:var(--rose);letter-spacing:.09em}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}
+.card.evt{border-left:4px solid var(--rose)}
+button{background:linear-gradient(135deg,var(--rose),var(--rose2));color:#fff;border-radius:15px;font-weight:700;font-size:15px}
+.btn-ghost{background:#fff;border:1.5px solid var(--line);color:var(--plum2)}
+.btn-danger{background:#fff;border:1.5px solid #f0c4c4;color:#b00020}
+.btn-green{background:#25d366;color:#fff}
+button.tab{background:#fff;border:1.5px solid var(--line);color:var(--plum2)}
+button.tab.on{background:linear-gradient(135deg,var(--rose),var(--rose2));border-color:var(--rose);color:#fff}
+input,select{background:#fffafd;border:1.5px solid var(--line);border-radius:13px;font-size:15px}
+pre{background:#fff8fa;border:1px solid var(--line)}
+.label{color:var(--plum2)}
+.stats .big{color:var(--rose);font-size:30px}
 </style></head>
 <body><div class="wrap">
 <p class="eyebrow">SQA Agency</p>
