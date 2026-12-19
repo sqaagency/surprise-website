@@ -701,11 +701,11 @@ body[data-frame="gold"] .polaroid,body[data-frame="gold"] .slideshow,body[data-f
   </section>
 
 
-  <section class="daily-wrap"><div class="quote-card">
+  <section class="daily-wrap" id="dailyWrap"><div class="quote-card">
     <h2>Daily love quote</h2><p id="dailyQuote"></p>
   </div></section>
 
-  <section class="together-wrap"><div class="together-card">
+  <section class="together-wrap" id="togetherWrap"><div class="together-card">
     <h2>Together counter</h2>
     <div class="grid2">
       <div class="field"><label for="togetherNames">Names</label><input id="togetherNames" maxlength="70" placeholder="You &amp; me"></div>
@@ -966,6 +966,97 @@ var cfg={
   puzzle:true,togetherSince:"",secretHash:"",giftBox:true,fireworks:true,dailyQuote:true
 };
 var letterDirty=false,wishesDirty=false,uploadedSongUrl=null,isPreview=false;
+/* ---------- admin site settings (surprise_settings table) ---------- */
+var SITE={features:{},defaults:{},puzzlePic:""};
+function feat(k){return !SITE.features||SITE.features[k]!==false}
+function validPic(src){return typeof src==="string"&&src.length<=900000&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(src)}
+function hideEl(el,off){if(el)el.classList.toggle("hidden",!!off)}
+function hideField(id,off){var el=$(id);if(el)hideEl(el.closest(".field")||el,off)}
+function applySiteSettings(){
+  var d=SITE.defaults||{};
+  if(d.theme)cfg.theme=d.theme;
+  if(d.effect)cfg.effect=d.effect;
+  if(d.frame)cfg.frame=d.frame;
+  if(d.melodyChoice&&MELODIES[d.melodyChoice])cfg.melodyChoice=d.melodyChoice;
+  if(d.occasion&&PRESETS[d.occasion]&&feat("occ_"+d.occasion))cfg.occ=d.occasion;
+  if(!feat("themes"))cfg.theme="pink";
+  if(!feat("effects"))cfg.effect="none";
+  if(!feat("frames"))cfg.frame="none";
+  if(!feat("stickers"))cfg.stickers=[];
+  if(!feat("music"))cfg.melody=false;
+  if(!feat("loveMeter"))cfg.loveMeter=false;
+  if(!feat("puzzle"))cfg.puzzle=false;
+  if(!feat("giftBox"))cfg.giftBox=false;
+  if(!feat("fireworks"))cfg.fireworks=false;
+  if(!feat("dailyQuote"))cfg.dailyQuote=false;
+  applyTheme(cfg.theme);applyEffect(cfg.effect);applyFrame(cfg.frame);
+  hideEl($("loveCounter"),!feat("loveCounter"));
+  hideEl($("storyCounter"),!feat("storyCounter"));
+  hideEl($("dailyWrap"),!feat("dailyQuote"));
+  hideEl($("togetherWrap"),!feat("togetherCounter"));
+  hideEl($("customMsg"),!feat("customMessage"));
+  document.querySelectorAll(".occ").forEach(function(b){
+    hideEl(b,!feat("occ_"+b.dataset.occ))});
+  if(!feat("occ_"+cfg.occ)){
+    var first=["proposal","confession","date","sorry","anniversary","birthday"]
+      .filter(function(o){return feat("occ_"+o)})[0];
+    if(first)cfg.occ=first;
+  }
+  hideField("themeChips",!feat("themes"));
+  hideField("effectChips",!feat("effects"));
+  hideField("frameChips",!feat("frames"));
+  hideField("stickerChips",!feat("stickers"));
+  hideField("fScratch",!feat("scratch"));
+  hideField("promiseList",!feat("promises"));
+  hideField("timelineList",!feat("timeline"));
+  hideEl($("meterToggle").closest(".toggle-row"),!feat("loveMeter"));
+  hideEl($("wishList").closest(".panel"),!feat("wishes")&&!feat("promises"));
+  if(!feat("wishes")){hideEl($("wishList"),true);hideEl($("addWish"),true)}
+  hideEl($("photoGrid").closest(".panel"),!feat("photos"));
+  hideEl($("melodyToggle").closest(".panel"),!feat("music")&&!feat("voiceNote")&&!feat("songUpload"));
+  hideEl($("melodyToggle").closest(".toggle-row"),!feat("music"));
+  hideField("melodyChips",!feat("music"));
+  hideEl($("voiceField"),!feat("voiceNote"));
+  hideField("songInput",!feat("songUpload"));
+  hideEl($("planHeading").closest(".panel"),!feat("datePlan"));
+  hideField("fUnlock",!feat("countdown"));
+  hideEl($("statusBtn"),!feat("statusImage"));
+  hideField("quizList",!feat("quiz"));
+  hideField("fSpin",!feat("spin"));
+  hideField("fStarDate",!feat("starMap"));
+  hideField("fTogether",!feat("togetherCounter"));
+  hideField("fSecret",!feat("secretCode"));
+  hideField("fFortune",!feat("fortune"));
+  hideField("fBalloons",!feat("balloons"));
+  hideEl($("puzzleToggle").closest(".toggle-row"),!feat("puzzle"));
+  hideEl($("giftToggle").closest(".toggle-row"),!feat("giftBox"));
+  hideEl($("fireworksToggle").closest(".toggle-row"),!feat("fireworks"));
+  var fun=$("quizList").closest(".panel");
+  hideEl(fun,!(feat("quiz")||feat("spin")||feat("starMap")||feat("togetherCounter")||
+    feat("secretCode")||feat("fortune")||feat("balloons")||feat("puzzle")||
+    feat("giftBox")||feat("fireworks")));
+  var mem=$("timelineList").closest(".panel");
+  hideEl(mem,!feat("timeline")&&!feat("loveMeter"));
+}
+function loadSiteSettings(){
+  var ctrl=("AbortController" in window)?new AbortController():null;
+  var timer=ctrl?setTimeout(function(){ctrl.abort()},2500):null;
+  return fetch("https://vrguzimexivngemtffxe.supabase.co/rest/v1/surprise_settings?select=key,value&key=eq.site",
+    {headers:{apikey:"sb_publishable_y8SE08yxx42L0ZnGAH-yxg_i87uZpO0",
+      Authorization:"Bearer sb_publishable_y8SE08yxx42L0ZnGAH-yxg_i87uZpO0"},
+     signal:ctrl?ctrl.signal:undefined})
+    .then(function(r){return r.ok?r.json():[]})
+    .then(function(rows){
+      if(timer)clearTimeout(timer);
+      var v=rows&&rows[0]&&rows[0].value;
+      if(v&&typeof v==="object"){
+        if(v.features&&typeof v.features==="object")SITE.features=v.features;
+        if(v.defaults&&typeof v.defaults==="object")SITE.defaults=v.defaults;
+        if(validPic(v.puzzlePic))SITE.puzzlePic=v.puzzlePic;
+      }
+    }).catch(function(){if(timer)clearTimeout(timer)});
+}
+
 
 /* ---------- toast ---------- */
 var toastTimer=null;
@@ -1220,6 +1311,7 @@ $("meterToggle").addEventListener("click",function(){
   this.setAttribute("aria-pressed",cfg.loveMeter?"true":"false")});
 /* names in a heart */
 function namesHeartHtml(){
+  if(!feat("namesHeart"))return "";
   return "<div class='names-heart'><span class='nh-name nh-left'>"+esc(S.sender)+"</span>"+
     "<div class='nh-heart'>❤️</div><span class='nh-amp'>&amp;</span>"+
     "<span class='nh-name nh-right'>"+esc(S.recipient)+"</span></div>"}
@@ -1520,6 +1612,7 @@ $("createBtn").addEventListener("click",function(){
   burst(innerWidth/2,innerHeight-160,60);
 });
 function updateQr(){
+  if(!feat("qrCode")){$("qrBox").classList.add("hidden");$("qrNote").classList.add("hidden");return}
   var box=$("qrBox"),note=$("qrNote");
   if(fullLink&&fullLink.length<=2400){
     $("qrImg").src="https://api.qrserver.com/v1/create-qr-code/?size=440x440&margin=10&data="+encodeURIComponent(fullLink);
@@ -1644,7 +1737,26 @@ function startSurprise(config){
   S.starDate=/^\d{4}-\d{2}-\d{2}$/.test(S.starDate||"")?S.starDate:(S.date||tomorrowStr());
   S.togetherSince=/^\d{4}-\d{2}-\d{2}$/.test(S.togetherSince||"")?S.togetherSince:"";
   S.secretHash=String(S.secretHash||"").slice(0,40);
-  S.puzzle=S.puzzle!==false;S.giftBox=S.giftBox!==false;S.fireworks=S.fireworks!==false;S.dailyQuote=S.dailyQuote!==false;
+  S.puzzle=S.puzzle!==false&&feat("puzzle");S.giftBox=S.giftBox!==false&&feat("giftBox");
+  S.fireworks=S.fireworks!==false&&feat("fireworks");S.dailyQuote=S.dailyQuote!==false&&feat("dailyQuote");
+  if(!feat("quiz"))S.quiz=[];
+  if(!feat("spin"))S.spinOptions=[];
+  if(!feat("fortune"))S.fortune=[];
+  if(!feat("balloons"))S.balloons=[];
+  if(!feat("scratch"))S.scratch="";
+  if(!feat("promises"))S.promises=[];
+  if(!feat("timeline"))S.timeline=[];
+  if(!feat("wishes"))S.wishes=[];
+  if(!feat("photos"))S.photos=[];
+  if(!feat("themes"))S.theme=applyTheme("pink");
+  if(!feat("effects"))S.effect=applyEffect("none");
+  if(!feat("frames"))S.frame=applyFrame("none");
+  if(!feat("stickers"))S.stickers=[];
+  if(!feat("loveMeter"))S.loveMeter=false;
+  if(!feat("secretCode"))S.secretHash="";
+  if(!feat("togetherCounter"))S.togetherSince="";
+  if(!feat("music"))S.melody=false;
+  if(!feat("voiceNote"))S.voice="";
   if(voiceLocked()||!(typeof S.voice==="string"&&/^data:audio\/[a-z0-9.+-]+;base64,[A-Za-z0-9+/=]+$/i.test(S.voice)&&S.voice.length<=450000))S.voice="";
   if(!isPreview&&window.__seen)window.__seen(S);
   $("creator").classList.add("hidden");
@@ -1697,6 +1809,7 @@ function showCountdown(unlock){
 }
 /* scratch card */
 function showScratch(){
+  if(!S.scratch){showGames();return}
   step=4;
   var el=screen(
     "<p class='for-name'>Scratch card</p>"+
@@ -1827,6 +1940,7 @@ function showCelebration(){
 
 /* love meter game */
 function showLoveMeter(){
+  if(!S.loveMeter){showMemories();return}
   step=2;
   var el=screen(
     "<p class='for-name'>Love meter</p>"+
@@ -1875,7 +1989,7 @@ function showPromises(){
     "<h1 class='big-q'>My promises to you</h1>"+
     "<p class='sub-text'>"+S.promises.length+" cards.</p>"+
     "<div class='wish-grid'>"+cards+"</div>"+
-    nextBtn(S.scratch?"Scratch card":"Fun & games"));
+    nextBtn("Continue"));
   el.querySelectorAll(".wish-card").forEach(function(card){
     card.addEventListener("click",function(){
       if(card.classList.contains("flipped"))return;
@@ -1907,7 +2021,7 @@ function showMemories(){
     "<p class='for-name'>Memories</p>"+
     "<h1 class='big-q'>Little pieces of us</h1>"+slide+
     "<div class='polaroids'>"+cards+"</div>"+
-    nextBtn(S.timeline.length?"Our story":"Wish cards"));
+    nextBtn(S.timeline.length?"Our story":(S.wishes.length?"Wish cards":"Continue")));
   if(S.photos.length>1){
     var idx=0,paused=false;
     var slideTimer=setInterval(function(){
@@ -1927,6 +2041,7 @@ function showMemories(){
 
 /* step 4: wishes */
 function showWishes(){
+  if(!S.wishes.length){if(S.promises.length)showPromises();else if(S.scratch)showScratch();else showGames();return}
   step=4;
   var icons=["💖","✨","🌙","🦋","🌹","⭐"];
   var cards=S.wishes.map(function(w,i){
@@ -1940,7 +2055,7 @@ function showWishes(){
     "<h1 class='big-q'>Tap each card, "+esc(S.recipient)+"</h1>"+
     "<p class='sub-text' id='wishHint'>"+S.wishes.length+" cards.</p>"+
     "<div class='wish-grid'>"+cards+"</div>"+
-    nextBtn(S.promises.length?"Promise cards":(S.scratch?"Scratch card":"Fun & games")));
+    nextBtn("Continue"));
   var opened=0;
   el.querySelectorAll(".wish-card").forEach(function(card){
     card.addEventListener("click",function(){
@@ -1968,9 +2083,9 @@ function showLetter(){
     "<div class='sign'>— "+esc(S.sender)+"</div>"+
     (S.voice?"<div style='margin-top:16px'><p class='sub-text' style='text-align:left;margin:0 0 6px'>Voice note</p><audio controls src='"+S.voice+"' style='width:100%'></audio></div>":"")+
     "</div>"+
-    nextBtn(isSorry()?"One last thing":"The plan"));
+    nextBtn(isSorry()?"One last thing":(feat("datePlan")?"The plan":"Finish")));
   var body=$("letterBody"),full=S.letter||"";
-  if(reduced){body.textContent=full}
+  if(reduced||!feat("typewriter")){body.textContent=full}
   else{
     var i=0;
     body.innerHTML="<span class='caret'></span>";
@@ -1985,7 +2100,7 @@ function showLetter(){
       clearInterval(typeTimer);body.textContent=full});
   }
   el.querySelector("#nextBtn").addEventListener("click",function(){
-    if(isSorry())showSorryEnding();else showPlanner()});
+    if(isSorry())showSorryEnding();else if(feat("datePlan"))showPlanner();else showFinal()});
 }
 
 /* step 6 (sorry): make-up ending instead of a date plan */
@@ -2146,10 +2261,10 @@ function showFinal(){
     (S.fireworks?"<div class='fireworks-name'>"+esc(S.recipient)+" &amp; "+esc(S.sender)+"</div>":"")+
     (S.dailyQuote?"<p class='sub-text'>"+esc(dailyQuoteText())+"</p>":"")+
     "<p class='sub-text'>Screenshot this for "+esc(S.sender)+".</p>"+
-    "<div class='reply-box'><label>Reply to "+esc(S.sender)+"</label><textarea id='replyText' rows='3' maxlength='1000' placeholder='Your reply'></textarea><button type='button' class='btn btn-primary' id='replyBtn' style='margin-top:10px'>Send reply</button><p class='privacy'>The admin can see replies.</p></div>"+
+    (feat("replyBox")?"<div class='reply-box'><label>Reply to "+esc(S.sender)+"</label><textarea id='replyText' rows='3' maxlength='1000' placeholder='Your reply'></textarea><button type='button' class='btn btn-primary' id='replyBtn' style='margin-top:10px'>Send reply</button><p class='privacy'>The admin can see replies.</p></div>":"")+
     "<div class='cal-row' style='max-width:540px;margin:18px auto 0'>"+
       (isSorry()?"":"<button type='button' class='btn btn-primary' id='finalIcs'>Add to calendar</button>")+
-      "<button type='button' class='btn btn-ghost' id='statusBtn2'>Status image</button>"+
+      (feat("statusImage")?"<button type='button' class='btn btn-ghost' id='statusBtn2'>Status image</button>":"")+
       "<button type='button' class='btn btn-ghost' id='replayBtn'>Replay</button>"+
     "</div>");
   rain(200);if(S.fireworks)launchFireworks();
@@ -2157,7 +2272,7 @@ function showFinal(){
   if(finalIcs)finalIcs.addEventListener("click",function(){
     downloadIcs();toast("Saved to your calendar.")});
   var rb=el.querySelector("#replyBtn");if(rb)rb.addEventListener("click",function(){window.__sendReply&&window.__sendReply(el)});
-  el.querySelector("#statusBtn2").addEventListener("click",makeStatusImage);
+  var sb2=el.querySelector("#statusBtn2");if(sb2)sb2.addEventListener("click",makeStatusImage);
   el.querySelector("#replayBtn").addEventListener("click",function(){
     step=0;showGiftOrEnvelope();window.scrollTo(0,0)});
 }
@@ -2226,7 +2341,7 @@ function initDailyAndTogether(){
 }
 function openSurpriseStart(){
   var unlock=S.unlockAt?new Date(S.unlockAt):null;
-  if(unlock&&!isNaN(unlock)&&unlock>new Date())showCountdown(unlock);else showGiftOrEnvelope();
+  if(feat("countdown")&&unlock&&!isNaN(unlock)&&unlock>new Date())showCountdown(unlock);else showGiftOrEnvelope();
 }
 function showSecretGate(){
   step=0;
@@ -2278,7 +2393,7 @@ function showQuiz(){
   }
   function showQuizScore(finalScore){
     var el=screen("<p class='for-name'>Quiz</p><span class='celebrate-emoji'>🏆</span><h1 class='big-q'>Score: "+finalScore+"/"+S.quiz.length+"</h1>"+
-      "<p class='sub-text'>"+(finalScore===S.quiz.length?"Perfect. You know us. 💖":"Sweet try. Love wins anyway. 💖")+"</p>"+nextBtn("Spin the wheel"));
+      "<p class='sub-text'>"+(finalScore===S.quiz.length?"Perfect. You know us. 💖":"Sweet try. Love wins anyway. 💖")+"</p>"+nextBtn("Continue"));
     rain(140);el.querySelector("#nextBtn").addEventListener("click",showSpin);
   }
   renderQ();
@@ -2293,7 +2408,7 @@ function showSpin(){
     return "<span style='transform:translate("+Math.cos(a)*88+"px,"+Math.sin(a)*88+"px) translate(-50%,-50%) rotate("+(i*seg+seg/2)+"deg)'>"+esc(o)+"</span>"}).join("");
   var el=screen("<p class='for-name'>Spin wheel</p><h1 class='big-q'>Spin our date</h1>"+
     "<div class='wheel-wrap'><div class='wheel-pointer'>▼</div><div id='spinWheel' style='background:conic-gradient("+gradient+")'>"+labels+"</div><div class='wheel-hub'>💖</div></div>"+
-    "<p class='game-msg' id='spinMsg'>Tap spin.</p><div class='cal-row' style='justify-content:center'><button type='button' class='btn btn-primary' id='spinBtn'>Spin</button></div>"+nextBtn("Fortune cookie"));
+    "<p class='game-msg' id='spinMsg'>Tap spin.</p><div class='cal-row' style='justify-content:center'><button type='button' class='btn btn-primary' id='spinBtn'>Spin</button></div>"+nextBtn("Continue"));
   var spinning=false,rotation=0;
   el.querySelector("#spinBtn").addEventListener("click",function(){
     if(spinning)return;spinning=true;this.disabled=true;$("spinMsg").textContent="Spinning…";
@@ -2316,7 +2431,7 @@ function showFortune(){
   step=4;var used=[];
   var el=screen("<p class='for-name'>Fortune cookie</p><h1 class='big-q'>Tap the cookie</h1>"+
     "<button type='button' class='cookie' id='cookieBtn' aria-label='Open fortune cookie'>🥠</button>"+
-    "<div class='game-card'><p class='game-msg' id='fortuneMsg'>Your fortune is inside.</p></div>"+nextBtn("Balloons"));
+    "<div class='game-card'><p class='game-msg' id='fortuneMsg'>Your fortune is inside.</p></div>"+nextBtn("Continue"));
   el.querySelector("#cookieBtn").addEventListener("click",function(){
     this.classList.add("open");
     var pool=S.fortune.filter(function(x){return used.indexOf(x)<0});
@@ -2332,7 +2447,7 @@ function showBalloons(){
   step=4;var colors=["#e91e63","#ff5c8a","#c9922e","#7b1fa2","#00897b","#ef6c00","#701a45","#ff8fab"];
   var el=screen("<p class='for-name'>Balloons</p><h1 class='big-q'>Pop the balloons</h1>"+
     "<div class='balloon-field'>"+S.balloons.map(function(_,i){return "<button type='button' class='balloon' style='background:"+colors[i%colors.length]+";animation-delay:"+(i*.18)+"s' aria-label='Pop balloon "+(i+1)+"'>🎈</button>"}).join("")+"</div>"+
-    "<div class='game-card'><p class='game-msg' id='balloonMsg'>Tap a balloon.</p></div>"+nextBtn("Photo puzzle"));
+    "<div class='game-card'><p class='game-msg' id='balloonMsg'>Tap a balloon.</p></div>"+nextBtn("Continue"));
   el.querySelectorAll(".balloon").forEach(function(b,i){
     b.addEventListener("click",function(){
       if(b.classList.contains("popped"))return;b.classList.add("popped");b.textContent="💥";
@@ -2344,12 +2459,12 @@ function showBalloons(){
 function showPuzzle(){
   if(!S.puzzle){showStarMap();return}
   step=4;
-  var src=S.photos.length?S.photos[0].src:"";
+  var src=validPic(SITE.puzzlePic)?SITE.puzzlePic:(S.photos.length?S.photos[0].src:"");
   var order=[0,1,2,3,4,5,6,7,8];
   do{order.sort(function(){return Math.random()-.5})}while(order.every(function(v,i){return v===i}));
   var el=screen("<p class='for-name'>Photo puzzle</p><h1 class='big-q'>Fix our photo</h1>"+
     "<p class='sub-text'>Tap two pieces to swap.</p><div class='puzzle-grid' id='puzzleGrid'></div>"+
-    "<p class='game-msg' id='puzzleMsg'></p>"+nextBtn("Star map"));
+    "<p class='game-msg' id='puzzleMsg'></p>"+nextBtn("Continue"));
   var selected=null;
   function draw(){
     var grid=$("puzzleGrid");grid.innerHTML="";
@@ -2371,12 +2486,13 @@ function showPuzzle(){
 }
 function seededRand(seed){var x=seed||1234567;return function(){x=(x*1103515245+12345)%2147483648;return x/2147483648}}
 function showStarMap(){
+  if(!feat("starMap")){if(S.togetherSince)showTogether();else showLetter();return}
   step=4;
   var d=new Date(S.starDate+"T12:00:00");
   var label=isNaN(d)?S.starDate:d.toLocaleDateString(undefined,{day:"numeric",month:"long",year:"numeric"});
   var el=screen("<p class='for-name'>Star map</p><h1 class='big-q'>The stars on "+esc(label)+"</h1>"+
     "<canvas id='starCanvas' width='640' height='640' aria-label='Star map'></canvas>"+
-    "<p class='sub-text'>"+esc(S.recipient)+" &amp; "+esc(S.sender)+"</p>"+nextBtn(S.togetherSince?"Together counter":"Read the letter"));
+    "<p class='sub-text'>"+esc(S.recipient)+" &amp; "+esc(S.sender)+"</p>"+nextBtn("Continue"));
   var c=$("starCanvas"),x=c.getContext("2d");
   var g=x.createRadialGradient(320,300,40,320,320,460);g.addColorStop(0,"#3b1145");g.addColorStop(.55,"#1d082b");g.addColorStop(1,"#08020f");
   x.fillStyle=g;x.fillRect(0,0,640,640);
@@ -2393,6 +2509,7 @@ function showStarMap(){
   el.querySelector("#nextBtn").addEventListener("click",function(){if(S.togetherSince)showTogether();else showLetter()});
 }
 function showTogether(){
+  if(!S.togetherSince){showLetter();return}
   step=5;
   var el=screen("<p class='for-name'>Together counter</p><h1 class='big-q'>"+esc(S.recipient)+" &amp; "+esc(S.sender)+"</h1>"+
     "<div class='game-card'><p class='game-msg' id='togetherLive'></p></div>"+nextBtn("Read the letter"));
@@ -2440,9 +2557,10 @@ function initCreator(){
   $("fDate").value=cfg.date;
   $("fTime").value=cfg.time;
   $("fPlace").value=cfg.place;
+  applySiteSettings();
   refreshBirthday();refreshAnniversary();refreshVoiceNote();
   setInterval(function(){refreshBirthday();refreshAnniversary();refreshVoiceNote()},60000);
-  setOccasion("date",false);
+  setOccasion(cfg.occ||"date",false);
   creatorActivity("coffee");
   renderThemeChips();renderMelodyChips();renderExtraChips();renderPromises();renderTimelineInputs();renderQuizInputs();initFunCreator();initDailyAndTogether();
   applyFrame(cfg.frame);applyEffect(cfg.effect);
@@ -2483,7 +2601,7 @@ $("makeOwn").addEventListener("click",function(e){
   $("creator").classList.remove("hidden");
   window.scrollTo(0,0);
 });
-boot();
+loadSiteSettings().then(boot);
 </script>
 
 <script>

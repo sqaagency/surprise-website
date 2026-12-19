@@ -120,7 +120,7 @@ begin
  if coalesce(auth.jwt() ->> 'email','') <> 'sqaagency@gmail.com' then
    raise exception 'admin only';
  end if;
- delete from public.surprise_love;
+ delete from public.surprise_love where true;
  return 0;
 end $$;
 revoke all on function public.love_clear() from public;
@@ -185,11 +185,11 @@ begin
  insert into public.surprise_trash(batch_id,source_table,row_data)
    select b,'surprise_love',to_jsonb(t) from public.surprise_love t;
  get diagnostics c = row_count; n := n + c;
- delete from public.surprise_replies;
- delete from public.surprise_views;
- delete from public.surprise_creations;
- delete from public.surprise_messages;
- delete from public.surprise_love;
+ delete from public.surprise_replies where true;
+ delete from public.surprise_views where true;
+ delete from public.surprise_creations where true;
+ delete from public.surprise_messages where true;
+ delete from public.surprise_love where true;
  return n;
 end $$;
 
@@ -225,7 +225,7 @@ begin
    where t.source_table='surprise_love'
    on conflict (visitor_id) do nothing;
  select count(*) into n from public.surprise_trash;
- delete from public.surprise_trash;
+ delete from public.surprise_trash where true;
  return n;
 end $$;
 
@@ -236,7 +236,7 @@ begin
  if coalesce(auth.jwt() ->> 'email','') <> 'sqaagency@gmail.com' then
    raise exception 'admin only'; end if;
  select count(*) into n from public.surprise_trash;
- delete from public.surprise_trash;
+ delete from public.surprise_trash where true;
  return n;
 end $$;
 
@@ -276,4 +276,30 @@ alter table public.surprise_creations
  add column if not exists gift_box boolean default true,
  add column if not exists fireworks boolean default true,
  add column if not exists daily_quote boolean default true;
+notify pgrst, 'reload schema';
+
+-- Admin site settings + puzzle photo (2026-12-19)
+create table if not exists public.surprise_settings(
+ key text primary key,
+ value jsonb not null default '{}'::jsonb,
+ updated_at timestamptz default now());
+alter table public.surprise_settings enable row level security;
+drop policy if exists "public read settings" on public.surprise_settings;
+create policy "public read settings" on public.surprise_settings
+ for select to anon, authenticated using (true);
+grant select on public.surprise_settings to anon, authenticated;
+drop policy if exists "admin insert settings" on public.surprise_settings;
+create policy "admin insert settings" on public.surprise_settings
+ for insert to authenticated
+ with check ((auth.jwt() ->> 'email') = 'sqaagency@gmail.com');
+drop policy if exists "admin update settings" on public.surprise_settings;
+create policy "admin update settings" on public.surprise_settings
+ for update to authenticated
+ using ((auth.jwt() ->> 'email') = 'sqaagency@gmail.com')
+ with check ((auth.jwt() ->> 'email') = 'sqaagency@gmail.com');
+drop policy if exists "admin delete settings" on public.surprise_settings;
+create policy "admin delete settings" on public.surprise_settings
+ for delete to authenticated
+ using ((auth.jwt() ->> 'email') = 'sqaagency@gmail.com');
+grant insert, update, delete on public.surprise_settings to authenticated;
 notify pgrst, 'reload schema';
