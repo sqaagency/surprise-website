@@ -583,6 +583,20 @@ body[data-frame="gold"] .polaroid,body[data-frame="gold"] .slideshow,body[data-f
 .names-heart .nh-amp{position:absolute;left:50%;top:52px;transform:translateX(-50%);font-size:22px;color:#fff;font-weight:700;text-shadow:0 2px 8px rgba(0,0,0,.35)}
 .tl-row{display:grid;grid-template-columns:150px 1fr 40px;gap:8px;margin-bottom:8px}
 @media(max-width:560px){.tl-row{grid-template-columns:128px 1fr 40px}}
+
+/* personal story */
+.story-wrap{max-width:760px;margin:0 auto;padding:16px 16px 0;position:relative;z-index:2}
+.story-card{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:28px 20px;text-align:center}
+.story-card h2{font-size:30px;margin:4px 0 2px}
+.story-sub{color:var(--muted);font-size:14.5px;margin:0}
+.story-heart{font-size:44px;line-height:1;animation:nhPulse 1.6s ease-in-out infinite}
+.story-count{margin:18px 0 4px;flex-wrap:nowrap}
+.story-count .cd{min-width:70px;padding:14px 6px}
+.story-count .cd b{font-size:30px}
+.story-since{color:var(--muted);font-size:14px;margin:2px 0 18px}
+.story-card .timeline{margin:10px auto 0}
+.story-card .tl-item p{margin:2px 0 0;color:var(--ink);font-size:15.5px}
+@media(max-width:560px){.story-count{gap:6px}.story-count .cd{min-width:0;flex:1;padding:12px 2px}.story-count .cd b{font-size:22px}.story-count .cd span{font-size:11.5px}}
 </style>
 </head>
 <body>
@@ -611,6 +625,28 @@ body[data-frame="gold"] .polaroid,body[data-frame="gold"] .slideshow,body[data-f
       <div id="loveTotal">0</div>
       <div class="love-meta">total taps · yours <b id="loveMine">0</b></div>
       <div class="field love-name"><label for="loveName">Your name</label><input id="loveName" maxlength="60" placeholder="Your name" autocomplete="name"></div>
+    </div>
+  </section>
+
+
+  <!-- ================= OUR STORY ================= -->
+  <section id="storyCounter" class="story-wrap">
+    <div class="story-card">
+      <div class="story-heart" aria-hidden="true">💖</div>
+      <h2>Shiza Aqib</h2>
+      <p class="story-sub">Our story</p>
+      <div class="countdown story-count" aria-label="Time since 1 November 2023">
+        <div class="cd"><b id="storyDays">0</b><span>Days</span></div>
+        <div class="cd"><b id="storyHours">0</b><span>Hours</span></div>
+        <div class="cd"><b id="storyMinutes">0</b><span>Minutes</span></div>
+        <div class="cd"><b id="storySeconds">0</b><span>Seconds</span></div>
+      </div>
+      <p class="story-since">Since 1 November 2023 — and counting</p>
+      <div class="timeline">
+        <div class="tl-item"><b>1 November 2023</b><p>Our story began 💬</p></div>
+        <div class="tl-item"><b>1 January 2025</b><p>We met again 🌹</p></div>
+        <div class="tl-item"><b>20 March 2026</b><p>I proposed — the first time 💍</p></div>
+      </div>
     </div>
   </section>
 
@@ -2153,6 +2189,22 @@ window.__sendReply=function(el){
   sbInsert("surprise_replies",{creation_id:(S&&S.id)||null,recipient:(S&&S.recipient)||"",sender:(S&&S.sender)||"",occasion:(S&&S.occ)||"",reply:t,plan_date:(plan&&plan.date)||null,plan_time:(plan&&plan.time)||"",place:(plan&&plan.place)||"",activity:(plan&&activityName(plan))||""})
   .then(function(r){toast(r.ok?"Reply sent.":"Could not send. Try again.")}).catch(function(){toast("No connection. Try again.")});
 };
+</script>
+
+<script>
+(function(){
+  var start=new Date(2023,10,1,0,0,0);
+  function pad(n){return (n<10?"0":"")+n}
+  function tick(){
+    var diff=Math.max(0,Date.now()-start.getTime());
+    var sec=Math.floor(diff/1000);
+    document.getElementById("storyDays").textContent=Math.floor(sec/86400).toLocaleString();
+    document.getElementById("storyHours").textContent=pad(Math.floor(sec%86400/3600));
+    document.getElementById("storyMinutes").textContent=pad(Math.floor(sec%3600/60));
+    document.getElementById("storySeconds").textContent=pad(sec%60);
+  }
+  tick();setInterval(tick,1000);
+})();
 </script>
 </body>
 </html>
