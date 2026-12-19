@@ -597,10 +597,60 @@ body[data-frame="gold"] .polaroid,body[data-frame="gold"] .slideshow,body[data-f
 .story-card .timeline{margin:10px auto 0}
 .story-card .tl-item p{margin:2px 0 0;color:var(--ink);font-size:15.5px}
 @media(max-width:560px){.story-count{gap:6px}.story-count .cd{min-width:0;flex:1;padding:12px 2px}.story-count .cd b{font-size:22px}.story-count .cd span{font-size:11.5px}}
+
+/* ===== Fun & games (2026-12-19) ===== */
+.daily-wrap,.together-wrap{max-width:760px;margin:18px auto 0;padding:0 16px;position:relative;z-index:2}
+.quote-card,.together-card{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:24px 20px;text-align:center}
+.quote-card h2,.together-card h2{font-size:28px;color:var(--plum)}
+#dailyQuote{font-size:20px;line-height:1.55;color:var(--plum2);margin:10px auto 0;max-width:560px}
+.together-card .grid2{text-align:left;margin-top:14px}
+.together-result{font-size:19px;color:var(--plum2);margin:14px 0 0;min-height:30px}
+.fun-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.fun-grid{grid-template-columns:1fr}}
+.quiz-row{display:grid;grid-template-columns:1fr 1fr 40px;gap:8px;margin-bottom:8px}
+@media(max-width:560px){.quiz-row{grid-template-columns:1fr 40px}.quiz-row input:first-child{grid-column:1/-1}}
+.game-card{max-width:560px;margin:18px auto;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:24px 18px;text-align:center}
+.game-card h2{font-size:28px;color:var(--plum)}
+.game-msg{font-size:19px;line-height:1.55;color:var(--plum2);min-height:58px;display:flex;align-items:center;justify-content:center}
+.quiz-opts{display:grid;gap:10px;margin:16px auto;max-width:420px}
+.quiz-opt{border:1.5px solid var(--line);background:#fffafd;color:var(--plum2);border-radius:15px;padding:13px 16px;font-size:17px;font-weight:700}
+.quiz-opt.right{background:#e7f7ee;border-color:#37b26d;color:#176b3d}
+.quiz-opt.wrong{background:#ffe8ee;border-color:var(--rose);color:#9c123f}
+.wheel-wrap{position:relative;width:min(320px,82vw);aspect-ratio:1;margin:18px auto}
+.wheel-pointer{position:absolute;left:50%;top:-8px;transform:translateX(-50%);z-index:3;font-size:34px;color:var(--rose);text-shadow:0 2px 8px rgba(0,0,0,.18)}
+#spinWheel{width:100%;height:100%;border-radius:50%;border:10px solid #fff;box-shadow:var(--shadow);position:relative;transition:transform 4.2s cubic-bezier(.12,.75,.08,1);overflow:hidden}
+#spinWheel span{position:absolute;left:50%;top:50%;transform-origin:0 0;font-weight:700;color:#fff;text-shadow:0 1px 5px rgba(0,0,0,.35);font-size:15px;white-space:nowrap}
+.wheel-hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;background:#fff;border:2px solid var(--line);border-radius:50%;width:74px;height:74px;display:flex;align-items:center;justify-content:center;font-size:34px;box-shadow:var(--shadow)}
+.cookie{font-size:118px;line-height:1;background:none;border:0;filter:drop-shadow(0 16px 22px rgba(112,26,69,.22));transition:transform .25s}
+.cookie:active{transform:scale(.92) rotate(-4deg)}
+.cookie.open{transform:scale(1.08) rotate(5deg)}
+#starCanvas{width:min(520px,92vw);aspect-ratio:1;border-radius:22px;box-shadow:var(--shadow);background:#16051f;display:block;margin:16px auto}
+.balloon-field{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:18px auto;max-width:520px}
+.balloon{width:86px;height:108px;border:0;border-radius:50% 50% 48% 52%/56% 56% 44% 44%;color:#fff;font-size:34px;box-shadow:inset -12px -14px 24px rgba(0,0,0,.14),0 14px 24px rgba(112,26,69,.18);position:relative;animation:balloonFloat 2.6s ease-in-out infinite alternate}
+.balloon:after{content:"";position:absolute;left:50%;bottom:-18px;width:2px;height:20px;background:var(--muted);transform:translateX(-50%) rotate(4deg)}
+.balloon.popped{opacity:.18;transform:scale(.65);animation:none}
+@keyframes balloonFloat{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-10px) rotate(2deg)}}
+.puzzle-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;width:min(420px,88vw);aspect-ratio:1;margin:16px auto}
+.puzzle-piece{border:2px solid #fff;border-radius:10px;background-color:#ffd6e4;background-size:300% 300%;min-height:0;padding:0;box-shadow:0 5px 14px rgba(112,26,69,.16)}
+.puzzle-piece.sel{outline:4px solid var(--rose);outline-offset:-4px}
+.puzzle-piece.done{outline:3px solid #37b26d;outline-offset:-3px}
+.secret-box{max-width:420px;margin:18px auto;text-align:left}
+.gift-box{position:relative;width:220px;height:210px;margin:28px auto 8px;background:none;border:0}
+.gift-body{position:absolute;left:18px;right:18px;bottom:0;height:145px;background:linear-gradient(145deg,var(--rose2),var(--rose));border-radius:12px;box-shadow:var(--shadow)}
+.gift-lid{position:absolute;left:0;right:0;top:38px;height:48px;background:linear-gradient(145deg,#ff8fab,var(--rose));border-radius:14px;z-index:2;transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .5s;box-shadow:0 12px 24px rgba(112,26,69,.2)}
+.gift-ribbon{position:absolute;left:50%;top:38px;bottom:0;width:34px;transform:translateX(-50%);background:#ffd166;z-index:3}
+.gift-bow{position:absolute;left:50%;top:0;transform:translateX(-50%);font-size:58px;z-index:4;transition:transform .8s,opacity .5s}
+.gift-glow{position:absolute;left:50%;top:70px;transform:translate(-50%,0) scale(.4);font-size:74px;opacity:0;transition:all .8s;z-index:1}
+.gift-box.open .gift-lid{transform:translateY(-92px) rotate(-14deg);opacity:.15}
+.gift-box.open .gift-bow{transform:translate(-130%,-70px) rotate(-28deg);opacity:.2}
+.gift-box.open .gift-glow{opacity:1;transform:translate(-50%,-78px) scale(1.25)}
+.fireworks-name{font-size:clamp(30px,8vw,52px);color:var(--rose);text-shadow:0 3px 18px rgba(233,30,99,.28);margin:8px 0}
+#fireworksCanvas{position:fixed;inset:0;pointer-events:none;z-index:55}
 </style>
 </head>
 <body>
 <canvas id="confetti" aria-hidden="true"></canvas>
+<canvas id="fireworksCanvas" aria-hidden="true"></canvas>
 <div id="heartsBg" aria-hidden="true"></div>
 <div id="effectBg" aria-hidden="true"></div>
 
@@ -649,6 +699,20 @@ body[data-frame="gold"] .polaroid,body[data-frame="gold"] .slideshow,body[data-f
       </div>
     </div>
   </section>
+
+
+  <section class="daily-wrap"><div class="quote-card">
+    <h2>Daily love quote</h2><p id="dailyQuote"></p>
+  </div></section>
+
+  <section class="together-wrap"><div class="together-card">
+    <h2>Together counter</h2>
+    <div class="grid2">
+      <div class="field"><label for="togetherNames">Names</label><input id="togetherNames" maxlength="70" placeholder="You &amp; me"></div>
+      <div class="field"><label for="togetherDate">Together since</label><input id="togetherDate" type="date"></div>
+    </div>
+    <p class="together-result" id="togetherResult">Pick your date.</p>
+  </div></section>
 
   <section class="panel">
     <div class="field">
@@ -715,6 +779,24 @@ body[data-frame="gold"] .polaroid,body[data-frame="gold"] .slideshow,body[data-f
       <button type="button" class="switch on" id="meterToggle" aria-label="Love meter on or off" aria-pressed="true"></button>
       <div><b>Love meter</b></div>
     </div>
+  </section>
+
+
+  <section class="panel">
+    <h2>Fun &amp; games</h2>
+    <div class="field"><label>Quiz</label><div id="quizList"></div>
+    <button type="button" class="add-btn" id="addQuiz">Add a question</button></div>
+    <div class="fun-grid" style="margin-top:16px">
+      <div class="field"><label for="fSpin">Spin wheel options</label><input id="fSpin" maxlength="180" placeholder="Coffee, Dinner, Movie"></div>
+      <div class="field"><label for="fStarDate">Star map date</label><input id="fStarDate" type="date"></div>
+      <div class="field"><label for="fTogether">Together since</label><input id="fTogether" type="date"></div>
+      <div class="field"><label for="fSecret">Secret code</label><input id="fSecret" maxlength="40" placeholder="Optional" autocomplete="off"></div>
+    </div>
+    <div class="field" style="margin-top:14px"><label for="fFortune">Fortune cookie messages</label><textarea id="fFortune" rows="3" maxlength="600" placeholder="One message per line"></textarea></div>
+    <div class="field" style="margin-top:14px"><label for="fBalloons">Balloon messages</label><textarea id="fBalloons" rows="3" maxlength="600" placeholder="One message per line"></textarea></div>
+    <div class="toggle-row" style="margin-top:16px"><button type="button" class="switch on" id="puzzleToggle" aria-label="Photo puzzle on or off" aria-pressed="true"></button><div><b>Photo puzzle</b></div></div>
+    <div class="toggle-row" style="margin-top:12px"><button type="button" class="switch on" id="giftToggle" aria-label="Gift box on or off" aria-pressed="true"></button><div><b>Gift box</b></div></div>
+    <div class="toggle-row" style="margin-top:12px"><button type="button" class="switch on" id="fireworksToggle" aria-label="Fireworks on or off" aria-pressed="true"></button><div><b>Fireworks</b></div></div>
   </section>
 
   <section class="panel">
@@ -876,7 +958,12 @@ var cfg={
   occ:"date",recipient:"",sender:"",
   question:PRESETS.date.question,letter:PRESETS.date.letter,
   wishes:PRESETS.date.wishes.slice(),photos:[],melody:true,
-  activity:"coffee",customActivity:"",date:tomorrowStr(),time:"17:00",place:PRESETS.date.place,theme:"pink",melodyChoice:"sweet",scratch:"",voice:"",unlockAt:"",frame:"hearts",stickers:["💖","✨"],effect:"petals",loveMeter:true,timeline:[],promises:["I promise to choose you, every day 💖","I promise to make you laugh 😄","I promise to stay, always 🤝"]
+  activity:"coffee",customActivity:"",date:tomorrowStr(),time:"17:00",place:PRESETS.date.place,theme:"pink",melodyChoice:"sweet",scratch:"",voice:"",unlockAt:"",frame:"hearts",stickers:["💖","✨"],effect:"petals",loveMeter:true,timeline:[],promises:["I promise to choose you, every day 💖","I promise to make you laugh 😄","I promise to stay, always 🤝"],
+  quiz:[{q:"Where did we first talk?",a:"Online"},{q:"My favourite thing about you?",a:"Your smile"},{q:"What do I want most?",a:"More time with you"}],
+  spinOptions:["Coffee","Dinner","Movie","Picnic","Long drive","Surprise"],
+  fortune:["Love is already looking for you. 💖","A sweet yes is coming. ✨","Your smile will win today. 🌹"],
+  starDate:"",balloons:["You are loved 💖","You are my favourite ✨","Forever sounds good 🌹","Keep smiling 😊","You + me 💞","Always yours 💌"],
+  puzzle:true,togetherSince:"",secretHash:"",giftBox:true,fireworks:true,dailyQuote:true
 };
 var letterDirty=false,wishesDirty=false,uploadedSongUrl=null,isPreview=false;
 
@@ -1390,6 +1477,13 @@ function collect(){
   cfg.time=$("fTime").value||"17:00";
   cfg.place=$("fPlace").value.trim();
   cfg.scratch=$("fScratch").value.trim();
+  cfg.quiz=cfg.quiz.filter(function(x){return x.q.trim()&&x.a.trim()}).map(function(x){return{q:x.q.trim().slice(0,100),a:x.a.trim().slice(0,70)}}).slice(0,5);
+  cfg.spinOptions=$("fSpin").value.split(",").map(function(x){return x.trim().slice(0,28)}).filter(Boolean).slice(0,8);
+  cfg.fortune=$("fFortune").value.split(/\n+/).map(function(x){return x.trim().slice(0,110)}).filter(Boolean).slice(0,8);
+  cfg.balloons=$("fBalloons").value.split(/\n+/).map(function(x){return x.trim().slice(0,90)}).filter(Boolean).slice(0,8);
+  cfg.starDate=$("fStarDate").value||cfg.date;
+  cfg.togetherSince=$("fTogether").value||"";
+  var secret=$("fSecret").value.trim();cfg.secretHash=secret?secretHash(secret):"";
   cfg.unlockAt=$("fUnlock").value||"";
   if(!cfg.id)cfg.id=(crypto.randomUUID?crypto.randomUUID():"c"+Date.now()+Math.random().toString(16).slice(2));
   var sf=$("songInput");cfg.songName=(sf&&sf.files&&sf.files[0])?sf.files[0].name:"";
@@ -1543,6 +1637,14 @@ function startSurprise(config){
   S.timeline=(Array.isArray(S.timeline)?S.timeline:[]).filter(function(t){return t&&t.text})
     .map(function(t){return{date:String(t.date||"").slice(0,10),text:String(t.text).slice(0,90)}}).slice(0,6);
   S.promises=(Array.isArray(S.promises)?S.promises:[]).map(function(w){return String(w).slice(0,110)}).filter(Boolean).slice(0,6);
+  S.quiz=(Array.isArray(S.quiz)?S.quiz:[]).filter(function(x){return x&&x.q&&x.a}).map(function(x){return{q:String(x.q).slice(0,100),a:String(x.a).slice(0,70)}}).slice(0,5);
+  S.spinOptions=(Array.isArray(S.spinOptions)?S.spinOptions:[]).map(function(x){return String(x).slice(0,28)}).filter(Boolean).slice(0,8);
+  S.fortune=(Array.isArray(S.fortune)?S.fortune:[]).map(function(x){return String(x).slice(0,110)}).filter(Boolean).slice(0,8);
+  S.balloons=(Array.isArray(S.balloons)?S.balloons:[]).map(function(x){return String(x).slice(0,90)}).filter(Boolean).slice(0,8);
+  S.starDate=/^\d{4}-\d{2}-\d{2}$/.test(S.starDate||"")?S.starDate:(S.date||tomorrowStr());
+  S.togetherSince=/^\d{4}-\d{2}-\d{2}$/.test(S.togetherSince||"")?S.togetherSince:"";
+  S.secretHash=String(S.secretHash||"").slice(0,40);
+  S.puzzle=S.puzzle!==false;S.giftBox=S.giftBox!==false;S.fireworks=S.fireworks!==false;S.dailyQuote=S.dailyQuote!==false;
   if(voiceLocked()||!(typeof S.voice==="string"&&/^data:audio\/[a-z0-9.+-]+;base64,[A-Za-z0-9+/=]+$/i.test(S.voice)&&S.voice.length<=450000))S.voice="";
   if(!isPreview&&window.__seen)window.__seen(S);
   $("creator").classList.add("hidden");
@@ -1551,8 +1653,7 @@ function startSurprise(config){
   $("makeOwn").classList.toggle("hidden",isPreview);
   $("musicFab").classList.remove("hidden");
   step=0;dodges=0;
-  var unlock=S.unlockAt?new Date(S.unlockAt):null;
-  if(unlock&&!isNaN(unlock)&&unlock>new Date())showCountdown(unlock);else showEnvelope();
+  if(S.secretHash)showSecretGate();else openSurpriseStart();
   window.scrollTo(0,0);
 }
 function screen(html){
@@ -1582,7 +1683,7 @@ function showCountdown(unlock){
     (isPreview?nextBtn("Open now (preview)"):""));
   function tick(){
     var diff=unlock-new Date();
-    if(diff<=0){clearInterval(countdownTimer);rain(120);showEnvelope();return}
+    if(diff<=0){clearInterval(countdownTimer);rain(120);showGiftOrEnvelope();return}
     var sec=Math.floor(diff/1000);
     if(!$("cdD")){clearInterval(countdownTimer);return}
     $("cdD").textContent=Math.floor(sec/86400);
@@ -1592,7 +1693,7 @@ function showCountdown(unlock){
   }
   tick();clearInterval(countdownTimer);countdownTimer=setInterval(tick,1000);
   var nb=el.querySelector("#nextBtn");
-  if(nb)nb.addEventListener("click",function(){clearInterval(countdownTimer);showEnvelope()});
+  if(nb)nb.addEventListener("click",function(){clearInterval(countdownTimer);showGiftOrEnvelope()});
 }
 /* scratch card */
 function showScratch(){
@@ -1626,7 +1727,7 @@ function showScratch(){
   cvs2.addEventListener("pointermove",function(e){if(drawing)erase(e)});
   cvs2.addEventListener("pointerup",function(){drawing=false});
   cvs2.addEventListener("pointercancel",function(){drawing=false});
-  el.querySelector("#nextBtn").addEventListener("click",showLetter);
+  el.querySelector("#nextBtn").addEventListener("click",showGames);
 }
 /* step 0: envelope */
 function showEnvelope(){
@@ -1774,14 +1875,14 @@ function showPromises(){
     "<h1 class='big-q'>My promises to you</h1>"+
     "<p class='sub-text'>"+S.promises.length+" cards.</p>"+
     "<div class='wish-grid'>"+cards+"</div>"+
-    nextBtn(S.scratch?"Scratch card":"Read the letter"));
+    nextBtn(S.scratch?"Scratch card":"Fun & games"));
   el.querySelectorAll(".wish-card").forEach(function(card){
     card.addEventListener("click",function(){
       if(card.classList.contains("flipped"))return;
       card.classList.add("flipped");
       var r=card.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,26)})});
   el.querySelector("#nextBtn").addEventListener("click",function(){
-    if(S.scratch)showScratch();else showLetter()});
+    if(S.scratch)showScratch();else showGames()});
 }
 /* step 3: memories */
 function showMemories(){
@@ -1839,7 +1940,7 @@ function showWishes(){
     "<h1 class='big-q'>Tap each card, "+esc(S.recipient)+"</h1>"+
     "<p class='sub-text' id='wishHint'>"+S.wishes.length+" cards.</p>"+
     "<div class='wish-grid'>"+cards+"</div>"+
-    nextBtn(S.promises.length?"Promise cards":(S.scratch?"Scratch card":"Read the letter")));
+    nextBtn(S.promises.length?"Promise cards":(S.scratch?"Scratch card":"Fun & games")));
   var opened=0;
   el.querySelectorAll(".wish-card").forEach(function(card){
     card.addEventListener("click",function(){
@@ -1854,7 +1955,7 @@ function showWishes(){
     });
   });
   el.querySelector("#nextBtn").addEventListener("click",function(){
-    if(S.promises.length)showPromises();else if(S.scratch)showScratch();else showLetter()});
+    if(S.promises.length)showPromises();else if(S.scratch)showScratch();else showGames()});
 }
 
 /* step 5: letter */
@@ -1874,7 +1975,7 @@ function showLetter(){
     var i=0;
     body.innerHTML="<span class='caret'></span>";
     typeTimer=setInterval(function(){
-      i+=2;
+      i+=2;if(i%6===0)typeClick();
       body.textContent=full.slice(0,i);
       if(i<full.length){
         var c=document.createElement("span");c.className="caret";body.appendChild(c);
@@ -2042,6 +2143,8 @@ function showFinal(){
          "<div class='row'><b>Where</b><span>"+esc(plan.place||"To be decided together")+"</span></div>"+
          "<div class='row' style='border-bottom:none'><b>Answer</b><span>Yes</span></div>")+
     "</div>"+
+    (S.fireworks?"<div class='fireworks-name'>"+esc(S.recipient)+" &amp; "+esc(S.sender)+"</div>":"")+
+    (S.dailyQuote?"<p class='sub-text'>"+esc(dailyQuoteText())+"</p>":"")+
     "<p class='sub-text'>Screenshot this for "+esc(S.sender)+".</p>"+
     "<div class='reply-box'><label>Reply to "+esc(S.sender)+"</label><textarea id='replyText' rows='3' maxlength='1000' placeholder='Your reply'></textarea><button type='button' class='btn btn-primary' id='replyBtn' style='margin-top:10px'>Send reply</button><p class='privacy'>The admin can see replies.</p></div>"+
     "<div class='cal-row' style='max-width:540px;margin:18px auto 0'>"+
@@ -2049,14 +2152,285 @@ function showFinal(){
       "<button type='button' class='btn btn-ghost' id='statusBtn2'>Status image</button>"+
       "<button type='button' class='btn btn-ghost' id='replayBtn'>Replay</button>"+
     "</div>");
-  rain(200);
+  rain(200);if(S.fireworks)launchFireworks();
   var finalIcs=el.querySelector("#finalIcs");
   if(finalIcs)finalIcs.addEventListener("click",function(){
     downloadIcs();toast("Saved to your calendar.")});
   var rb=el.querySelector("#replyBtn");if(rb)rb.addEventListener("click",function(){window.__sendReply&&window.__sendReply(el)});
   el.querySelector("#statusBtn2").addEventListener("click",makeStatusImage);
   el.querySelector("#replayBtn").addEventListener("click",function(){
-    step=0;showEnvelope();window.scrollTo(0,0)});
+    step=0;showGiftOrEnvelope();window.scrollTo(0,0)});
+}
+
+
+/* ---------- fun & games ---------- */
+var DAILY_QUOTES=[
+ "Love is choosing the same person, every day. 💖",
+ "Your smile is my favourite place. ✨",
+ "Home is wherever your hand finds mine. 🤝",
+ "Every love story is beautiful, but ours is my favourite. 📖",
+ "You make ordinary days feel like magic. 🌹",
+ "Forever sounds short when it is with you. 💞",
+ "My favourite notification is you. 💌",
+ "In every universe, I would find you. 🌙",
+ "Love grows in the little moments. 🌱",
+ "You are my today and all my tomorrows. 💖",
+ "The best thing to hold onto is each other. 🫶",
+ "With you, even silence feels warm. ☕",
+ "Your heart is my favourite home. 🏡",
+ "I would choose you again and again. 💍"
+];
+function dailyQuoteText(){var d=new Date();var n=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);return DAILY_QUOTES[Math.abs(n)%DAILY_QUOTES.length]}
+function secretHash(v){v=String(v||"").trim().toLowerCase();var h=2166136261;for(var i=0;i<v.length;i++){h^=v.charCodeAt(i);h=Math.imul(h,16777619)}return "s"+(h>>>0).toString(36)}
+function lines(id,arr){$(id).value=(arr||[]).join("\n")}
+function renderQuizInputs(){
+  var host=$("quizList");if(!host)return;host.innerHTML="";
+  cfg.quiz.forEach(function(x,i){
+    var row=document.createElement("div");row.className="quiz-row";
+    var q=document.createElement("input");q.value=x.q;q.maxLength=100;q.placeholder="Question";q.setAttribute("aria-label","Quiz question "+(i+1));
+    q.addEventListener("input",function(){cfg.quiz[i].q=q.value});
+    var a=document.createElement("input");a.value=x.a;a.maxLength=70;a.placeholder="Answer";a.setAttribute("aria-label","Quiz answer "+(i+1));
+    a.addEventListener("input",function(){cfg.quiz[i].a=a.value});
+    var del=document.createElement("button");del.type="button";del.className="icon-btn";del.textContent="×";del.setAttribute("aria-label","Remove quiz question "+(i+1));
+    del.addEventListener("click",function(){cfg.quiz.splice(i,1);renderQuizInputs()});
+    row.appendChild(q);row.appendChild(a);row.appendChild(del);host.appendChild(row)});
+  $("addQuiz").classList.toggle("hidden",cfg.quiz.length>=5);
+}
+function bindToggle(id,key){
+  $(id).addEventListener("click",function(){cfg[key]=!cfg[key];this.classList.toggle("on",cfg[key]);this.setAttribute("aria-pressed",cfg[key]?"true":"false")});
+}
+function initFunCreator(){
+  $("addQuiz").addEventListener("click",function(){if(cfg.quiz.length<5){cfg.quiz.push({q:"",a:""});renderQuizInputs()}});
+  $("fSpin").value=cfg.spinOptions.join(", ");
+  lines("fFortune",cfg.fortune);lines("fBalloons",cfg.balloons);
+  $("fStarDate").value=cfg.starDate||cfg.date;
+  bindToggle("puzzleToggle","puzzle");bindToggle("giftToggle","giftBox");bindToggle("fireworksToggle","fireworks");
+}
+function togetherText(dateStr,names){
+  if(!dateStr)return "Pick your date.";
+  var start=new Date(dateStr+"T00:00:00");if(isNaN(start))return "Pick your date.";
+  var diff=Date.now()-start.getTime();if(diff<0)return "That date is still coming. 💖";
+  var sec=Math.floor(diff/1000),days=Math.floor(sec/86400),h=Math.floor(sec%86400/3600),m=Math.floor(sec%3600/60),ss=sec%60;
+  return (names?names+" — ":"")+days.toLocaleString()+" days · "+h+" hours · "+m+" minutes · "+ss+" seconds 💖";
+}
+function initDailyAndTogether(){
+  $("dailyQuote").textContent=dailyQuoteText();
+  var saved={};try{saved=JSON.parse(localStorage.getItem("surprise_together")||"{}")}catch(e){}
+  $("togetherNames").value=saved.names||"";$("togetherDate").value=saved.date||"";
+  function upd(){
+    $("togetherResult").textContent=togetherText($("togetherDate").value,$("togetherNames").value.trim());
+    try{localStorage.setItem("surprise_together",JSON.stringify({names:$("togetherNames").value.trim(),date:$("togetherDate").value}))}catch(e){}
+    if(!$("fTogether").value&&$("togetherDate").value)$("fTogether").value=$("togetherDate").value;
+  }
+  $("togetherNames").addEventListener("input",upd);$("togetherDate").addEventListener("input",upd);upd();setInterval(upd,1000);
+}
+function openSurpriseStart(){
+  var unlock=S.unlockAt?new Date(S.unlockAt):null;
+  if(unlock&&!isNaN(unlock)&&unlock>new Date())showCountdown(unlock);else showGiftOrEnvelope();
+}
+function showSecretGate(){
+  step=0;
+  var el=screen("<p class='for-name'>Secret surprise</p><h1 class='big-q'>Enter the secret code</h1>"+
+    "<div class='secret-box'><div class='field'><label for='secretInput'>Secret code</label><input id='secretInput' type='password' autocomplete='off' placeholder='Secret code'></div>"+
+    "<p class='sub-text' id='secretMsg'></p></div>"+nextBtn("Unlock","unlockBtn"));
+  function tryOpen(){
+    if(secretHash($("secretInput").value)===S.secretHash){rain(100);openSurpriseStart()}
+    else{$("secretMsg").textContent="Wrong code. Try again.";$("secretInput").value="";$("secretInput").focus()}
+  }
+  el.querySelector("#unlockBtn").addEventListener("click",tryOpen);
+  $("secretInput").addEventListener("keydown",function(e){if(e.key==="Enter")tryOpen()});
+  setTimeout(function(){$("secretInput").focus()},80);
+}
+function showGiftOrEnvelope(){if(S.giftBox)showGiftBox();else showEnvelope()}
+function showGiftBox(){
+  step=0;
+  var el=screen("<p class='for-name'>For "+esc(S.recipient)+"</p><h1 class='big-q'>A gift for you</h1>"+
+    "<button type='button' class='gift-box' id='giftBox' aria-label='Open gift box'><span class='gift-bow'>🎀</span><span class='gift-glow'>💖</span><span class='gift-lid'></span><span class='gift-body'></span><span class='gift-ribbon'></span></button>"+
+    "<p class='sub-text' id='giftHint'>Tap to open.</p>");
+  var opened=false;
+  el.querySelector("#giftBox").addEventListener("click",function(){
+    if(opened)return;opened=true;this.classList.add("open");$("giftHint").textContent="Opening…";
+    var r=this.getBoundingClientRect();burst(r.left+r.width/2,r.top+70,100);rain(90);
+    setTimeout(showEnvelope,reduced?80:950);
+  });
+}
+function gameNext(label,fn){return nextBtn(label)}
+function showGames(){showQuiz()}
+function showQuiz(){
+  if(!S.quiz.length){showSpin();return}
+  step=4;var idx=0,score=0;
+  function renderQ(){
+    var item=S.quiz[idx];
+    var wrong=["Your smile","More time with you","Online","Forever","Coffee","Your laugh"].filter(function(x){return x.toLowerCase()!==item.a.toLowerCase()});
+    var opts=[item.a,wrong[idx%wrong.length],wrong[(idx+2)%wrong.length]];
+    opts.sort(function(a,b){return ((a.length+idx)%3)-((b.length+idx)%3)});
+    var el=screen("<p class='for-name'>Quiz · "+(idx+1)+"/"+S.quiz.length+"</p><h1 class='big-q'>"+esc(item.q)+"</h1>"+
+      "<div class='quiz-opts'>"+opts.map(function(o){return "<button type='button' class='quiz-opt'>"+esc(o)+"</button>"}).join("")+"</div>"+
+      "<p class='sub-text' id='quizMsg'>Score: "+score+"</p>");
+    el.querySelectorAll(".quiz-opt").forEach(function(btn){
+      btn.addEventListener("click",function(){
+        var right=btn.textContent===item.a;
+        el.querySelectorAll(".quiz-opt").forEach(function(b){b.disabled=true;if(b.textContent===item.a)b.classList.add("right")});
+        if(right){score++;rain(60)}else btn.classList.add("wrong");
+        $("quizMsg").textContent=(right?"Correct! 💖":"Answer: "+item.a)+" · Score: "+score+"/"+S.quiz.length;
+        setTimeout(function(){idx++;if(idx<S.quiz.length)renderQ();else showQuizScore(score)},reduced?250:1050);
+      })});
+  }
+  function showQuizScore(finalScore){
+    var el=screen("<p class='for-name'>Quiz</p><span class='celebrate-emoji'>🏆</span><h1 class='big-q'>Score: "+finalScore+"/"+S.quiz.length+"</h1>"+
+      "<p class='sub-text'>"+(finalScore===S.quiz.length?"Perfect. You know us. 💖":"Sweet try. Love wins anyway. 💖")+"</p>"+nextBtn("Spin the wheel"));
+    rain(140);el.querySelector("#nextBtn").addEventListener("click",showSpin);
+  }
+  renderQ();
+}
+function showSpin(){
+  if(S.spinOptions.length<2){showFortune();return}
+  step=4;var colors=["#e91e63","#ff5c8a","#c9922e","#701a45","#ff8fab","#7b1fa2","#ef6c00","#00897b"];
+  var seg=360/S.spinOptions.length;
+  var gradient=S.spinOptions.map(function(_,i){return colors[i%colors.length]+" "+(i*seg)+"deg "+((i+1)*seg)+"deg"}).join(",");
+  var labels=S.spinOptions.map(function(o,i){
+    var a=(i*seg+seg/2-90)*Math.PI/180;
+    return "<span style='transform:translate("+Math.cos(a)*88+"px,"+Math.sin(a)*88+"px) translate(-50%,-50%) rotate("+(i*seg+seg/2)+"deg)'>"+esc(o)+"</span>"}).join("");
+  var el=screen("<p class='for-name'>Spin wheel</p><h1 class='big-q'>Spin our date</h1>"+
+    "<div class='wheel-wrap'><div class='wheel-pointer'>▼</div><div id='spinWheel' style='background:conic-gradient("+gradient+")'>"+labels+"</div><div class='wheel-hub'>💖</div></div>"+
+    "<p class='game-msg' id='spinMsg'>Tap spin.</p><div class='cal-row' style='justify-content:center'><button type='button' class='btn btn-primary' id='spinBtn'>Spin</button></div>"+nextBtn("Fortune cookie"));
+  var spinning=false,rotation=0;
+  el.querySelector("#spinBtn").addEventListener("click",function(){
+    if(spinning)return;spinning=true;this.disabled=true;$("spinMsg").textContent="Spinning…";
+    var pick=Math.floor(Math.random()*S.spinOptions.length);
+    var target=360-(pick*seg+seg/2);
+    rotation+=1440+((target-(rotation%360)+360)%360);
+    $("spinWheel").style.transform="rotate("+rotation+"deg)";
+    setTimeout(function(){
+      $("spinMsg").textContent="Our date: "+S.spinOptions[pick]+" 💖";rain(130);
+      var map={coffee:"coffee",dinner:"dinner",movie:"movie",picnic:"picnic","long drive":"drive"};
+      var key=S.spinOptions[pick].toLowerCase();
+      if(map[key])plan.activity=map[key];else{plan.activity="custom";plan.customActivity=S.spinOptions[pick]}
+      spinning=false;el.querySelector("#spinBtn").disabled=false;el.querySelector("#spinBtn").textContent="Spin again";
+    },reduced?100:4300);
+  });
+  el.querySelector("#nextBtn").addEventListener("click",showFortune);
+}
+function showFortune(){
+  if(!S.fortune.length){showBalloons();return}
+  step=4;var used=[];
+  var el=screen("<p class='for-name'>Fortune cookie</p><h1 class='big-q'>Tap the cookie</h1>"+
+    "<button type='button' class='cookie' id='cookieBtn' aria-label='Open fortune cookie'>🥠</button>"+
+    "<div class='game-card'><p class='game-msg' id='fortuneMsg'>Your fortune is inside.</p></div>"+nextBtn("Balloons"));
+  el.querySelector("#cookieBtn").addEventListener("click",function(){
+    this.classList.add("open");
+    var pool=S.fortune.filter(function(x){return used.indexOf(x)<0});
+    if(!pool.length){used=[];pool=S.fortune.slice()}
+    var msg=pool[Math.floor(Math.random()*pool.length)];used.push(msg);
+    $("fortuneMsg").textContent=msg;rain(70);
+    setTimeout(function(){el.querySelector("#cookieBtn").classList.remove("open")},500);
+  });
+  el.querySelector("#nextBtn").addEventListener("click",showBalloons);
+}
+function showBalloons(){
+  if(!S.balloons.length){showPuzzle();return}
+  step=4;var colors=["#e91e63","#ff5c8a","#c9922e","#7b1fa2","#00897b","#ef6c00","#701a45","#ff8fab"];
+  var el=screen("<p class='for-name'>Balloons</p><h1 class='big-q'>Pop the balloons</h1>"+
+    "<div class='balloon-field'>"+S.balloons.map(function(_,i){return "<button type='button' class='balloon' style='background:"+colors[i%colors.length]+";animation-delay:"+(i*.18)+"s' aria-label='Pop balloon "+(i+1)+"'>🎈</button>"}).join("")+"</div>"+
+    "<div class='game-card'><p class='game-msg' id='balloonMsg'>Tap a balloon.</p></div>"+nextBtn("Photo puzzle"));
+  el.querySelectorAll(".balloon").forEach(function(b,i){
+    b.addEventListener("click",function(){
+      if(b.classList.contains("popped"))return;b.classList.add("popped");b.textContent="💥";
+      $("balloonMsg").textContent=S.balloons[i];
+      var r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,45);
+    })});
+  el.querySelector("#nextBtn").addEventListener("click",showPuzzle);
+}
+function showPuzzle(){
+  if(!S.puzzle){showStarMap();return}
+  step=4;
+  var src=S.photos.length?S.photos[0].src:"";
+  var order=[0,1,2,3,4,5,6,7,8];
+  do{order.sort(function(){return Math.random()-.5})}while(order.every(function(v,i){return v===i}));
+  var el=screen("<p class='for-name'>Photo puzzle</p><h1 class='big-q'>Fix our photo</h1>"+
+    "<p class='sub-text'>Tap two pieces to swap.</p><div class='puzzle-grid' id='puzzleGrid'></div>"+
+    "<p class='game-msg' id='puzzleMsg'></p>"+nextBtn("Star map"));
+  var selected=null;
+  function draw(){
+    var grid=$("puzzleGrid");grid.innerHTML="";
+    order.forEach(function(piece,pos){
+      var b=document.createElement("button");b.type="button";b.className="puzzle-piece"+(piece===pos?" done":"")+(selected===pos?" sel":"");
+      b.setAttribute("aria-label","Puzzle piece "+(pos+1));
+      var x=(piece%3)*50,y=Math.floor(piece/3)*50;
+      if(src){b.style.backgroundImage="url('"+src+"')";b.style.backgroundPosition=x+"% "+y+"%"}
+      else{b.style.backgroundImage="linear-gradient(145deg,#ff8fab,#e91e63)";b.style.backgroundPosition=x+"% "+y+"%";b.textContent=piece===4?"💖":"✨";b.style.fontSize="34px";b.style.color="#fff"}
+      b.addEventListener("click",function(){
+        if(selected===null){selected=pos;draw();return}
+        var t=order[selected];order[selected]=order[pos];order[pos]=t;selected=null;draw();
+        if(order.every(function(v,i){return v===i})){$("puzzleMsg").textContent="Perfect — just like us. 💖";rain(160)}
+      });
+      grid.appendChild(b)});
+  }
+  draw();
+  el.querySelector("#nextBtn").addEventListener("click",showStarMap);
+}
+function seededRand(seed){var x=seed||1234567;return function(){x=(x*1103515245+12345)%2147483648;return x/2147483648}}
+function showStarMap(){
+  step=4;
+  var d=new Date(S.starDate+"T12:00:00");
+  var label=isNaN(d)?S.starDate:d.toLocaleDateString(undefined,{day:"numeric",month:"long",year:"numeric"});
+  var el=screen("<p class='for-name'>Star map</p><h1 class='big-q'>The stars on "+esc(label)+"</h1>"+
+    "<canvas id='starCanvas' width='640' height='640' aria-label='Star map'></canvas>"+
+    "<p class='sub-text'>"+esc(S.recipient)+" &amp; "+esc(S.sender)+"</p>"+nextBtn(S.togetherSince?"Together counter":"Read the letter"));
+  var c=$("starCanvas"),x=c.getContext("2d");
+  var g=x.createRadialGradient(320,300,40,320,320,460);g.addColorStop(0,"#3b1145");g.addColorStop(.55,"#1d082b");g.addColorStop(1,"#08020f");
+  x.fillStyle=g;x.fillRect(0,0,640,640);
+  var seed=0;String(S.starDate+S.recipient+S.sender).split("").forEach(function(ch){seed=(seed*31+ch.charCodeAt(0))%2147483647});
+  var rnd=seededRand(seed),stars=[];
+  for(var i=0;i<260;i++){var sx=rnd()*640,sy=rnd()*640,r=.7+rnd()*2.3;stars.push({x:sx,y:sy,r:r});
+    x.beginPath();x.arc(sx,sy,r,0,Math.PI*2);x.fillStyle="rgba(255,255,255,"+(.45+rnd()*.55)+")";x.fill()}
+  x.strokeStyle="rgba(255,143,171,.75)";x.lineWidth=2;x.beginPath();
+  var pts=[];for(var j=0;j<28;j++){var a=(j/28)*Math.PI*2;var hx=16*Math.pow(Math.sin(a),3);var hy=13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a);pts.push({x:320+hx*10,y:315-hy*10})}
+  pts.forEach(function(pt,i){if(i===0)x.moveTo(pt.x,pt.y);else x.lineTo(pt.x,pt.y)});x.closePath();x.stroke();
+  pts.forEach(function(pt){x.beginPath();x.arc(pt.x,pt.y,5,0,Math.PI*2);x.fillStyle="#ffd166";x.fill()});
+  x.font="italic 700 44px Georgia";x.textAlign="center";x.fillStyle="#fff";x.fillText("💖",320,332);
+  x.font="italic 28px Georgia";x.fillStyle="#ffd6e4";x.fillText(label,320,585);
+  el.querySelector("#nextBtn").addEventListener("click",function(){if(S.togetherSince)showTogether();else showLetter()});
+}
+function showTogether(){
+  step=5;
+  var el=screen("<p class='for-name'>Together counter</p><h1 class='big-q'>"+esc(S.recipient)+" &amp; "+esc(S.sender)+"</h1>"+
+    "<div class='game-card'><p class='game-msg' id='togetherLive'></p></div>"+nextBtn("Read the letter"));
+  function upd(){if(!$("togetherLive")){clearInterval(t);return}$("togetherLive").textContent=togetherText(S.togetherSince,"")}
+  upd();var t=setInterval(upd,1000);
+  el.querySelector("#nextBtn").addEventListener("click",function(){clearInterval(t);showLetter()});
+}
+function typeClick(){
+  try{
+    if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==="suspended")audioCtx.resume();
+    tone(1250+Math.random()*250,.035,.018,"square");
+  }catch(e){}
+}
+var fireworksTimer=null;
+function launchFireworks(){
+  if(reduced)return;
+  var c=$("fireworksCanvas"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;
+  var rockets=[],sparks=[],start=Date.now();
+  clearInterval(fireworksTimer);
+  function launch(){
+    rockets.push({x:innerWidth*(.15+Math.random()*.7),y:innerHeight,vy:-(9+Math.random()*4),target:innerHeight*(.15+Math.random()*.35),color:CONF_COLORS[Math.floor(Math.random()*CONF_COLORS.length)]});
+  }
+  launch();launch();
+  fireworksTimer=setInterval(function(){
+    x.clearRect(0,0,c.width,c.height);
+    if(Date.now()-start<5200&&Math.random()<.16)launch();
+    rockets=rockets.filter(function(r){
+      r.y+=r.vy;x.beginPath();x.arc(r.x,r.y,3,0,Math.PI*2);x.fillStyle=r.color;x.fill();
+      if(r.y<=r.target){
+        for(var i=0;i<70;i++){var a=Math.random()*Math.PI*2,v=2+Math.random()*6;sparks.push({x:r.x,y:r.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,color:r.color})}
+        return false}return true});
+    sparks=sparks.filter(function(p){
+      p.x+=p.vx;p.y+=p.vy;p.vy+=.045;p.vx*=.985;p.life-=.012;
+      x.globalAlpha=Math.max(0,p.life);x.beginPath();x.arc(p.x,p.y,2.4,0,Math.PI*2);x.fillStyle=p.color;x.fill();x.globalAlpha=1;
+      return p.life>0});
+    if(Date.now()-start>7500&&!rockets.length&&!sparks.length){clearInterval(fireworksTimer);x.clearRect(0,0,c.width,c.height)}
+  },16);
 }
 
 /* ---------- init ---------- */
@@ -2070,7 +2444,7 @@ function initCreator(){
   setInterval(function(){refreshBirthday();refreshAnniversary();refreshVoiceNote()},60000);
   setOccasion("date",false);
   creatorActivity("coffee");
-  renderThemeChips();renderMelodyChips();renderExtraChips();renderPromises();renderTimelineInputs();
+  renderThemeChips();renderMelodyChips();renderExtraChips();renderPromises();renderTimelineInputs();renderQuizInputs();initFunCreator();initDailyAndTogether();
   applyFrame(cfg.frame);applyEffect(cfg.effect);
   renderPhotos();
   $("fRecipient").addEventListener("input",updateNamePreview);
@@ -2120,7 +2494,7 @@ function sbInsert(table,row){return fetch(SB_URL+"/rest/v1/"+table,{method:"POST
 document.getElementById("createBtn").addEventListener("click",function(){
   try{var c=cfg;
     var base={id:c.id,occasion:c.occ,recipient:c.recipient,sender:c.sender,question:c.question,letter:c.letter,wishes:c.wishes,photos:c.photos,song_name:c.songName||"",melody:!!c.melody,activity:c.activity,custom_activity:c.customActivity||"",plan_date:c.date,plan_time:c.time,place:c.place};
-    var full=Object.assign({},base,{theme:c.theme||"pink",melody_choice:c.melodyChoice||"sweet",scratch:c.scratch||"",voice:c.voice||"",unlock_at:c.unlockAt?new Date(c.unlockAt).toISOString():null,frame:c.frame||"none",stickers:c.stickers||[],effect:c.effect||"hearts",love_meter:c.loveMeter!==false,timeline:c.timeline||[],promises:c.promises||[]});
+    var full=Object.assign({},base,{theme:c.theme||"pink",melody_choice:c.melodyChoice||"sweet",scratch:c.scratch||"",voice:c.voice||"",unlock_at:c.unlockAt?new Date(c.unlockAt).toISOString():null,frame:c.frame||"none",stickers:c.stickers||[],effect:c.effect||"hearts",love_meter:c.loveMeter!==false,timeline:c.timeline||[],promises:c.promises||[],quiz:c.quiz||[],spin_options:c.spinOptions||[],fortune_messages:c.fortune||[],star_date:c.starDate||null,balloon_messages:c.balloons||[],puzzle:c.puzzle!==false,together_since:c.togetherSince||null,secret_code_hash:c.secretHash||"",gift_box:c.giftBox!==false,fireworks:c.fireworks!==false,daily_quote:c.dailyQuote!==false});
     sbInsert("surprise_creations",full).then(function(r){if(!r.ok)sbInsert("surprise_creations",base).catch(function(){})}).catch(function(){});
   }catch(e){}
 });

@@ -260,3 +260,20 @@ alter table public.surprise_creations
  add column if not exists timeline jsonb default '[]'::jsonb,
  add column if not exists promises jsonb default '[]'::jsonb;
 notify pgrst, 'reload schema';
+
+-- Fun & games (2026-12-19): quiz, spin wheel, fortune cookie, star map,
+-- balloons, photo puzzle, together counter, secret code, gift box,
+-- fireworks and daily quote.
+alter table public.surprise_creations
+ add column if not exists quiz jsonb default '[]'::jsonb,
+ add column if not exists spin_options jsonb default '[]'::jsonb,
+ add column if not exists fortune_messages jsonb default '[]'::jsonb,
+ add column if not exists star_date date,
+ add column if not exists balloon_messages jsonb default '[]'::jsonb,
+ add column if not exists puzzle boolean default true,
+ add column if not exists together_since date,
+ add column if not exists secret_code_hash text,
+ add column if not exists gift_box boolean default true,
+ add column if not exists fireworks boolean default true,
+ add column if not exists daily_quote boolean default true;
+notify pgrst, 'reload schema';
