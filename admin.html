@@ -14,6 +14,8 @@ b,strong{font-weight:600}
 .card.evt{border-left:4px solid var(--rose)}
 .card.evt.reply{border-left-color:#1faa55}
 .card.evt.msg{border-left-color:#25d366}
+.card.evt.seen{border-left-color:#c9922e}
+audio{width:100%;margin-top:6px}
 .title{font-size:16px;font-weight:600}
 .when{color:var(--muted);font-size:13px;margin-top:2px}
 .meta{color:var(--muted);font-size:13.5px}
@@ -92,6 +94,7 @@ pre{background:#fff8fa;border:1px solid var(--line)}
 <button class="tab" data-tab="replies">Replies (<span id="rCount">0</span>)</button>
 <button class="tab" data-tab="messages">Messages (<span id="mCount">0</span>)</button>
 <button class="tab" data-tab="love">Love (<span id="lCount">0</span>)</button>
+<button class="tab" data-tab="seen">Seen (<span id="sCount">0</span>)</button>
 </div>
 <div class="bar">
 <input id="q" type="search" placeholder="Search name">
@@ -102,10 +105,11 @@ pre{background:#fff8fa;border:1px solid var(--line)}
 <div id="tab-replies" style="display:none"></div>
 <div id="tab-messages" style="display:none"></div>
 <div id="tab-love" style="display:none"></div>
+<div id="tab-seen" style="display:none"></div>
 </div>
 </div>
 <script>
-var SB="https://vrguzimexivngemtffxe.supabase.co",KEY="sb_publishable_y8SE08yxx42L0ZnGAH-yxg_i87uZpO0",token=sessionStorage.getItem("sb_token")||"",CS=[],RS=[],MS=[],msgErr="",LS=[],loveErr="";
+var SB="https://vrguzimexivngemtffxe.supabase.co",KEY="sb_publishable_y8SE08yxx42L0ZnGAH-yxg_i87uZpO0",token=sessionStorage.getItem("sb_token")||"",CS=[],RS=[],MS=[],msgErr="",LS=[],loveErr="",VS=[],viewErr="";
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function asArray(v){if(Array.isArray(v))return v;if(typeof v==="string"&&v.trim()){try{var x=JSON.parse(v);return Array.isArray(x)?x:[x]}catch(e){return[]}}if(v&&typeof v==="object")return[v];return[]}
 function photosOf(c){return asArray(c&&c.photos).map(function(p){if(typeof p==="string")return{src:p,cap:""};p=p||{};return{src:p.src||p.url||p.data||p.dataUrl||"",cap:p.cap||p.caption||""}}).filter(function(p){return p.src})}
@@ -120,7 +124,7 @@ function fmtWhen(iso){if(!iso)return"—";var d=new Date(iso);if(isNaN(d))return
  return days[pk.getUTCDay()]+", "+pk.getUTCDate()+" "+months[pk.getUTCMonth()]+" "+pk.getUTCFullYear()+" · "+h12+":"+mn+" "+ampm+" (PKT)";}
 async function api(path,method,body){var r=await fetch(SB+path,{method:method||"GET",headers:{apikey:KEY,Authorization:"Bearer "+token,"Content-Type":"application/json",Prefer:"return=minimal"},body:body?JSON.stringify(body):undefined});if(!r.ok){var t=await r.text();throw new Error(r.status+" "+t.slice(0,160))}var txt=await r.text();return txt?JSON.parse(txt):null}
 window.zoom=function(src){document.getElementById("lightImg").src=src;document.getElementById("lightbox").style.display="flex"};
-window.delCreation=async function(id,btn){if(!confirm("Delete this creation permanently?"))return;btn.disabled=true;btn.textContent="Deleting…";try{await api("/rest/v1/surprise_replies?creation_id=eq."+encodeURIComponent(id),"DELETE");await api("/rest/v1/surprise_creations?id=eq."+encodeURIComponent(id),"DELETE");await load()}catch(e){btn.disabled=false;btn.textContent="Delete";alert("Delete failed: "+e.message)}};
+window.delCreation=async function(id,btn){if(!confirm("Delete this creation permanently?"))return;btn.disabled=true;btn.textContent="Deleting…";try{await api("/rest/v1/surprise_replies?creation_id=eq."+encodeURIComponent(id),"DELETE");try{await api("/rest/v1/surprise_views?creation_id=eq."+encodeURIComponent(id),"DELETE")}catch(e){}await api("/rest/v1/surprise_creations?id=eq."+encodeURIComponent(id),"DELETE");await load()}catch(e){btn.disabled=false;btn.textContent="Delete";alert("Delete failed: "+e.message)}};
 window.hideCard=function(btn){btn.closest(".card").style.display="none"};
 window.clearLove=async function(btn){if(!confirm("Clear the love count? The site count will go back to 0."))return;btn.disabled=true;btn.textContent="Clearing…";try{await api("/rest/v1/rpc/love_clear","POST",{});await load()}catch(e){btn.disabled=false;btn.textContent="Clear love count";alert("Clear failed. Run the setup SQL first. ("+e.message+")")}};
 window.delMessage=async function(id,btn){if(!confirm("Delete this message?"))return;btn.disabled=true;btn.textContent="Deleting…";try{await api("/rest/v1/surprise_messages?id=eq."+encodeURIComponent(id),"DELETE");await load()}catch(e){btn.disabled=false;btn.textContent="Delete";alert("Delete failed: "+e.message)}};
@@ -148,7 +152,11 @@ function creationCard(c,idx){
  '<div class="label">Question</div><p style="margin:0">'+esc(c.question)+'</p>'+
  '<div class="label">Letter</div><pre>'+esc(c.letter)+'</pre>'+
  '<div class="label">Wish cards</div><p style="margin:0">'+esc(wishesOf(c).join(" · "))+'</p>'+thumbsHtml(c,idx)+
- '<div class="label">Song</div><p style="margin:0">'+esc(c.song_name||(c.melody?"Built-in melody":"—"))+'</p>'+
+ '<div class="label">Song</div><p style="margin:0">'+esc(c.song_name||(c.melody?("Built-in melody"+(c.melody_choice?" ("+c.melody_choice+")":"")):"—"))+'</p>'+
+ '<div class="label">Theme</div><p style="margin:0">'+esc(c.theme||"pink")+'</p>'+
+ (c.scratch?'<div class="label">Scratch card</div><pre>'+esc(c.scratch)+'</pre>':"")+
+ (c.unlock_at?'<div class="label">Opens at</div><p style="margin:0">'+fmtWhen(c.unlock_at)+'</p>':"")+
+ (c.voice?'<div class="label">Voice note</div><audio controls src="'+esc(c.voice)+'"></audio>':"")+
  '<div class="label">Plan</div><p style="margin:0">'+esc([c.activity,c.custom_activity,c.plan_date,c.plan_time,c.place].filter(Boolean).join(" · "))+'</p>'+
  '<div class="actions">'+allBtn+'<button class="btn-danger btn-small" onclick="delCreation(\''+esc(c.id)+'\',this)">Delete</button><button class="btn-ghost btn-small" onclick="hideCard(this)">Hide</button></div></div>'
 }
@@ -160,6 +168,8 @@ function messageCard(m){
  var wa=d?'<a href="https://wa.me/'+d+'?text='+encodeURIComponent("Hello "+(m.name||"")+", replying to your message: ")+'" target="_blank" rel="noopener"><button class="btn-green btn-small">Reply on WhatsApp</button></a>':"";
  return '<div class="card evt msg"><div class="title">'+esc(m.name)+'</div><div class="when">'+fmtWhen(m.created_at)+'</div><div class="label">WhatsApp</div><p style="margin:0">'+esc(m.whatsapp)+'</p><pre>'+esc(m.message)+'</pre><div class="actions">'+wa+'<button class="btn-danger btn-small" onclick="delMessage('+m.id+',this)">Delete</button><button class="btn-ghost btn-small" onclick="hideCard(this)">Hide</button></div></div>'
 }
+function seenCard(v){
+ return '<div class="card evt seen"><div class="title">Seen — '+esc(v.recipient)+' opened '+esc(v.sender)+'\'s surprise ('+esc(v.occasion)+')</div><div class="when">'+fmtWhen(v.created_at)+'</div></div>'}
 function render(){
  var cs=CS.map(function(c,i){return{c:c,i:i}}).filter(function(x){return match(x.c)});
  var rs=RS.filter(match);
@@ -174,9 +184,16 @@ function render(){
   if(c.letter)added.push("letter");if(wishesOf(c).length)added.push(wishesOf(c).length+" wish cards");
   if(c.song_name||c.melody)added.push("song: "+esc(c.song_name||"built-in melody"));
   if(c.plan_date||c.activity)added.push("plan: "+esc(c.activity||"")+" "+esc(c.plan_date||"")+" "+esc(c.plan_time||""));
+  if(c.theme)added.push("theme: "+esc(c.theme));
+  if(c.scratch)added.push("scratch card");
+  if(c.voice)added.push("voice note");
+  if(c.unlock_at)added.push("countdown");
   evts.push({t:c.created_at,html:'<div class="card evt"><div class="title">New creation — '+esc(c.sender)+' → '+esc(c.recipient)+'</div><div class="when">'+fmtWhen(c.created_at)+'</div><p style="margin:10px 0 0"><span class="meta">Added:</span> '+added.join(" · ")+'</p><p class="meta" style="margin:4px 0 0">Question: '+esc(c.question)+'</p>'+thumbsHtml(c,x.i)+'</div>'});});
  rs.forEach(function(r){evts.push({t:r.created_at,html:'<div class="card evt reply"><div class="title">Reply — '+esc(r.recipient)+' to '+esc(r.sender)+' ('+esc(r.occasion)+')</div><div class="when">'+fmtWhen(r.created_at)+'</div><pre>'+esc(r.reply)+'</pre></div>'});});
  ms.forEach(function(m){evts.push({t:m.created_at,html:messageCard(m)})});
+ VS.filter(match).forEach(function(v){evts.push({t:v.created_at,html:seenCard(v)})});
+ document.getElementById("sCount").textContent=VS.length;
+ document.getElementById("tab-seen").innerHTML=(viewErr?'<p class="empty">Seen tracking is not set up yet. Run the setup SQL. ('+esc(viewErr)+')</p>':"")+(VS.filter(match).map(seenCard).join("")||'<p class="empty">No views yet.</p>');
  evts.sort(function(a,b){return new Date(b.t)-new Date(a.t)});
  document.getElementById("hCount").textContent=evts.length;
 
@@ -194,11 +211,12 @@ async function load(){
  RS=await api("/rest/v1/surprise_replies?select=*&order=created_at.desc&limit=200");
  try{MS=await api("/rest/v1/surprise_messages?select=*&order=created_at.desc&limit=200");msgErr=""}catch(e){MS=[];msgErr=e.message}
  try{LS=await api("/rest/v1/surprise_love?select=*&order=taps.desc&limit=500");loveErr=""}catch(e){LS=[];loveErr=e.message}
+ try{VS=await api("/rest/v1/surprise_views?select=*&order=created_at.desc&limit=500");viewErr=""}catch(e){VS=[];viewErr=e.message}
  render();
 }
 document.querySelectorAll(".tab").forEach(function(b){b.onclick=function(){
  document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("on")});b.classList.add("on");
- ["history","creations","replies","messages","love"].forEach(function(t){document.getElementById("tab-"+t).style.display=t===b.dataset.tab?"block":"none"});}});
+ ["history","creations","replies","messages","love","seen"].forEach(function(t){document.getElementById("tab-"+t).style.display=t===b.dataset.tab?"block":"none"});}});
 document.getElementById("q").oninput=render;
 document.getElementById("occ").onchange=render;
 function jwtEmail(){try{var b=token.split(".")[1].replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";return JSON.parse(atob(b)).email||""}catch(e){return""}}

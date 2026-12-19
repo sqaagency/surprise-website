@@ -525,6 +525,26 @@ h1,h2,h3,.big-q{font-weight:700!important;color:var(--plum)}
 .summary .row b{color:#ffb3c9}
 .toast{background:var(--plum);color:#fff;font-weight:700}
 footer{color:var(--muted)}footer b{color:var(--plum2)}
+
+/* themes + new features */
+body[data-theme="red"]{--rose:#c62828;--rose2:#ef5350;--blush:#ffe0e0;--plum:#4a0d0d;--plum2:#7a1a1a;--line:#f3caca;--muted:#8a5a5a;background:radial-gradient(900px 500px at 15% -5%,#ffcdd2 0,transparent 60%),linear-gradient(180deg,#fff5f5,#fff 55%,#fff5f5)}
+body[data-theme="purple"]{--rose:#7b1fa2;--rose2:#ba68c8;--blush:#f3e5f5;--plum:#2a0a3a;--plum2:#4a148c;--line:#e1bee7;--muted:#7a5a8a;background:radial-gradient(900px 500px at 15% -5%,#e1bee7 0,transparent 60%),linear-gradient(180deg,#faf5ff,#fff 55%,#faf5ff)}
+body[data-theme="golden"]{--rose:#b8860b;--rose2:#e6b800;--blush:#fff3d6;--plum:#4a3200;--plum2:#7a5500;--line:#f0dfae;--muted:#8a7350;background:radial-gradient(900px 500px at 15% -5%,#ffe9b3 0,transparent 60%),linear-gradient(180deg,#fffaf0,#fff 55%,#fffaf0)}
+.theme-dot{display:inline-block;width:16px;height:16px;border-radius:50%;vertical-align:-3px;margin-right:7px;border:1px solid rgba(0,0,0,.15)}
+.countdown{display:flex;gap:10px;justify-content:center;margin:28px 0;flex-wrap:wrap}
+.countdown .cd{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);min-width:74px;padding:16px 8px}
+.countdown .cd b{display:block;font-size:34px;color:var(--rose)}
+.countdown .cd span{font-size:13px;color:var(--muted)}
+.scratch-wrap{position:relative;max-width:480px;height:220px;margin:26px auto;border-radius:20px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);background:#fff}
+.scratch-msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;font-size:22px;color:var(--plum);text-align:center}
+#scratchCanvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer}
+.slideshow{position:relative;max-width:520px;margin:24px auto;border-radius:20px;overflow:hidden;box-shadow:var(--shadow);background:#fff;border:1px solid var(--line)}
+.slideshow img{width:100%;height:340px;object-fit:cover;display:block;transition:opacity .6s}
+.slideshow .cap{padding:12px;font-size:15px;color:var(--plum2)}
+.slideshow .dots{padding:0 0 12px;color:var(--rose);letter-spacing:4px;font-size:13px}
+.qr-box{text-align:center;margin-top:14px}
+.qr-box img{width:220px;height:220px;border:1px solid var(--line);border-radius:16px;background:#fff;padding:8px}
+.voice-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
 </style>
 </head>
 <body>
@@ -569,7 +589,7 @@ footer{color:var(--muted)}footer b{color:var(--plum2)}
     <h2><span class="num">1</span> Who is it for?</h2>
     
     <div class="occasions" id="occasions" role="radiogroup" aria-label="Occasion">
-      <button type="button" class="occ locked" data-occ="birthday" aria-disabled="true" aria-label="Birthday — coming soon, locked"><span class="lock-badge">Locked</span><span class="ico">🎂</span>Birthday<span class="soon">Coming soon</span></button>
+      <button type="button" class="occ locked" data-occ="birthday" aria-disabled="true" aria-label="Birthday — unlocks 4 Jan 2027"><span class="lock-badge">Locked</span><span class="ico">🎂</span>Birthday<span class="soon">Unlocks 4 Jan 2027</span></button>
       <button type="button" class="occ" data-occ="proposal"><span class="ico">💍</span>Proposal</button>
       <button type="button" class="occ" data-occ="confession"><span class="ico">💌</span>Confession</button>
       <button type="button" class="occ" data-occ="date"><span class="ico">🌹</span>Date</button>
@@ -584,6 +604,7 @@ footer{color:var(--muted)}footer b{color:var(--plum2)}
       For <b id="prevRecipient" class="fallback">Someone Special</b> ·
       From <b id="prevSender" class="fallback">Someone who cares</b>
     </div>
+    <div class="field" style="margin-top:14px"><label>Theme</label><div class="chips" id="themeChips"></div></div>
     <div class="field" style="margin-top:14px">
       <label for="fQuestion">The question</label>
       <input id="fQuestion" maxlength="120" autocomplete="off">
@@ -595,6 +616,7 @@ footer{color:var(--muted)}footer b{color:var(--plum2)}
     
     <div class="field"><textarea id="fLetter" maxlength="1200" rows="6"></textarea></div>
     <p class="sign-preview">— <span id="prevSign" class="fallback">Someone who cares</span></p>
+    <div class="field" style="margin-top:14px"><label for="fScratch">Scratch card message</label><input id="fScratch" maxlength="120" placeholder="Hidden message (optional)" autocomplete="off"></div>
   </section>
 
   <section class="panel">
@@ -620,6 +642,12 @@ footer{color:var(--muted)}footer b{color:var(--plum2)}
       <div><b>Built-in melody</b></div>
       <button type="button" class="btn btn-ghost" id="melodyTest" style="flex:0 0 auto">Hear it</button>
     </div>
+    <div class="field" style="margin-top:16px"><label>Melody</label><div class="chips" id="melodyChips"></div></div>
+    <div class="field" style="margin-top:16px"><label>Voice note</label>
+      <div class="voice-row"><button type="button" class="btn btn-ghost" id="voiceBtn" style="flex:0 0 auto">Record</button><span id="voiceStatus" class="sub">Up to 30 seconds.</span></div>
+      <audio id="voicePreview" controls class="hidden"></audio>
+      <button type="button" class="add-btn hidden" id="voiceDel">Delete voice note</button>
+    </div>
     <div class="field" style="margin-top:16px">
       <label for="songInput">Your song</label>
       <input type="file" id="songInput" accept="audio/*">
@@ -641,6 +669,7 @@ footer{color:var(--muted)}footer b{color:var(--plum2)}
       <div class="field"><label for="fDate">Date</label><input type="date" id="fDate"></div>
       <div class="field"><label for="fTime">Time</label><input type="time" id="fTime"></div>
     </div>
+    <div class="field" style="margin-top:14px"><label for="fUnlock">Surprise opens at</label><input type="datetime-local" id="fUnlock"></div>
     <div class="field" style="margin-top:14px">
       <label for="fPlace">Place</label>
       <input id="fPlace" maxlength="80" placeholder="Place" autocomplete="off">
@@ -661,6 +690,8 @@ footer{color:var(--muted)}footer b{color:var(--plum2)}
         <label for="baseLink">Page link</label>
         <input id="baseLink" placeholder="https://…" autocomplete="off">
       </div>
+      <div class="qr-box hidden" id="qrBox"><img id="qrImg" alt="Surprise QR code"><div class="cta-row" style="margin-top:10px"><button type="button" class="btn btn-ghost" id="qrDownload">Download QR</button><button type="button" class="btn btn-ghost" id="shareBtn">Share</button></div></div>
+      <p class="note hidden" id="qrNote"></p>
       <div class="cta-row" style="margin-top:10px">
         <button type="button" class="btn btn-ghost" id="buildFullBtn">Build link</button>
         <button type="button" class="btn btn-ghost" id="copyBtn">Copy</button>
@@ -748,7 +779,7 @@ var cfg={
   occ:"date",recipient:"",sender:"",
   question:PRESETS.date.question,letter:PRESETS.date.letter,
   wishes:PRESETS.date.wishes.slice(),photos:[],melody:true,
-  activity:"coffee",customActivity:"",date:tomorrowStr(),time:"17:00",place:PRESETS.date.place
+  activity:"coffee",customActivity:"",date:tomorrowStr(),time:"17:00",place:PRESETS.date.place,theme:"pink",melodyChoice:"sweet",scratch:"",voice:"",unlockAt:""
 };
 var letterDirty=false,wishesDirty=false,uploadedSongUrl=null,isPreview=false;
 
@@ -813,8 +844,13 @@ function runConfetti(){
 
 /* ---------- built-in melody (original tones) ---------- */
 var audioCtx=null,melodyTimer=null,melodyOn=false,noteIdx=0;
-var MELODY=[523.25,587.33,659.25,783.99,659.25,587.33,523.25,440,493.88,523.25,587.33,659.25,587.33,523.25,0,0];
-var BASS=[261.63,0,329.63,0,349.23,0,329.63,0,261.63,0,329.63,0,293.66,0,261.63,0];
+var MELODIES={
+ sweet:{label:"Sweet",tempo:460,wave:"sine",notes:[523.25,587.33,659.25,783.99,659.25,587.33,523.25,440,493.88,523.25,587.33,659.25,587.33,523.25,0,0],bass:[261.63,0,329.63,0,349.23,0,329.63,0,261.63,0,329.63,0,293.66,0,261.63,0]},
+ dreamy:{label:"Dreamy",tempo:620,wave:"triangle",notes:[440,523.25,659.25,880,783.99,659.25,587.33,523.25,440,392,440,523.25,493.88,440,0,0],bass:[220,0,0,261.63,0,0,196,0,220,0,0,261.63,0,0,220,0]},
+ happy:{label:"Happy",tempo:340,wave:"triangle",notes:[523.25,659.25,783.99,1046.5,783.99,659.25,587.33,659.25,523.25,587.33,659.25,783.99,659.25,587.33,523.25,0],bass:[261.63,0,392,0,349.23,0,392,0,261.63,0,392,0,293.66,0,261.63,0]},
+ romantic:{label:"Romantic",tempo:540,wave:"sine",notes:[392,493.88,587.33,659.25,587.33,493.88,440,392,349.23,440,523.25,493.88,440,392,0,0],bass:[196,0,246.94,0,220,0,196,0,174.61,0,220,0,196,0,196,0]}
+};
+var MELODY=MELODIES.sweet.notes,BASS=MELODIES.sweet.bass;
 function tone(freq,dur,vol,type){
   if(!freq)return;
   var o=audioCtx.createOscillator(),g=audioCtx.createGain(),t=audioCtx.currentTime;
@@ -828,12 +864,13 @@ function startMelody(){
   if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
   if(audioCtx.state==="suspended")audioCtx.resume();
   melodyOn=true;noteIdx=0;updateMusicFab();
+  var m=MELODIES[(S&&S.melodyChoice)||cfg.melodyChoice]||MELODIES.sweet;
   var step=function(){
-    tone(MELODY[noteIdx%MELODY.length],.85,.14,"sine");
-    tone(MELODY[noteIdx%MELODY.length]*2,.5,.035,"triangle");
-    tone(BASS[noteIdx%BASS.length],1.1,.07,"sine");
+    tone(m.notes[noteIdx%m.notes.length],.85,.14,m.wave);
+    tone(m.notes[noteIdx%m.notes.length]*2,.5,.035,"triangle");
+    tone(m.bass[noteIdx%m.bass.length],1.1,.07,"sine");
     noteIdx++};
-  step();melodyTimer=setInterval(step,460);
+  step();melodyTimer=setInterval(step,m.tempo);
 }
 function stopMelody(){melodyOn=false;clearInterval(melodyTimer);updateMusicFab()}
 function updateMusicFab(){
@@ -871,11 +908,70 @@ function setOccasion(occ,fromUser){
   if(fromUser&&!$("fPlace").dataset.touched){$("fPlace").value=p.place;cfg.place=p.place}
   updatePlanPanel(occ);
 }
+var BIRTHDAY_UNLOCK=new Date(2027,0,4,0,0,0);
+function birthdayLocked(){return new Date()<BIRTHDAY_UNLOCK}
+function refreshBirthday(){
+  var b=document.querySelector('.occ[data-occ="birthday"]');if(!b)return;
+  if(!birthdayLocked()){b.classList.remove("locked");b.removeAttribute("aria-disabled");
+    var badge=b.querySelector(".lock-badge");if(badge)badge.remove();
+    var soon=b.querySelector(".soon");if(soon)soon.remove();
+    b.setAttribute("aria-label","Birthday");}
+}
+var THEMES=[{id:"pink",label:"Pink",color:"#e91e63"},{id:"red",label:"Red",color:"#c62828"},{id:"purple",label:"Purple",color:"#7b1fa2"},{id:"golden",label:"Golden",color:"#b8860b"}];
+function applyTheme(t){if(!THEMES.some(function(x){return x.id===t}))t="pink";
+  if(t==="pink")document.body.removeAttribute("data-theme");else document.body.setAttribute("data-theme",t);return t}
+function renderThemeChips(){
+  var host=$("themeChips");host.innerHTML="";
+  THEMES.forEach(function(t){var b=document.createElement("button");b.type="button";
+    b.className="chip"+(cfg.theme===t.id?" sel":"");
+    b.innerHTML="<span class='theme-dot' style='background:"+t.color+"'></span>"+t.label;
+    b.addEventListener("click",function(){cfg.theme=t.id;applyTheme(t.id);renderThemeChips()});
+    host.appendChild(b)});}
+function renderMelodyChips(){
+  var host=$("melodyChips");host.innerHTML="";
+  Object.keys(MELODIES).forEach(function(id){var b=document.createElement("button");b.type="button";
+    b.className="chip"+(cfg.melodyChoice===id?" sel":"");b.textContent=MELODIES[id].label;
+    b.addEventListener("click",function(){cfg.melodyChoice=id;renderMelodyChips();
+      if(melodyOn){stopMelody();startMelody()}});
+    host.appendChild(b)});}
+/* voice note recorder: max 30s */
+var voiceRecorder=null,voiceChunks=[],voiceTimerInt=null,voiceStarted=0;
+function stopVoiceUI(){$("voiceBtn").textContent="Record";clearInterval(voiceTimerInt)}
+$("voiceBtn").addEventListener("click",function(){
+  if(voiceRecorder&&voiceRecorder.state==="recording"){voiceRecorder.stop();return}
+  if(!navigator.mediaDevices||!window.MediaRecorder){toast("Recording is not supported here.");return}
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+    voiceChunks=[];voiceRecorder=new MediaRecorder(stream);
+    voiceRecorder.ondataavailable=function(e){if(e.data.size)voiceChunks.push(e.data)};
+    voiceRecorder.onstop=function(){
+      stream.getTracks().forEach(function(t){t.stop()});stopVoiceUI();
+      var blob=new Blob(voiceChunks,{type:voiceRecorder.mimeType||"audio/webm"});
+      var reader=new FileReader();
+      reader.onload=function(){
+        if(reader.result.length>450000){toast("Voice note is too long. Record a shorter one.");$("voiceStatus").textContent="Too long. Try again.";return}
+        cfg.voice=reader.result;
+        var a=$("voicePreview");a.src=cfg.voice;a.classList.remove("hidden");
+        $("voiceDel").classList.remove("hidden");$("voiceStatus").textContent="Voice note added.";
+      };
+      reader.readAsDataURL(blob);
+    };
+    voiceRecorder.start();voiceStarted=Date.now();
+    $("voiceBtn").textContent="Stop";
+    voiceTimerInt=setInterval(function(){
+      var sec=Math.floor((Date.now()-voiceStarted)/1000);
+      $("voiceStatus").textContent="Recording… "+sec+"s / 30s";
+      if(sec>=30&&voiceRecorder.state==="recording")voiceRecorder.stop();
+    },250);
+  }).catch(function(){toast("Microphone permission needed.")});
+});
+$("voiceDel").addEventListener("click",function(){
+  cfg.voice="";$("voicePreview").classList.add("hidden");$("voicePreview").removeAttribute("src");
+  this.classList.add("hidden");$("voiceStatus").textContent="Up to 30 seconds.";});
 document.querySelectorAll(".occ").forEach(function(b){
   b.addEventListener("click",function(){
-    if(b.dataset.occ==="birthday"||b.classList.contains("locked")){
+    if(b.dataset.occ==="birthday"&&birthdayLocked()){
       b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");
-      toast("Birthday is coming soon.");
+      toast("Birthday unlocks 4 Jan 2027.");
       return;
     }
     setOccasion(b.dataset.occ,true);
@@ -1027,7 +1123,7 @@ function creatorActivity(id){
 
 /* ---------- collect / encode ---------- */
 function collect(){
-  if(cfg.occ==="birthday")cfg.occ="date";
+  if(cfg.occ==="birthday"&&birthdayLocked())cfg.occ="date";
   cfg.recipient=$("fRecipient").value.trim()||"Someone Special";
   cfg.sender=$("fSender").value.trim()||"Someone who cares";
   cfg.question=$("fQuestion").value.trim()||PRESETS[cfg.occ].question;
@@ -1038,6 +1134,8 @@ function collect(){
   cfg.date=$("fDate").value||tomorrowStr();
   cfg.time=$("fTime").value||"17:00";
   cfg.place=$("fPlace").value.trim();
+  cfg.scratch=$("fScratch").value.trim();
+  cfg.unlockAt=$("fUnlock").value||"";
   if(!cfg.id)cfg.id=(crypto.randomUUID?crypto.randomUUID():"c"+Date.now()+Math.random().toString(16).slice(2));
   var sf=$("songInput");cfg.songName=(sf&&sf.files&&sf.files[0])?sf.files[0].name:"";
   return cfg;
@@ -1056,8 +1154,10 @@ function surpriseCode(c){return "#s="+encodeCfg(c)}
 var fullLink="";
 $("createBtn").addEventListener("click",function(){
   var c=collect(),link=surpriseCode(c),kb=Math.round(link.length/1024);
-  fullLink="";
-  $("linkText").value=link;
+  fullLink=(location.protocol==="http:"||location.protocol==="https:")
+    ?location.href.split("#")[0]+link:"";
+  $("linkText").value=fullLink||link;
+  updateQr();
   $("linkOut").classList.remove("hidden");
   var note=$("linkNote");
   if(link.length>280000){
@@ -1069,6 +1169,30 @@ $("createBtn").addEventListener("click",function(){
   }
   $("linkOut").scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});
   burst(innerWidth/2,innerHeight-160,60);
+});
+function updateQr(){
+  var box=$("qrBox"),note=$("qrNote");
+  if(fullLink&&fullLink.length<=2400){
+    $("qrImg").src="https://api.qrserver.com/v1/create-qr-code/?size=440x440&margin=10&data="+encodeURIComponent(fullLink);
+    box.classList.remove("hidden");note.classList.add("hidden");
+  }else{
+    box.classList.add("hidden");
+    if(fullLink){note.textContent="Link is too long for a QR code. Remove a photo or the voice note.";note.classList.remove("hidden")}
+    else note.classList.add("hidden");
+  }
+}
+$("qrDownload").addEventListener("click",function(){
+  var src=$("qrImg").src;
+  fetch(src).then(function(r){return r.blob()}).then(function(b){
+    var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="surprise-qr.png";
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+  }).catch(function(){window.open(src,"_blank")});
+});
+$("shareBtn").addEventListener("click",function(){
+  var text=$("linkText").value;
+  if(navigator.share){navigator.share({title:"A surprise for you",text:"I made a surprise for you.",url:fullLink||undefined}).catch(function(){})}
+  else if(navigator.clipboard){navigator.clipboard.writeText(text).then(function(){toast("Copied.")})}
 });
 $("copyBtn").addEventListener("click",function(){
   var text=$("linkText").value;
@@ -1095,7 +1219,7 @@ $("buildFullBtn").addEventListener("click",function(){
   var code=$("linkText").value;
   if(code.indexOf("#s=")!==0)code=surpriseCode(collect());
   fullLink=base.split("#")[0]+code;
-  $("linkText").value=fullLink;
+  $("linkText").value=fullLink;updateQr();
   toast("Link ready.");
 });
 $("openCodeBtn").addEventListener("click",function(){
@@ -1154,13 +1278,19 @@ function startSurprise(config){
   }).slice(0,6).map(function(p){return{src:p.src,cap:String(p.cap||"").slice(0,60)}});
   plan={activity:S.activity||"coffee",customActivity:S.customActivity||"",
         date:S.date||tomorrowStr(),time:S.time||"17:00",place:S.place||""};
+  S.theme=applyTheme(S.theme||"pink");
+  if(!MELODIES[S.melodyChoice])S.melodyChoice="sweet";
+  S.scratch=String(S.scratch||"").slice(0,120);
+  if(!(typeof S.voice==="string"&&/^data:audio\/[a-z0-9.+-]+;base64,[A-Za-z0-9+/=]+$/i.test(S.voice)&&S.voice.length<=450000))S.voice="";
+  if(!isPreview&&window.__seen)window.__seen(S);
   $("creator").classList.add("hidden");
   $("surprise").classList.remove("hidden");
   $("backToCreator").classList.toggle("hidden",!isPreview);
   $("makeOwn").classList.toggle("hidden",isPreview);
   $("musicFab").classList.remove("hidden");
   step=0;dodges=0;
-  showEnvelope();
+  var unlock=S.unlockAt?new Date(S.unlockAt):null;
+  if(unlock&&!isNaN(unlock)&&unlock>new Date())showCountdown(unlock);else showEnvelope();
   window.scrollTo(0,0);
 }
 function screen(html){
@@ -1174,6 +1304,68 @@ function nextBtn(label,id){
   return "<button type='button' class='next-btn' id='"+(id||"nextBtn")+"'>"+label+"</button>";
 }
 
+/* countdown */
+var countdownTimer=null;
+function showCountdown(unlock){
+  step=0;
+  var el=screen(
+    "<p class='for-name'>For "+esc(S.recipient)+"</p>"+
+    "<h1 class='big-q'>Your surprise<br>is almost here</h1>"+
+    "<div class='countdown'>"+
+    "<div class='cd'><b id='cdD'>0</b><span>Days</span></div>"+
+    "<div class='cd'><b id='cdH'>0</b><span>Hours</span></div>"+
+    "<div class='cd'><b id='cdM'>0</b><span>Minutes</span></div>"+
+    "<div class='cd'><b id='cdS'>0</b><span>Seconds</span></div></div>"+
+    "<p class='sub-text'>Opens "+esc(unlock.toLocaleString())+"</p>"+
+    (isPreview?nextBtn("Open now (preview)"):""));
+  function tick(){
+    var diff=unlock-new Date();
+    if(diff<=0){clearInterval(countdownTimer);rain(120);showEnvelope();return}
+    var sec=Math.floor(diff/1000);
+    if(!$("cdD")){clearInterval(countdownTimer);return}
+    $("cdD").textContent=Math.floor(sec/86400);
+    $("cdH").textContent=Math.floor(sec%86400/3600);
+    $("cdM").textContent=Math.floor(sec%3600/60);
+    $("cdS").textContent=sec%60;
+  }
+  tick();clearInterval(countdownTimer);countdownTimer=setInterval(tick,1000);
+  var nb=el.querySelector("#nextBtn");
+  if(nb)nb.addEventListener("click",function(){clearInterval(countdownTimer);showEnvelope()});
+}
+/* scratch card */
+function showScratch(){
+  step=4;
+  var el=screen(
+    "<p class='for-name'>Scratch card</p>"+
+    "<h1 class='big-q'>Scratch to reveal</h1>"+
+    "<div class='scratch-wrap'><div class='scratch-msg'>"+esc(S.scratch)+"</div>"+
+    "<canvas id='scratchCanvas' width='480' height='220'></canvas></div>"+
+    "<p class='sub-text' id='scratchHint'>Use your finger or mouse.</p>"+
+    nextBtn("Read the letter"));
+  var cvs2=$("scratchCanvas"),c2=cvs2.getContext("2d");
+  var grad=c2.createLinearGradient(0,0,480,220);
+  grad.addColorStop(0,"#ff5c8a");grad.addColorStop(1,"#e91e63");
+  c2.fillStyle=grad;c2.fillRect(0,0,480,220);
+  c2.fillStyle="#fff";c2.font="italic 700 30px Georgia";c2.textAlign="center";
+  c2.fillText("Scratch here ♥",240,118);
+  var drawing=false,revealed=false,moves=0;
+  function pos(e){var r=cvs2.getBoundingClientRect();
+    return{x:(e.clientX-r.left)*480/r.width,y:(e.clientY-r.top)*220/r.height}}
+  function erase(e){var p=pos(e);c2.globalCompositeOperation="destination-out";
+    c2.beginPath();c2.arc(p.x,p.y,34,0,Math.PI*2);c2.fill();
+    if(++moves%12===0&&!revealed){
+      var data=c2.getImageData(0,0,480,220).data,clear=0,total=0;
+      for(var i=3;i<data.length;i+=40){total++;if(data[i]<40)clear++}
+      if(clear/total>.42){revealed=true;cvs2.style.transition="opacity .6s";cvs2.style.opacity="0";
+        setTimeout(function(){cvs2.style.display="none"},650);
+        $("scratchHint").textContent="Revealed!";rain(90);}
+    }}
+  cvs2.addEventListener("pointerdown",function(e){drawing=true;cvs2.setPointerCapture(e.pointerId);erase(e)});
+  cvs2.addEventListener("pointermove",function(e){if(drawing)erase(e)});
+  cvs2.addEventListener("pointerup",function(){drawing=false});
+  cvs2.addEventListener("pointercancel",function(){drawing=false});
+  el.querySelector("#nextBtn").addEventListener("click",showLetter);
+}
 /* step 0: envelope */
 function showEnvelope(){
   step=0;
@@ -1285,11 +1477,28 @@ function showMemories(){
         PLACEHOLDER_GRADS[i%PLACEHOLDER_GRADS.length]+"'>"+PRESETS[S.occ].icon+"</div>"+
         "<figcaption>"+c+" 💖</figcaption></figure>"}).join("");
   }
+  var slide=S.photos.length?
+    "<div class='slideshow'><img id='slideImg' src='"+esc(S.photos[0].src)+"' alt='Memory slideshow'>"+
+    "<div class='cap' id='slideCap'>"+esc(S.photos[0].cap||"A favourite moment")+"</div>"+
+    "<div class='dots' id='slideDots'>"+S.photos.map(function(_,i){return i===0?"●":"○"}).join("")+"</div></div>":"";
   var el=screen(
     "<p class='for-name'>Memories</p>"+
-    "<h1 class='big-q'>Little pieces of us</h1>"+
+    "<h1 class='big-q'>Little pieces of us</h1>"+slide+
     "<div class='polaroids'>"+cards+"</div>"+
     nextBtn("Wish cards"));
+  if(S.photos.length>1){
+    var idx=0,paused=false;
+    var slideTimer=setInterval(function(){
+      if(paused)return;
+      if(!$("slideImg")){clearInterval(slideTimer);return}
+      idx=(idx+1)%S.photos.length;
+      var img=$("slideImg");img.style.opacity="0";
+      setTimeout(function(){if(!$("slideImg"))return;img.src=S.photos[idx].src;img.style.opacity="1";
+        $("slideCap").textContent=S.photos[idx].cap||"A favourite moment";
+        $("slideDots").textContent=S.photos.map(function(_,i){return i===idx?"●":"○"}).join("");},350);
+    },2800);
+    el.querySelector(".slideshow").addEventListener("click",function(){paused=!paused;toast(paused?"Paused.":"Playing.")});
+  }
   el.querySelector("#nextBtn").addEventListener("click",showWishes);
 }
 
@@ -1308,7 +1517,7 @@ function showWishes(){
     "<h1 class='big-q'>Tap each card, "+esc(S.recipient)+"</h1>"+
     "<p class='sub-text' id='wishHint'>"+S.wishes.length+" cards.</p>"+
     "<div class='wish-grid'>"+cards+"</div>"+
-    nextBtn("Read the letter"));
+    nextBtn(S.scratch?"Scratch card":"Read the letter"));
   var opened=0;
   el.querySelectorAll(".wish-card").forEach(function(card){
     card.addEventListener("click",function(){
@@ -1322,7 +1531,7 @@ function showWishes(){
            :"All opened. Now the letter.";
     });
   });
-  el.querySelector("#nextBtn").addEventListener("click",showLetter);
+  el.querySelector("#nextBtn").addEventListener("click",function(){if(S.scratch)showScratch();else showLetter()});
 }
 
 /* step 5: letter */
@@ -1332,7 +1541,9 @@ function showLetter(){
     "<p class='for-name'>Letter</p>"+
     "<div class='letter'><div class='dear'>Dear "+esc(S.recipient)+",</div>"+
     "<div class='body' id='letterBody'></div>"+
-    "<div class='sign'>— "+esc(S.sender)+"</div></div>"+
+    "<div class='sign'>— "+esc(S.sender)+"</div>"+
+    (S.voice?"<div style='margin-top:16px'><p class='sub-text' style='text-align:left;margin:0 0 6px'>Voice note</p><audio controls src='"+S.voice+"' style='width:100%'></audio></div>":"")+
+    "</div>"+
     nextBtn(isSorry()?"One last thing":"The plan"));
   var body=$("letterBody"),full=S.letter||"";
   if(reduced){body.textContent=full}
@@ -1530,8 +1741,10 @@ function initCreator(){
   $("fDate").value=cfg.date;
   $("fTime").value=cfg.time;
   $("fPlace").value=cfg.place;
+  refreshBirthday();
   setOccasion("date",false);
   creatorActivity("coffee");
+  renderThemeChips();renderMelodyChips();
   renderPhotos();
   $("fRecipient").addEventListener("input",updateNamePreview);
   $("fSender").addEventListener("input",updateNamePreview);
@@ -1578,8 +1791,15 @@ var SB_URL="https://vrguzimexivngemtffxe.supabase.co";
 var SB_KEY="sb_publishable_y8SE08yxx42L0ZnGAH-yxg_i87uZpO0";
 function sbInsert(table,row){return fetch(SB_URL+"/rest/v1/"+table,{method:"POST",headers:{"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify(row)})}
 document.getElementById("createBtn").addEventListener("click",function(){
-  try{var c=cfg;sbInsert("surprise_creations",{id:c.id,occasion:c.occ,recipient:c.recipient,sender:c.sender,question:c.question,letter:c.letter,wishes:c.wishes,photos:c.photos,song_name:c.songName||"",melody:!!c.melody,activity:c.activity,custom_activity:c.customActivity||"",plan_date:c.date,plan_time:c.time,place:c.place}).catch(function(){});}catch(e){}
+  try{var c=cfg;
+    var base={id:c.id,occasion:c.occ,recipient:c.recipient,sender:c.sender,question:c.question,letter:c.letter,wishes:c.wishes,photos:c.photos,song_name:c.songName||"",melody:!!c.melody,activity:c.activity,custom_activity:c.customActivity||"",plan_date:c.date,plan_time:c.time,place:c.place};
+    var full=Object.assign({},base,{theme:c.theme||"pink",melody_choice:c.melodyChoice||"sweet",scratch:c.scratch||"",voice:c.voice||"",unlock_at:c.unlockAt?new Date(c.unlockAt).toISOString():null});
+    sbInsert("surprise_creations",full).then(function(r){if(!r.ok)sbInsert("surprise_creations",base).catch(function(){})}).catch(function(){});
+  }catch(e){}
 });
+window.__seen=function(S){
+  try{sbInsert("surprise_views",{creation_id:S.id||null,recipient:S.recipient||"",sender:S.sender||"",occasion:S.occ||""}).catch(function(){})}catch(e){}
+};
 document.getElementById("cmSend").addEventListener("click",function(){
   var btn=this,st=document.getElementById("cmStatus");
   var name=document.getElementById("cmName").value.trim();
