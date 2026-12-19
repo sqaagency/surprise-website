@@ -75,6 +75,16 @@ input,select{background:#fffafd;border:1.5px solid var(--line);border-radius:13p
 pre{background:#fff8fa;border:1px solid var(--line)}
 .label{color:var(--plum2)}
 .stats .big{color:var(--rose);font-size:30px}
+.graph{display:flex;align-items:flex-end;gap:6px;height:190px;padding:18px 4px 0;border-bottom:2px solid var(--line)}
+.gbar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+.gbar .bar-fill{width:100%;max-width:34px;background:linear-gradient(180deg,var(--rose2),var(--rose));border-radius:8px 8px 0 0;min-height:3px}
+.gbar .gnum{font-size:13px;font-weight:700;color:var(--plum)}
+.glabels{display:flex;gap:6px;padding:6px 4px 0}
+.glabels span{flex:1;text-align:center;font-size:11px;color:var(--muted);min-width:0;overflow:hidden}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.stat-box{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:16px;text-align:center}
+.stat-box .big{font-size:30px;font-weight:700;color:var(--rose)}
+.stat-box .meta{font-size:13px}
 </style></head>
 <body><div class="wrap">
 <p class="eyebrow">SQA Agency</p>
@@ -96,10 +106,11 @@ pre{background:#fff8fa;border:1px solid var(--line)}
 <button class="tab" data-tab="love">Love (<span id="lCount">0</span>)</button>
 <button class="tab" data-tab="seen">Seen (<span id="sCount">0</span>)</button>
 <button class="tab" data-tab="trash">Trash (<span id="tCount">0</span>)</button>
+<button class="tab" data-tab="stats">Stats</button>
 </div>
 <div class="bar">
 <input id="q" type="search" placeholder="Search name">
-<select id="occ"><option value="">All occasions</option><option>Birthday</option><option>Proposal</option><option>Confession</option><option>Date</option><option>Sorry</option></select>
+<select id="occ"><option value="">All occasions</option><option>Birthday</option><option>Proposal</option><option>Confession</option><option>Date</option><option>Sorry</option><option>Anniversary</option></select>
 </div>
 <div id="tab-history"></div>
 <div id="tab-creations" style="display:none"></div>
@@ -108,6 +119,7 @@ pre{background:#fff8fa;border:1px solid var(--line)}
 <div id="tab-love" style="display:none"></div>
 <div id="tab-seen" style="display:none"></div>
 <div id="tab-trash" style="display:none"></div>
+<div id="tab-stats" style="display:none"></div>
 </div>
 </div>
 <script>
@@ -159,6 +171,10 @@ function creationCard(c,idx){
  '<div class="label">Wish cards</div><p style="margin:0">'+esc(wishesOf(c).join(" · "))+'</p>'+thumbsHtml(c,idx)+
  '<div class="label">Song</div><p style="margin:0">'+esc(c.song_name||(c.melody?("Built-in melody"+(c.melody_choice?" ("+c.melody_choice+")":"")):"—"))+'</p>'+
  '<div class="label">Theme</div><p style="margin:0">'+esc(c.theme||"pink")+'</p>'+
+ '<div class="label">Frame / Background / Stickers</div><p style="margin:0">'+esc([c.frame||"none",c.effect||"hearts",asArray(c.stickers).join(" ")].filter(Boolean).join(" · "))+'</p>'+
+ (asArray(c.timeline).length?'<div class="label">Memory timeline</div><pre>'+esc(asArray(c.timeline).map(function(t){return (t.date||"")+" — "+(t.text||"")}).join("\n"))+'</pre>':"")+
+ (asArray(c.promises).length?'<div class="label">Promise cards</div><p style="margin:0">'+esc(asArray(c.promises).join(" · "))+'</p>':"")+
+ '<div class="label">Love meter</div><p style="margin:0">'+(c.love_meter===false?"Off":"On")+'</p>'+
  (c.scratch?'<div class="label">Scratch card</div><pre>'+esc(c.scratch)+'</pre>':"")+
  (c.unlock_at?'<div class="label">Opens at</div><p style="margin:0">'+fmtWhen(c.unlock_at)+'</p>':"")+
  (c.voice?'<div class="label">Voice note</div><audio controls src="'+esc(c.voice)+'"></audio>':"")+
@@ -200,6 +216,12 @@ function render(){
   if(c.scratch)added.push("scratch card");
   if(c.voice)added.push("voice note");
   if(c.unlock_at)added.push("countdown");
+  if(c.frame&&c.frame!=="none")added.push("frame: "+esc(c.frame));
+  if(c.effect)added.push("background: "+esc(c.effect));
+  if(asArray(c.stickers).length)added.push("stickers "+esc(asArray(c.stickers).join("")));
+  if(asArray(c.timeline).length)added.push(asArray(c.timeline).length+" memories");
+  if(asArray(c.promises).length)added.push(asArray(c.promises).length+" promises");
+  if(c.love_meter)added.push("love meter");
   evts.push({t:c.created_at,html:'<div class="card evt"><div class="title">New creation — '+esc(c.sender)+' → '+esc(c.recipient)+'</div><div class="when">'+fmtWhen(c.created_at)+'</div><p style="margin:10px 0 0"><span class="meta">Added:</span> '+added.join(" · ")+'</p><p class="meta" style="margin:4px 0 0">Question: '+esc(c.question)+'</p>'+thumbsHtml(c,x.i)+'</div>'});});
  rs.forEach(function(r){evts.push({t:r.created_at,html:'<div class="card evt reply"><div class="title">Reply — '+esc(r.recipient)+' to '+esc(r.sender)+' ('+esc(r.occasion)+')</div><div class="when">'+fmtWhen(r.created_at)+'</div><pre>'+esc(r.reply)+'</pre></div>'});});
  ms.forEach(function(m){evts.push({t:m.created_at,html:messageCard(m)})});
@@ -223,6 +245,29 @@ function render(){
  '<button class="btn-danger" onclick="emptyTrash(this)">Empty trash</button></div></div></div>'+
  (trashErr?'<p class="empty">Trash is not set up yet. Run the setup SQL. ('+esc(trashErr)+')</p>':"")+
  (TS.map(function(t){return '<div class="card evt"><div class="title">'+esc(trashLabel(t))+'</div><div class="when">Trashed: '+fmtWhen(t.trashed_at)+'</div></div>'}).join("")||'<p class="empty">Trash is empty.</p>');
+ // stats: creations per day, last 14 days (PKT)
+ var dayKey=function(d){var pk=new Date(d.getTime()+5*3600*1000);
+  return pk.getUTCFullYear()+"-"+("0"+(pk.getUTCMonth()+1)).slice(-2)+"-"+("0"+pk.getUTCDate()).slice(-2)};
+ var counts={};CS.forEach(function(c){if(!c.created_at)return;var k=dayKey(new Date(c.created_at));counts[k]=(counts[k]||0)+1});
+ var days14=[],maxDay=1;
+ for(var di=13;di>=0;di--){var dd=new Date(Date.now()-di*86400000);var kk=dayKey(dd);
+  days14.push({k:kk,label:kk.slice(8)+"/"+kk.slice(5,7),n:counts[kk]||0});
+  if((counts[kk]||0)>maxDay)maxDay=counts[kk]}
+ var todayKey=dayKey(new Date());
+ var occCounts={};CS.forEach(function(c){var o=c.occasion||"?";occCounts[o]=(occCounts[o]||0)+1});
+ document.getElementById("tab-stats").innerHTML=
+ '<div class="stat-grid">'+
+ '<div class="stat-box"><div class="big">'+CS.length+'</div><div class="meta">Total surprises</div></div>'+
+ '<div class="stat-box"><div class="big">'+(counts[todayKey]||0)+'</div><div class="meta">Today</div></div>'+
+ '<div class="stat-box"><div class="big">'+RS.length+'</div><div class="meta">Replies</div></div>'+
+ '<div class="stat-box"><div class="big">'+VS.length+'</div><div class="meta">Seen</div></div>'+
+ '<div class="stat-box"><div class="big">'+loveTotal+'</div><div class="meta">Love taps</div></div></div>'+
+ '<div class="card"><div class="title">Surprises per day — last 14 days</div>'+
+ '<div class="graph">'+days14.map(function(d){
+   return '<div class="gbar"><span class="gnum">'+(d.n||"")+'</span><div class="bar-fill" style="height:'+Math.max(2,Math.round(d.n/maxDay*140))+'px"></div></div>'}).join("")+'</div>'+
+ '<div class="glabels">'+days14.map(function(d){return '<span>'+d.label+'</span>'}).join("")+'</div></div>'+
+ '<div class="card"><div class="title">By occasion</div><p style="margin:8px 0 0">'+
+ (Object.keys(occCounts).map(function(o){return esc(o)+": "+occCounts[o]}).join(" · ")||"No creations yet.")+'</p></div>';
  document.getElementById("tab-history").innerHTML=evts.map(function(e){return e.html}).join("")||'<p class="empty">No history yet.</p>';
 }
 async function load(){
@@ -236,7 +281,7 @@ async function load(){
 }
 document.querySelectorAll(".tab").forEach(function(b){b.onclick=function(){
  document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("on")});b.classList.add("on");
- ["history","creations","replies","messages","love","seen","trash"].forEach(function(t){document.getElementById("tab-"+t).style.display=t===b.dataset.tab?"block":"none"});}});
+ ["history","creations","replies","messages","love","seen","trash","stats"].forEach(function(t){document.getElementById("tab-"+t).style.display=t===b.dataset.tab?"block":"none"});}});
 document.getElementById("q").oninput=render;
 document.getElementById("occ").onchange=render;
 function jwtEmail(){try{var b=token.split(".")[1].replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";return JSON.parse(atob(b)).email||""}catch(e){return""}}
