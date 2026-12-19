@@ -475,6 +475,56 @@ footer b{color:var(--ink)}
 *{font-style:normal!important}
 .cta-bar{position:static;background:#fff;border:1px solid var(--line);border-radius:20px;
   box-shadow:var(--shadow);padding:16px;backdrop-filter:none}
+
+/* ===== Video look restored: pink scheme, one italic serif font everywhere ===== */
+:root{--plum:#4a1030;--plum2:#701a45;--rose:#e91e63;--rose2:#ff5c8a;--blush:#ffe3ec;
+ --pinkbg:#fff5f8;--ink:#3d1226;--muted:#8a5a70;--line:#f6cddc;--shadow:0 18px 45px rgba(112,26,69,.16)}
+body{background:radial-gradient(900px 500px at 15% -5%,#ffd6e4 0,transparent 60%),
+ radial-gradient(800px 500px at 95% 10%,#ffe9d6 0,transparent 55%),
+ linear-gradient(180deg,var(--pinkbg),#fff 55%,var(--pinkbg));color:var(--ink);font-size:15px}
+body::before{display:none}
+*{font-family:Georgia,'Times New Roman',serif!important;font-style:italic!important}
+h1,h2,h3,.big-q{font-weight:700!important;color:var(--plum)}
+.hero .badge{display:inline-block;background:#fff;border:1px solid var(--line);color:var(--plum2);
+ padding:7px 14px;border-radius:999px;font-size:13.5px;font-weight:700;letter-spacing:0;text-transform:none}
+.hero h1{font-size:clamp(36px,9vw,56px);line-height:1.12}
+.hero h1 em{color:var(--rose)}
+.hero p{font-size:15.5px;color:var(--muted)}
+.steps-strip span{background:#fff;border:1px solid var(--line);color:var(--plum2);font-size:13.5px;font-weight:700;padding:8px 13px}
+.panel,.love-card,.custom-card,.plan-card,.summary,.link-out{background:#fff;border:1px solid var(--line);
+ border-radius:22px;box-shadow:var(--shadow)}
+.panel h2,.love-card h2,.custom-card h2{font-size:25px}
+.panel h2 .num{background:var(--rose);color:#fff;border:none;width:30px;height:30px;flex-basis:30px;font-size:15px}
+.field label,.reply-box label{font-size:14.5px;font-weight:700;color:var(--plum2)}
+.field input,.field select,.field textarea,.wish-row input,.reply-box textarea,.link-out textarea{
+ background:#fffafd;border:1.5px solid var(--line);border-radius:13px;font-size:15px}
+.occ{background:#fffafd;border:1.5px solid var(--line);color:var(--plum2);font-size:14.5px;font-weight:700}
+.occ.sel{background:var(--blush);border-color:var(--rose);color:var(--plum);box-shadow:0 8px 20px rgba(233,30,99,.18)}
+.chip{background:#fffafd;border:1.5px solid var(--line);color:var(--plum2);font-weight:700}
+.chip.sel{background:var(--rose);border-color:var(--rose);color:#fff}
+.btn{border-radius:15px;font-size:16px;font-weight:700}
+.btn-primary,.next-btn,#yesBtn{background:linear-gradient(135deg,var(--rose),var(--rose2));color:#fff;
+ box-shadow:0 12px 26px rgba(233,30,99,.35)}
+.btn-ghost{background:#fff;border:1.5px solid var(--line);color:var(--plum2)}
+.cta-bar{position:sticky;bottom:0;z-index:20;background:rgba(255,245,248,.92);backdrop-filter:blur(8px);
+ border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+#loveTotal{font-size:40px;font-weight:700;color:var(--rose)}
+.love-meta,.love-sub,.panel .sub,.custom-card .sub,.sub-text{font-size:14.5px;color:var(--muted)}
+.note{background:#fff8ec;border:1px solid #f3ddba;color:var(--muted);font-size:13.5px}
+.live-preview{background:linear-gradient(135deg,var(--blush),#fff8ec);border:1.5px solid var(--line);color:var(--plum2)}
+.live-preview .lp-label{letter-spacing:.09em}
+.envelope{background:linear-gradient(160deg,#fff,#ffe3ec);border:2px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.envelope .flap{background:linear-gradient(180deg,#ffd0df,#ffb3c9)}
+.envelope .seal{background:radial-gradient(circle at 35% 30%,#ff7aa5,var(--rose));box-shadow:0 10px 22px rgba(233,30,99,.45)}
+.wish-front{background:linear-gradient(150deg,var(--rose2),var(--rose));color:#fff}
+.wish-front small{color:#fff;letter-spacing:0;text-transform:none}
+.wish-back{background:#fff;border:1.5px solid var(--line);color:var(--plum)}
+.letter{background:#fffdf7;border:1px solid #f0dfc2;border-radius:8px;box-shadow:var(--shadow)}
+.summary{background:linear-gradient(160deg,var(--plum),var(--plum2));color:#fff}
+.summary h2{color:#fff}.summary .names{color:#ffd6e4}.summary .row{border-bottom:1px solid rgba(255,255,255,.18)}
+.summary .row b{color:#ffb3c9}
+.toast{background:var(--plum);color:#fff;font-weight:700}
+footer{color:var(--muted)}footer b{color:var(--plum2)}
 </style>
 </head>
 <body>
@@ -575,7 +625,7 @@ footer b{color:var(--ink)}
       <input type="file" id="songInput" accept="audio/*">
     </div>
     <audio id="songPreview" controls class="hidden"></audio>
-    <div class="note">Preview only. Their surprise uses the built-in melody.</div>
+    <div class="note">Preview only.</div>
   </section>
 
   <section class="panel">
@@ -608,7 +658,7 @@ footer b{color:var(--ink)}
       <div class="note" id="linkNote" style="margin:0 0 10px"></div>
       <textarea id="linkText" readonly aria-label="Your surprise code"></textarea>
       <div class="field" style="margin-top:12px">
-        <label for="baseLink">Page link (optional)</label>
+        <label for="baseLink">Page link</label>
         <input id="baseLink" placeholder="https://…" autocomplete="off">
       </div>
       <div class="cta-row" style="margin-top:10px">
