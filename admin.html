@@ -14,6 +14,7 @@
 <button class="tab" data-tab="creations">🎁 Creations (<span id="cCount">0</span>)</button>
 <button class="tab" data-tab="replies">💬 Replies (<span id="rCount">0</span>)</button>
 <button class="tab" data-tab="messages">📩 Messages (<span id="mCount">0</span>)</button>
+<button class="tab" data-tab="love">❤️ Love (<span id="lCount">0</span>)</button>
 </div>
 <div class="bar">
 <input id="q" type="search" placeholder="🔍 Naam search karo (sender / recipient)…">
@@ -23,9 +24,10 @@
 <div id="tab-creations" style="display:none"></div>
 <div id="tab-replies" style="display:none"></div>
 <div id="tab-messages" style="display:none"></div>
+<div id="tab-love" style="display:none"></div>
 </div>
 <script>
-var SB="https://vrguzimexivngemtffxe.supabase.co",KEY="sb_publishable_y8SE08yxx42L0ZnGAH-yxg_i87uZpO0",token=sessionStorage.getItem("sb_token")||"",CS=[],RS=[],MS=[],msgErr="";
+var SB="https://vrguzimexivngemtffxe.supabase.co",KEY="sb_publishable_y8SE08yxx42L0ZnGAH-yxg_i87uZpO0",token=sessionStorage.getItem("sb_token")||"",CS=[],RS=[],MS=[],msgErr="",LS=[],loveErr="";
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function fmtWhen(iso){if(!iso)return"—";var d=new Date(iso);if(isNaN(d))return esc(iso);
  var days=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
@@ -84,17 +86,22 @@ function render(){
  ms.forEach(function(m){evts.push({t:m.created_at,html:messageCard(m)})});
  evts.sort(function(a,b){return new Date(b.t)-new Date(a.t)});
  document.getElementById("hCount").textContent=evts.length;
+
+ var loveTotal=LS.reduce(function(s,x){return s+(x.taps||0)},0);
+ document.getElementById("lCount").textContent=loveTotal;
+ document.getElementById("tab-love").innerHTML="<div class=\"card\"><h2>❤️ Love Counter — total "+loveTotal+" taps · "+LS.length+" log</h2></div>"+(loveErr?'<p class="muted">Love table abhi setup nahi hui — setup.sql ka love hissa Supabase mein chalao. ('+esc(loveErr)+')</p>':"")+(LS.map(function(x){return '<div class="card evt"><b>'+esc(x.name||"Naam nahi diya")+'</b> — ❤️ <b>'+(x.taps||0)+'</b> taps<div class="muted">Visitor: '+esc(x.visitor_id||"")+'</div><div class="when">Last tap: '+fmtWhen(x.updated_at)+'</div></div>'}).join("")||"<p>Abhi koi love tap nahi.</p>");
  document.getElementById("tab-history").innerHTML=evts.map(function(e){return e.html}).join("")||"<p>Abhi koi history nahi.</p>";
 }
 async function load(){
  CS=await api("/rest/v1/surprise_creations?select=*&order=created_at.desc&limit=200");
  RS=await api("/rest/v1/surprise_replies?select=*&order=created_at.desc&limit=200");
  try{MS=await api("/rest/v1/surprise_messages?select=*&order=created_at.desc&limit=200");msgErr=""}catch(e){MS=[];msgErr=e.message}
+ try{LS=await api("/rest/v1/surprise_love?select=*&order=taps.desc&limit=500");loveErr=""}catch(e){LS=[];loveErr=e.message}
  render();
 }
 document.querySelectorAll(".tab").forEach(function(b){b.onclick=function(){
  document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("on")});b.classList.add("on");
- ["history","creations","replies","messages"].forEach(function(t){document.getElementById("tab-"+t).style.display=t===b.dataset.tab?"block":"none"});}});
+ ["history","creations","replies","messages","love"].forEach(function(t){document.getElementById("tab-"+t).style.display=t===b.dataset.tab?"block":"none"});}});
 document.getElementById("q").oninput=render;
 document.getElementById("occ").onchange=render;
 async function show(){document.getElementById("login").style.display="none";document.getElementById("panel").style.display="block";try{await load()}catch(e){document.getElementById("err").textContent="Load fail: "+e.message}}
