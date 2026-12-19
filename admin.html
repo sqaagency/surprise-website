@@ -175,6 +175,14 @@ function creationCard(c,idx){
  (asArray(c.timeline).length?'<div class="label">Memory timeline</div><pre>'+esc(asArray(c.timeline).map(function(t){return (t.date||"")+" — "+(t.text||"")}).join("\n"))+'</pre>':"")+
  (asArray(c.promises).length?'<div class="label">Promise cards</div><p style="margin:0">'+esc(asArray(c.promises).join(" · "))+'</p>':"")+
  '<div class="label">Love meter</div><p style="margin:0">'+(c.love_meter===false?"Off":"On")+'</p>'+
+ (asArray(c.quiz).length?'<div class="label">Quiz</div><pre>'+esc(asArray(c.quiz).map(function(x){return (x.q||"")+" — "+(x.a||"")}).join("\n"))+'</pre>':"")+
+ (asArray(c.spin_options).length?'<div class="label">Spin wheel</div><p style="margin:0">'+esc(asArray(c.spin_options).join(" · "))+'</p>':"")+
+ (asArray(c.fortune_messages).length?'<div class="label">Fortune cookie</div><p style="margin:0">'+esc(asArray(c.fortune_messages).join(" · "))+'</p>':"")+
+ (c.star_date?'<div class="label">Star map date</div><p style="margin:0">'+esc(c.star_date)+'</p>':"")+
+ (asArray(c.balloon_messages).length?'<div class="label">Balloons</div><p style="margin:0">'+esc(asArray(c.balloon_messages).join(" · "))+'</p>':"")+
+ '<div class="label">Puzzle / Gift box / Fireworks / Daily quote</div><p style="margin:0">'+esc([c.puzzle===false?"Puzzle off":"Puzzle on",c.gift_box===false?"Gift off":"Gift on",c.fireworks===false?"Fireworks off":"Fireworks on",c.daily_quote===false?"Quote off":"Quote on"].join(" · "))+'</p>'+
+ (c.together_since?'<div class="label">Together since</div><p style="margin:0">'+esc(c.together_since)+'</p>':"")+
+ '<div class="label">Secret code</div><p style="margin:0">'+(c.secret_code_hash?"Set":"Not set")+'</p>'+
  (c.scratch?'<div class="label">Scratch card</div><pre>'+esc(c.scratch)+'</pre>':"")+
  (c.unlock_at?'<div class="label">Opens at</div><p style="margin:0">'+fmtWhen(c.unlock_at)+'</p>':"")+
  (c.voice?'<div class="label">Voice note</div><audio controls src="'+esc(c.voice)+'"></audio>':"")+
@@ -222,6 +230,17 @@ function render(){
   if(asArray(c.timeline).length)added.push(asArray(c.timeline).length+" memories");
   if(asArray(c.promises).length)added.push(asArray(c.promises).length+" promises");
   if(c.love_meter)added.push("love meter");
+  if(asArray(c.quiz).length)added.push(asArray(c.quiz).length+" quiz questions");
+  if(asArray(c.spin_options).length)added.push("spin wheel");
+  if(asArray(c.fortune_messages).length)added.push("fortune cookie");
+  if(c.star_date)added.push("star map");
+  if(asArray(c.balloon_messages).length)added.push(asArray(c.balloon_messages).length+" balloons");
+  if(c.puzzle!==false)added.push("photo puzzle");
+  if(c.together_since)added.push("together counter");
+  if(c.secret_code_hash)added.push("secret code");
+  if(c.gift_box!==false)added.push("gift box");
+  if(c.fireworks!==false)added.push("fireworks");
+  if(c.daily_quote!==false)added.push("daily quote");
   evts.push({t:c.created_at,html:'<div class="card evt"><div class="title">New creation — '+esc(c.sender)+' → '+esc(c.recipient)+'</div><div class="when">'+fmtWhen(c.created_at)+'</div><p style="margin:10px 0 0"><span class="meta">Added:</span> '+added.join(" · ")+'</p><p class="meta" style="margin:4px 0 0">Question: '+esc(c.question)+'</p>'+thumbsHtml(c,x.i)+'</div>'});});
  rs.forEach(function(r){evts.push({t:r.created_at,html:'<div class="card evt reply"><div class="title">Reply — '+esc(r.recipient)+' to '+esc(r.sender)+' ('+esc(r.occasion)+')</div><div class="when">'+fmtWhen(r.created_at)+'</div><pre>'+esc(r.reply)+'</pre></div>'});});
  ms.forEach(function(m){evts.push({t:m.created_at,html:messageCard(m)})});
