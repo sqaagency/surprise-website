@@ -545,6 +545,8 @@ body[data-theme="golden"]{--rose:#b8860b;--rose2:#e6b800;--blush:#fff3d6;--plum:
 .qr-box{text-align:center;margin-top:14px}
 .qr-box img{width:220px;height:220px;border:1px solid var(--line);border-radius:16px;background:#fff;padding:8px}
 .voice-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.voice-field.locked{opacity:.72}
+.voice-field.locked #voiceBtn{cursor:not-allowed;box-shadow:none}
 </style>
 </head>
 <body>
@@ -643,8 +645,8 @@ body[data-theme="golden"]{--rose:#b8860b;--rose2:#e6b800;--blush:#fff3d6;--plum:
       <button type="button" class="btn btn-ghost" id="melodyTest" style="flex:0 0 auto">Hear it</button>
     </div>
     <div class="field" style="margin-top:16px"><label>Melody</label><div class="chips" id="melodyChips"></div></div>
-    <div class="field" style="margin-top:16px"><label>Voice note</label>
-      <div class="voice-row"><button type="button" class="btn btn-ghost" id="voiceBtn" style="flex:0 0 auto">Record</button><span id="voiceStatus" class="sub">Up to 30 seconds.</span></div>
+    <div class="field voice-field locked" id="voiceField" style="margin-top:16px"><label>Voice note</label>
+      <div class="voice-row"><button type="button" class="btn btn-ghost" id="voiceBtn" style="flex:0 0 auto" disabled aria-disabled="true">🔒 Locked</button><span id="voiceStatus" class="sub">Unlocks 4 Jan 2027</span></div>
       <audio id="voicePreview" controls class="hidden"></audio>
       <button type="button" class="add-btn hidden" id="voiceDel">Delete voice note</button>
     </div>
@@ -908,14 +910,32 @@ function setOccasion(occ,fromUser){
   if(fromUser&&!$("fPlace").dataset.touched){$("fPlace").value=p.place;cfg.place=p.place}
   updatePlanPanel(occ);
 }
-var BIRTHDAY_UNLOCK=new Date(2027,0,4,0,0,0);
-function birthdayLocked(){return new Date()<BIRTHDAY_UNLOCK}
+var FEATURE_UNLOCK=new Date(2027,0,4,0,0,0);
+function birthdayLocked(){return new Date()<FEATURE_UNLOCK}
+function voiceLocked(){return new Date()<FEATURE_UNLOCK}
 function refreshBirthday(){
   var b=document.querySelector('.occ[data-occ="birthday"]');if(!b)return;
   if(!birthdayLocked()){b.classList.remove("locked");b.removeAttribute("aria-disabled");
     var badge=b.querySelector(".lock-badge");if(badge)badge.remove();
     var soon=b.querySelector(".soon");if(soon)soon.remove();
     b.setAttribute("aria-label","Birthday");}
+}
+function refreshVoiceNote(){
+  var field=$("voiceField"),btn=$("voiceBtn"),status=$("voiceStatus");
+  if(!field||!btn||!status)return;
+  if(voiceLocked()){
+    field.classList.add("locked");
+    btn.disabled=true;btn.setAttribute("aria-disabled","true");btn.textContent="🔒 Locked";
+    status.textContent="Unlocks 4 Jan 2027";
+    cfg.voice="";
+    var preview=$("voicePreview");preview.classList.add("hidden");preview.removeAttribute("src");
+    $("voiceDel").classList.add("hidden");
+  }else{
+    field.classList.remove("locked");
+    btn.disabled=false;btn.removeAttribute("aria-disabled");
+    if(!(voiceRecorder&&voiceRecorder.state==="recording"))btn.textContent="Record";
+    if(!cfg.voice)status.textContent="Up to 30 seconds.";
+  }
 }
 var THEMES=[{id:"pink",label:"Pink",color:"#e91e63"},{id:"red",label:"Red",color:"#c62828"},{id:"purple",label:"Purple",color:"#7b1fa2"},{id:"golden",label:"Golden",color:"#b8860b"}];
 function applyTheme(t){if(!THEMES.some(function(x){return x.id===t}))t="pink";
@@ -938,6 +958,7 @@ function renderMelodyChips(){
 var voiceRecorder=null,voiceChunks=[],voiceTimerInt=null,voiceStarted=0;
 function stopVoiceUI(){$("voiceBtn").textContent="Record";clearInterval(voiceTimerInt)}
 $("voiceBtn").addEventListener("click",function(){
+  if(voiceLocked()){refreshVoiceNote();toast("Voice note unlocks 4 Jan 2027.");return}
   if(voiceRecorder&&voiceRecorder.state==="recording"){voiceRecorder.stop();return}
   if(!navigator.mediaDevices||!window.MediaRecorder){toast("Recording is not supported here.");return}
   navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
@@ -1124,6 +1145,7 @@ function creatorActivity(id){
 /* ---------- collect / encode ---------- */
 function collect(){
   if(cfg.occ==="birthday"&&birthdayLocked())cfg.occ="date";
+  if(voiceLocked())cfg.voice="";
   cfg.recipient=$("fRecipient").value.trim()||"Someone Special";
   cfg.sender=$("fSender").value.trim()||"Someone who cares";
   cfg.question=$("fQuestion").value.trim()||PRESETS[cfg.occ].question;
@@ -1281,7 +1303,7 @@ function startSurprise(config){
   S.theme=applyTheme(S.theme||"pink");
   if(!MELODIES[S.melodyChoice])S.melodyChoice="sweet";
   S.scratch=String(S.scratch||"").slice(0,120);
-  if(!(typeof S.voice==="string"&&/^data:audio\/[a-z0-9.+-]+;base64,[A-Za-z0-9+/=]+$/i.test(S.voice)&&S.voice.length<=450000))S.voice="";
+  if(voiceLocked()||!(typeof S.voice==="string"&&/^data:audio\/[a-z0-9.+-]+;base64,[A-Za-z0-9+/=]+$/i.test(S.voice)&&S.voice.length<=450000))S.voice="";
   if(!isPreview&&window.__seen)window.__seen(S);
   $("creator").classList.add("hidden");
   $("surprise").classList.remove("hidden");
@@ -1741,7 +1763,8 @@ function initCreator(){
   $("fDate").value=cfg.date;
   $("fTime").value=cfg.time;
   $("fPlace").value=cfg.place;
-  refreshBirthday();
+  refreshBirthday();refreshVoiceNote();
+  setInterval(function(){refreshBirthday();refreshVoiceNote()},60000);
   setOccasion("date",false);
   creatorActivity("coffee");
   renderThemeChips();renderMelodyChips();
