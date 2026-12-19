@@ -112,3 +112,18 @@ alter table public.surprise_replies
  add column if not exists place text,
  add column if not exists activity text;
 notify pgrst, 'reload schema';
+
+-- Clear love count (admin only): site count goes back to 0
+create or replace function public.love_clear() returns bigint
+ language plpgsql security definer set search_path=public as $$
+begin
+ if coalesce(auth.jwt() ->> 'email','') <> 'sqaagency@gmail.com' then
+   raise exception 'admin only';
+ end if;
+ delete from public.surprise_love;
+ return 0;
+end $$;
+revoke all on function public.love_clear() from public;
+revoke all on function public.love_clear() from anon;
+grant execute on function public.love_clear() to authenticated;
+notify pgrst, 'reload schema';
