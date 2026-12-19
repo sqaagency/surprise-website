@@ -295,6 +295,19 @@ footer b{color:var(--plum2)}
     </div>
   </div>
 
+
+  <!-- ================= LOVE COUNTER ================= -->
+  <section id="loveCounter" style="text-align:center;padding:26px 16px 8px;position:relative;z-index:2">
+    <div style="max-width:520px;margin:0 auto;background:#fff;border:1.5px solid var(--line);border-radius:26px;padding:24px 18px 20px;box-shadow:0 14px 34px rgba(194,24,91,.10)">
+      <h2 style="margin:0 0 4px;color:var(--plum2)">💖 Love Counter</h2>
+      <p style="margin:0 0 10px;color:var(--muted);font-size:14.5px">Heart ko tap karo — jitni bar tap, utna love count!</p>
+      <button type="button" id="loveHeart" aria-label="Tap for love" style="background:none;border:none;cursor:pointer;font-size:104px;line-height:1;padding:6px;transition:transform .15s ease;-webkit-tap-highlight-color:transparent;user-select:none">❤️</button>
+      <div style="font-size:34px;font-weight:800;color:var(--rose,#e91e63)" id="loveTotal">0</div>
+      <div style="color:var(--muted);font-size:13.5px">total love taps 💕 · tumne <b id="loveMine">0</b> bar tap kiya</div>
+      <div class="field" style="margin:14px auto 0;max-width:320px;text-align:left"><label for="loveName">Tumhara naam (optional — admin ko dikhega kis ne kitna love diya)</label><input id="loveName" maxlength="60" placeholder="Apna naam likho" autocomplete="name"></div>
+    </div>
+  </section>
+
   <section class="panel" style="padding:16px 18px">
     <div class="field">
       <label for="codeInput">💌 Received a surprise code? Paste it here</label>
@@ -1368,6 +1381,43 @@ document.getElementById("cmSend").addEventListener("click",function(){
   }).catch(function(){st.textContent="Net masla hai, dobara try karo."})
   .then(function(){btn.disabled=false;btn.textContent="Send message 💌"});
 });
+
+/* ---------- Love counter: live total + per-person taps ---------- */
+(function(){
+  var vid=localStorage.getItem("surprise_visitor_id");
+  if(!vid){vid="v-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,10);localStorage.setItem("surprise_visitor_id",vid)}
+  var mine=parseInt(localStorage.getItem("surprise_love_mine")||"0",10)||0;
+  var total=mine, pending=0, timer=null, heart=document.getElementById("loveHeart");
+  var nameEl=document.getElementById("loveName");
+  nameEl.value=localStorage.getItem("surprise_love_name")||"";
+  nameEl.addEventListener("input",function(){localStorage.setItem("surprise_love_name",nameEl.value.trim())});
+  function show(){document.getElementById("loveTotal").textContent=total.toLocaleString();document.getElementById("loveMine").textContent=mine.toLocaleString()}
+  function rpc(fn,body){return fetch(SB_URL+"/rest/v1/rpc/"+fn,{method:"POST",headers:{"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"},body:JSON.stringify(body||{})})}
+  function loadTotal(){rpc("love_total").then(function(r){return r.ok?r.json():null}).then(function(v){if(typeof v==="number"&&v>=total){total=v;show()}}).catch(function(){})}
+  function sync(){
+    if(!pending)return;var d=pending;pending=0;
+    var nm=nameEl.value.trim()||(document.getElementById("fSender")||{}).value||"";
+    rpc("love_tap",{p_visitor:vid,p_name:nm.trim().slice(0,60),p_delta:d})
+    .then(function(r){return r.ok?r.json():null})
+    .then(function(v){if(typeof v==="number"&&v>total){total=v;show()}})
+    .catch(function(){pending+=d});
+  }
+  heart.addEventListener("click",function(){
+    mine++;total++;pending++;
+    localStorage.setItem("surprise_love_mine",String(mine));show();
+    heart.style.transform="scale(1.25) rotate(-4deg)";
+    setTimeout(function(){heart.style.transform="scale(1)"},150);
+    var f=document.createElement("span");f.textContent="💖";
+    f.style.cssText="position:fixed;left:"+(heart.getBoundingClientRect().left+heart.offsetWidth/2+(Math.random()*70-35))+"px;top:"+heart.getBoundingClientRect().top+"px;font-size:26px;pointer-events:none;z-index:60;transition:all .9s ease-out";
+    document.body.appendChild(f);
+    requestAnimationFrame(function(){f.style.transform="translateY(-110px) scale(1.5)";f.style.opacity="0"});
+    setTimeout(function(){f.remove()},950);
+    clearTimeout(timer);timer=setTimeout(sync,700);
+  });
+  window.addEventListener("beforeunload",function(){if(pending&&navigator.sendBeacon){/* best effort */sync()}});
+  show();loadTotal();setInterval(loadTotal,15000);
+})();
+
 window.__sendReply=function(el){
   var t=el.querySelector("#replyText").value.trim();if(!t){toast("Pehle reply likho 💌");return}
   sbInsert("surprise_replies",{creation_id:(S&&S.id)||null,recipient:(S&&S.recipient)||"",sender:(S&&S.sender)||"",occasion:(S&&S.occ)||"",reply:t,plan_date:(plan&&plan.date)||null,plan_time:(plan&&plan.time)||"",place:(plan&&plan.place)||"",activity:(plan&&activityName(plan))||""})

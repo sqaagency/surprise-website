@@ -61,3 +61,35 @@ create policy "admin delete messages" on public.surprise_messages for delete to 
  using ((auth.jwt() ->> 'email') = 'sqaagency@gmail.com');
 grant select on public.surprise_messages to authenticated;
 grant delete on public.surprise_messages to authenticated;
+
+-- Love counter: center heart, har person ke taps admin mein
+create table if not exists public.surprise_love(
+ visitor_id text primary key, name text, taps bigint default 0,
+ created_at timestamptz default now(), updated_at timestamptz default now());
+alter table public.surprise_love enable row level security;
+-- Public ko table direct read/write nahi — sirf do RPC functions (total + tap increment)
+create or replace function public.love_total() returns bigint
+ language sql security definer set search_path=public
+ as $$ select coalesce(sum(taps),0) from public.surprise_love $$;
+create or replace function public.love_tap(p_visitor text, p_name text, p_delta int)
+ returns bigint language plpgsql security definer set search_path=public as $$
+begin
+ if p_visitor is null or length(p_visitor)<3 or p_delta is null or p_delta<1 or p_delta>1000 then
+   return (select coalesce(sum(taps),0) from public.surprise_love); end if;
+ insert into public.surprise_love(visitor_id,name,taps,updated_at)
+ values(p_visitor, nullif(left(coalesce(p_name,''),60),''), p_delta, now())
+ on conflict (visitor_id) do update set
+   taps = public.surprise_love.taps + excluded.taps,
+   name = coalesce(excluded.name, public.surprise_love.name),
+   updated_at = now();
+ return (select coalesce(sum(taps),0) from public.surprise_love);
+end $$;
+revoke all on function public.love_total() from public;
+revoke all on function public.love_tap(text,text,int) from public;
+grant execute on function public.love_total() to anon, authenticated;
+grant execute on function public.love_tap(text,text,int) to anon, authenticated;
+-- Admin: sirf admin email har person ka count dekh sakta hai
+drop policy if exists "admin read love" on public.surprise_love;
+create policy "admin read love" on public.surprise_love for select to authenticated
+ using ((auth.jwt() ->> 'email') = 'sqaagency@gmail.com');
+grant select on public.surprise_love to authenticated;
