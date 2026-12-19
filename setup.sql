@@ -93,3 +93,37 @@ drop policy if exists "admin read love" on public.surprise_love;
 create policy "admin read love" on public.surprise_love for select to authenticated
  using ((auth.jwt() ->> 'email') = 'sqaagency@gmail.com');
 grant select on public.surprise_love to authenticated;
+
+-- FIX 2026-12-19: live tables ke columns site/admin se match karo
+-- (test mein mila: creations mein melody, replies mein occasion column missing tha,
+--  is liye creation/reply save fail ho raha tha)
+alter table public.surprise_creations
+ add column if not exists recipient text,
+ add column if not exists sender text,
+ add column if not exists song_name text,
+ add column if not exists melody boolean default true,
+ add column if not exists custom_activity text;
+alter table public.surprise_replies
+ add column if not exists recipient text,
+ add column if not exists sender text,
+ add column if not exists occasion text,
+ add column if not exists plan_date date,
+ add column if not exists plan_time text,
+ add column if not exists place text,
+ add column if not exists activity text;
+notify pgrst, 'reload schema';
+
+-- Clear love count (admin only): site count goes back to 0
+create or replace function public.love_clear() returns bigint
+ language plpgsql security definer set search_path=public as $$
+begin
+ if coalesce(auth.jwt() ->> 'email','') <> 'sqaagency@gmail.com' then
+   raise exception 'admin only';
+ end if;
+ delete from public.surprise_love;
+ return 0;
+end $$;
+revoke all on function public.love_clear() from public;
+revoke all on function public.love_clear() from anon;
+grant execute on function public.love_clear() to authenticated;
+notify pgrst, 'reload schema';

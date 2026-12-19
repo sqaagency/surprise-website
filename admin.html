@@ -1,30 +1,84 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Surprise Admin — SQA Agency</title>
-<style>body{font-family:system-ui,sans-serif;background:#fff5f8;color:#3a1020;margin:0;padding:20px}h1{color:#c2185b}.card{background:#fff;border:1px solid #f3c6d3;border-radius:16px;padding:16px;margin:14px 0}input,select{padding:12px;border-radius:10px;border:1px solid #f3c6d3;margin:6px 0;box-sizing:border-box}input[type=email],input[type=password]{width:100%}button{background:#e91e63;color:#fff;border:none;padding:12px 20px;border-radius:12px;font-weight:700;cursor:pointer;margin:2px}button.tab{background:#f3c6d3;color:#7a1038}button.tab.on{background:#e91e63;color:#fff}img.thumb{width:140px;height:140px;object-fit:cover;border-radius:12px;margin:4px;cursor:zoom-in;border:2px solid #f3c6d3}.thumbs{display:flex;flex-wrap:wrap;gap:8px}.thumbs figure{margin:0;text-align:center;max-width:150px}.thumbs figcaption{font-size:12px;opacity:.75;word-break:break-word}.danger{background:#b00020}.hideBtn{background:#6d4c5e}.dl{background:#2e7d32;padding:8px 14px;font-size:13px}#lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:99;align-items:center;justify-content:center;flex-direction:column}#lightbox img{max-width:94vw;max-height:86vh;border-radius:12px}#lightbox p{color:#fff}pre{white-space:pre-wrap;background:#fff5f8;padding:10px;border-radius:10px}.muted{opacity:.7;font-size:13px}.when{font-weight:700;color:#c2185b}.evt{border-left:5px solid #e91e63}.evt.reply{border-left-color:#2e7d32}.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.bar input[type=search]{flex:1;min-width:180px}</style></head>
-<body><h1>💖 Surprise Admin</h1>
-<div id="login" class="card"><p>Admin email aur password se login karo (Supabase Auth admin user).</p>
-<input id="email" type="email" placeholder="Admin email" autocomplete="username">
+<title>Surprise Admin</title>
+<style>
+:root{--ink:#2a1220;--muted:#7c6470;--line:#f0dbe4;--bg:#fffaf8;--rose:#d81b60;--rose-soft:#fff0f5;--shadow:0 10px 30px rgba(74,16,48,.07)}
+*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font-size:15.5px;line-height:1.5}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:4px;z-index:70;background:linear-gradient(90deg,var(--rose),#ff7aa2,#c9922e)}
+.wrap{max-width:820px;margin:0 auto;padding:28px 16px 56px}
+.eyebrow{color:var(--rose);font-size:11.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;margin:0 0 6px}
+h1{font-size:30px;font-weight:700;letter-spacing:-.02em;margin:0 0 20px}
+h2{font-size:18px;font-weight:700;margin:0}
+b,strong{font-weight:600}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:18px;margin:12px 0}
+.card.evt{border-left:4px solid var(--rose)}
+.card.evt.reply{border-left-color:#1faa55}
+.card.evt.msg{border-left-color:#25d366}
+.title{font-size:16px;font-weight:600}
+.when{color:var(--muted);font-size:13px;margin-top:2px}
+.meta{color:var(--muted);font-size:13.5px}
+.label{color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin:14px 0 4px}
+pre{white-space:pre-wrap;background:#fff8fa;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:6px 0;font-size:14.5px;line-height:1.6}
+input,select{border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:none;border-color:var(--rose);box-shadow:0 0 0 3px rgba(216,27,96,.12)}
+#login input{width:100%;margin:6px 0}
+button{border-radius:999px;padding:11px 20px;font-size:14px;font-weight:600;border:1px solid transparent;cursor:pointer;background:var(--rose);color:#fff;min-height:44px}
+button:disabled{opacity:.55}
+.btn-ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+.btn-danger{background:#fff;border-color:#f0c4c4;color:#b00020}
+.btn-green{background:#1faa55;color:#fff}
+.btn-small{padding:8px 16px;font-size:13px;min-height:38px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.bar input[type=search]{flex:1;min-width:180px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;margin-top:14px;-webkit-overflow-scrolling:touch}
+button.tab{background:#fff;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+button.tab.on{background:var(--rose);border-color:var(--rose);color:#fff}
+.thumbs{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.thumbs figure{margin:0;width:132px}
+img.thumb{width:132px;height:132px;object-fit:cover;border-radius:12px;border:1px solid var(--line);cursor:zoom-in;display:block}
+.thumbs figcaption{font-size:12px;color:var(--muted);margin:6px 0;word-break:break-word}
+.picerr{display:none;color:#b00020;font-size:13px;font-weight:600}
+#lightbox{display:none;position:fixed;inset:0;background:rgba(20,5,12,.92);z-index:99;align-items:center;justify-content:center;flex-direction:column;padding:16px}
+#lightbox img{max-width:94vw;max-height:84vh;border-radius:12px}
+#lightbox p{color:#fff;font-size:13.5px}
+#who{color:var(--muted);font-size:13.5px;margin:0}
+#loadErr{color:#b00020;font-weight:600;margin:8px 0 0}
+#err{color:#b00020;font-size:14px}
+.empty{color:var(--muted);padding:18px 2px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.stats .big{font-size:26px;font-weight:700;color:var(--rose)}
+a{text-decoration:none}
+</style></head>
+<body><div class="wrap">
+<p class="eyebrow">SQA Agency</p>
+<h1>Surprise Admin</h1>
+<div id="login" class="card">
+<input id="email" type="email" placeholder="Email" autocomplete="username">
 <input id="pass" type="password" placeholder="Password" autocomplete="current-password">
-<button id="loginBtn">Login</button><p id="err" class="muted"></p></div>
-<div id="lightbox" onclick="this.style.display='none'"><img id="lightImg"><p>Band karne ke liye kahin bhi tap karo</p></div>
+<div class="actions"><button id="loginBtn">Login</button></div>
+<p id="err"></p></div>
+<div id="lightbox" onclick="this.style.display='none'"><img id="lightImg"><p>Tap anywhere to close</p></div>
 <div id="panel" style="display:none">
-<p id="who" class="muted"></p><p id="loadErr" style="color:#b00020;font-weight:700"></p><div class="bar"><button id="refresh">↻ Refresh</button><button id="logout">Logout</button></div>
-<div class="bar" style="margin-top:10px">
-<button class="tab on" data-tab="history">🕐 History (<span id="hCount">0</span>)</button>
-<button class="tab" data-tab="creations">🎁 Creations (<span id="cCount">0</span>)</button>
-<button class="tab" data-tab="replies">💬 Replies (<span id="rCount">0</span>)</button>
-<button class="tab" data-tab="messages">📩 Messages (<span id="mCount">0</span>)</button>
-<button class="tab" data-tab="love">❤️ Love (<span id="lCount">0</span>)</button>
+<p id="who"></p><p id="loadErr"></p>
+<div class="bar"><button id="refresh" class="btn-ghost">Refresh</button><button id="logout" class="btn-ghost">Logout</button></div>
+<div class="tabs">
+<button class="tab on" data-tab="history">History (<span id="hCount">0</span>)</button>
+<button class="tab" data-tab="creations">Creations (<span id="cCount">0</span>)</button>
+<button class="tab" data-tab="replies">Replies (<span id="rCount">0</span>)</button>
+<button class="tab" data-tab="messages">Messages (<span id="mCount">0</span>)</button>
+<button class="tab" data-tab="love">Love (<span id="lCount">0</span>)</button>
 </div>
 <div class="bar">
-<input id="q" type="search" placeholder="🔍 Naam search karo (sender / recipient)…">
-<select id="occ"><option value="">Sab occasions</option><option>Birthday</option><option>Proposal</option><option>Confession</option><option>Date</option><option>Sorry</option></select>
+<input id="q" type="search" placeholder="Search name">
+<select id="occ"><option value="">All occasions</option><option>Birthday</option><option>Proposal</option><option>Confession</option><option>Date</option><option>Sorry</option></select>
 </div>
 <div id="tab-history"></div>
 <div id="tab-creations" style="display:none"></div>
 <div id="tab-replies" style="display:none"></div>
 <div id="tab-messages" style="display:none"></div>
 <div id="tab-love" style="display:none"></div>
+</div>
 </div>
 <script>
 var SB="https://vrguzimexivngemtffxe.supabase.co",KEY="sb_publishable_y8SE08yxx42L0ZnGAH-yxg_i87uZpO0",token=sessionStorage.getItem("sb_token")||"",CS=[],RS=[],MS=[],msgErr="",LS=[],loveErr="";
@@ -36,15 +90,16 @@ window.picErr=function(img){img.style.display="none";var n=img.parentNode&&img.p
 function fmtWhen(iso){if(!iso)return"—";var d=new Date(iso);if(isNaN(d))return esc(iso);
  var days=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
  var months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
- // Pakistan time (UTC+5) mein dikhao
+ // Pakistan time (UTC+5)
  var pk=new Date(d.getTime()+5*3600*1000);
  var h=pk.getUTCHours(),ampm=h>=12?"PM":"AM",h12=h%12||12,mn=("0"+pk.getUTCMinutes()).slice(-2);
  return days[pk.getUTCDay()]+", "+pk.getUTCDate()+" "+months[pk.getUTCMonth()]+" "+pk.getUTCFullYear()+" · "+h12+":"+mn+" "+ampm+" (PKT)";}
-async function api(path,method){var r=await fetch(SB+path,{method:method||"GET",headers:{apikey:KEY,Authorization:"Bearer "+token,Prefer:"return=minimal"}});if(!r.ok){var t=await r.text();throw new Error(r.status+" "+t.slice(0,160))}var txt=await r.text();return txt?JSON.parse(txt):null}
+async function api(path,method,body){var r=await fetch(SB+path,{method:method||"GET",headers:{apikey:KEY,Authorization:"Bearer "+token,"Content-Type":"application/json",Prefer:"return=minimal"},body:body?JSON.stringify(body):undefined});if(!r.ok){var t=await r.text();throw new Error(r.status+" "+t.slice(0,160))}var txt=await r.text();return txt?JSON.parse(txt):null}
 window.zoom=function(src){document.getElementById("lightImg").src=src;document.getElementById("lightbox").style.display="flex"};
-window.delCreation=async function(id,btn){if(!confirm("Ye creation hamesha ke liye delete kar dein? Pics samet sab hat jayega."))return;btn.disabled=true;btn.textContent="Delete ho raha hai…";try{await api("/rest/v1/surprise_replies?creation_id=eq."+encodeURIComponent(id),"DELETE");await api("/rest/v1/surprise_creations?id=eq."+encodeURIComponent(id),"DELETE");await load()}catch(e){btn.disabled=false;btn.textContent="🗑 Delete creation";alert("Delete fail: "+e.message)}};
+window.delCreation=async function(id,btn){if(!confirm("Delete this creation permanently?"))return;btn.disabled=true;btn.textContent="Deleting…";try{await api("/rest/v1/surprise_replies?creation_id=eq."+encodeURIComponent(id),"DELETE");await api("/rest/v1/surprise_creations?id=eq."+encodeURIComponent(id),"DELETE");await load()}catch(e){btn.disabled=false;btn.textContent="Delete";alert("Delete failed: "+e.message)}};
 window.hideCard=function(btn){btn.closest(".card").style.display="none"};
-window.delMessage=async function(id,btn){if(!confirm("Ye message delete kar dein?"))return;btn.disabled=true;btn.textContent="Delete ho raha hai…";try{await api("/rest/v1/surprise_messages?id=eq."+encodeURIComponent(id),"DELETE");await load()}catch(e){btn.disabled=false;btn.textContent="🗑 Delete";alert("Delete fail: "+e.message)}};
+window.clearLove=async function(btn){if(!confirm("Clear the love count? The site count will go back to 0."))return;btn.disabled=true;btn.textContent="Clearing…";try{await api("/rest/v1/rpc/love_clear","POST",{});await load()}catch(e){btn.disabled=false;btn.textContent="Clear love count";alert("Clear failed. Run the setup SQL first. ("+e.message+")")}};
+window.delMessage=async function(id,btn){if(!confirm("Delete this message?"))return;btn.disabled=true;btn.textContent="Deleting…";try{await api("/rest/v1/surprise_messages?id=eq."+encodeURIComponent(id),"DELETE");await load()}catch(e){btn.disabled=false;btn.textContent="Delete";alert("Delete failed: "+e.message)}};
 function extOf(src){var m=/^data:image\/(png|jpe?g|webp|gif)/i.exec(src||"");if(m)return m[1].toLowerCase().replace("jpeg","jpg");var u=/\.(png|jpe?g|webp|gif)(\?|$)/i.exec(src||"");return u?u[1].toLowerCase().replace("jpeg","jpg"):"jpg"}
 window.dlPic=async function(src,name){try{var a=document.createElement("a");
  if(src.indexOf("data:")===0){a.href=src}
@@ -59,47 +114,56 @@ function match(x){var q=document.getElementById("q").value.trim().toLowerCase(),
  return ((x.sender||"")+" "+(x.recipient||"")).toLowerCase().indexOf(q)>-1}
 function thumbsHtml(c,idx){
  var ph=photosOf(c);
- if(!ph.length)return '<p><b>Pics (0):</b> koi pic nahi</p>';
- return '<p><b>Pics ('+ph.length+'):</b> thumbnail tap karo bari dekhne ke liye</p><div class="thumbs">'+ph.map(function(p,i){
-  return '<figure><img class="thumb" src="'+esc(p.src)+'" onerror="picErr(this)" onclick="zoom(this.src)" alt="uploaded pic"><div class="picerr" style="display:none;color:#b00020;font-weight:700">⚠️ Pic load nahi hui<br><span class="muted">'+esc(String(p.src).slice(0,40))+'… ('+String(p.src).length+' chars)</span></div><figcaption>'+esc(p.cap||"")+'</figcaption><button class="dl" onclick="dlPic(photosOf(CS['+idx+'])['+i+'].src,\'surprise-pic-'+(i+1)+'.'+extOf(p.src)+'\')">⬇ Save pic</button></figure>'}).join("")+'</div>'}
+ if(!ph.length)return '<div class="label">Photos</div><p class="meta">No photos.</p>';
+ return '<div class="label">Photos ('+ph.length+')</div><div class="thumbs">'+ph.map(function(p,i){
+  return '<figure><img class="thumb" src="'+esc(p.src)+'" onerror="picErr(this)" onclick="zoom(this.src)" alt="uploaded pic"><div class="picerr" style="display:none;color:#b00020;font-weight:700">Photo could not load<br><span class="muted">'+esc(String(p.src).slice(0,40))+'… ('+String(p.src).length+' chars)</span></div><figcaption>'+esc(p.cap||"")+'</figcaption><button class="btn-green btn-small" onclick="dlPic(photosOf(CS['+idx+'])['+i+'].src,\'surprise-pic-'+(i+1)+'.'+extOf(p.src)+'\')">Save</button></figure>'}).join("")+'</div>'}
 function creationCard(c,idx){
  var ph=photosOf(c);
- var allBtn=(ph.length>1)?' <button class="dl" onclick="dlAll('+idx+')">⬇ Sab pics save karo ('+ph.length+')</button>':"";
- return '<div class="card"><b>'+esc(c.occasion)+'</b> — '+esc(c.sender)+' → '+esc(c.recipient)+'<br><span class="when">🕐 Upload: '+fmtWhen(c.created_at)+'</span>'+
- '<p><b>Sawal:</b> '+esc(c.question)+'</p><pre>'+esc(c.letter)+'</pre>'+
- '<p><b>Wish cards:</b> '+esc(wishesOf(c).join(" | "))+'</p>'+thumbsHtml(c,idx)+
- '<p><b>Song:</b> '+esc(c.song_name||(c.melody?"Built-in melody":"—"))+'<br><b>Plan:</b> '+esc(c.activity)+' '+esc(c.custom_activity||"")+' · '+esc(c.plan_date)+' '+esc(c.plan_time)+' · '+esc(c.place)+'</p><p>'+allBtn+' <button class="danger" onclick="delCreation(\''+esc(c.id)+'\',this)">🗑 Delete creation</button> <button class="hideBtn" onclick="hideCard(this)">🙈 Hide</button></p></div>'}
+ var allBtn=(ph.length>1)?'<button class="btn-green btn-small" onclick="dlAll('+idx+')">Save all photos ('+ph.length+')</button>':"";
+ return '<div class="card"><div class="title">'+esc(c.occasion)+' — '+esc(c.sender)+' → '+esc(c.recipient)+'</div><div class="when">'+fmtWhen(c.created_at)+'</div>'+
+ '<div class="label">Question</div><p style="margin:0">'+esc(c.question)+'</p>'+
+ '<div class="label">Letter</div><pre>'+esc(c.letter)+'</pre>'+
+ '<div class="label">Wish cards</div><p style="margin:0">'+esc(wishesOf(c).join(" · "))+'</p>'+thumbsHtml(c,idx)+
+ '<div class="label">Song</div><p style="margin:0">'+esc(c.song_name||(c.melody?"Built-in melody":"—"))+'</p>'+
+ '<div class="label">Plan</div><p style="margin:0">'+esc([c.activity,c.custom_activity,c.plan_date,c.plan_time,c.place].filter(Boolean).join(" · "))+'</p>'+
+ '<div class="actions">'+allBtn+'<button class="btn-danger btn-small" onclick="delCreation(\''+esc(c.id)+'\',this)">Delete</button><button class="btn-ghost btn-small" onclick="hideCard(this)">Hide</button></div></div>'
+}
 function replyCard(r){
- return '<div class="card"><b>'+esc(r.occasion)+'</b> — '+esc(r.recipient)+' ka reply ('+esc(r.sender)+' ke liye)<br><span class="when">🕐 Reply: '+fmtWhen(r.created_at)+'</span><pre>'+esc(r.reply)+'</pre><p class="muted">Plan: '+esc(r.activity)+' · '+esc(r.plan_date)+' '+esc(r.plan_time)+' · '+esc(r.place)+'</p></div>'}
+ return '<div class="card"><div class="title">'+esc(r.occasion)+' — '+esc(r.recipient)+' replied to '+esc(r.sender)+'</div><div class="when">'+fmtWhen(r.created_at)+'</div><pre>'+esc(r.reply)+'</pre><p class="meta">Plan: '+esc([r.activity,r.plan_date,r.plan_time,r.place].filter(Boolean).join(" · "))+'</p></div>'}
 function waDigits(n){var d=String(n||"").replace(/\D/g,"");if(d.indexOf("00")===0)d=d.slice(2);if(d.indexOf("0")===0)d="92"+d.slice(1);else if(d.length===10&&d.indexOf("3")===0)d="92"+d;return d}
 function messageCard(m){
  var d=waDigits(m.whatsapp);
- var wa=d?'<a href="https://wa.me/'+d+'?text='+encodeURIComponent("Assalam-o-Alaikum "+(m.name||"")+", SQA Agency ki taraf se aapke message ka reply: ")+'" target="_blank" rel="noopener"><button class="dl">💬 WhatsApp par reply karo</button></a>':"";
- return '<div class="card evt" style="border-left-color:#25d366"><b>📩 Custom message</b> — '+esc(m.name)+'<br><span class="when">🕐 '+fmtWhen(m.created_at)+'</span><p><b>WhatsApp:</b> '+esc(m.whatsapp)+'</p><pre>'+esc(m.message)+'</pre><p>'+wa+' <button class="danger" onclick="delMessage(\''+esc(m.id)+'\',this)">🗑 Delete</button> <button class="hideBtn" onclick="hideCard(this)">🙈 Hide</button></p></div>'}
+ var wa=d?'<a href="https://wa.me/'+d+'?text='+encodeURIComponent("Hello "+(m.name||"")+", replying to your message: ")+'" target="_blank" rel="noopener"><button class="btn-green btn-small">Reply on WhatsApp</button></a>':"";
+ return '<div class="card evt msg"><div class="title">'+esc(m.name)+'</div><div class="when">'+fmtWhen(m.created_at)+'</div><div class="label">WhatsApp</div><p style="margin:0">'+esc(m.whatsapp)+'</p><pre>'+esc(m.message)+'</pre><div class="actions">'+wa+'<button class="btn-danger btn-small" onclick="delMessage('+m.id+',this)">Delete</button><button class="btn-ghost btn-small" onclick="hideCard(this)">Hide</button></div></div>'
+}
 function render(){
  var cs=CS.map(function(c,i){return{c:c,i:i}}).filter(function(x){return match(x.c)});
  var rs=RS.filter(match);
  var q=document.getElementById("q").value.trim().toLowerCase();
  var ms=MS.filter(function(m){return !q||((m.name||"")+" "+(m.whatsapp||"")+" "+(m.message||"")).toLowerCase().indexOf(q)>-1});
  document.getElementById("cCount").textContent=cs.length;document.getElementById("rCount").textContent=rs.length;document.getElementById("mCount").textContent=ms.length;
- document.getElementById("tab-creations").innerHTML=cs.map(function(x){try{return creationCard(x.c,x.i)}catch(e){return '<div class="card" style="color:#b00020"><b>⚠️ Ye creation render nahi hui:</b> '+esc(e.message)+'</div>'}}).join("")||"<p>Koi creation nahi mili.</p>";
- document.getElementById("tab-replies").innerHTML=rs.map(replyCard).join("")||"<p>Koi reply nahi mila.</p>";
- document.getElementById("tab-messages").innerHTML=(msgErr?'<p class="muted">Messages table abhi setup nahi hui — setup.sql ka naya hissa Supabase mein chalao. ('+esc(msgErr)+')</p>':"")+(ms.map(messageCard).join("")||"<p>Koi custom message nahi mila.</p>");
+ document.getElementById("tab-creations").innerHTML=cs.map(function(x){try{return creationCard(x.c,x.i)}catch(e){return '<div class="card" style="color:#b00020"><b>Could not load this creation:</b> '+esc(e.message)+'</div>'}}).join("")||'<p class="empty">No creations.</p>';
+ document.getElementById("tab-replies").innerHTML=rs.map(replyCard).join("")||'<p class="empty">No replies.</p>';
+ document.getElementById("tab-messages").innerHTML=(msgErr?'<p class="empty">Messages are not set up yet. ('+esc(msgErr)+')</p>':"")+(ms.map(messageCard).join("")||'<p class="empty">No messages.</p>');
  var evts=[];
- cs.forEach(function(x){var c=x.c;var added=[esc(c.occasion)+" surprise",photosOf(c).length+" pics"];
+ cs.forEach(function(x){var c=x.c;var added=[esc(c.occasion),photosOf(c).length+" photos"];
   if(c.letter)added.push("letter");if(wishesOf(c).length)added.push(wishesOf(c).length+" wish cards");
   if(c.song_name||c.melody)added.push("song: "+esc(c.song_name||"built-in melody"));
   if(c.plan_date||c.activity)added.push("plan: "+esc(c.activity||"")+" "+esc(c.plan_date||"")+" "+esc(c.plan_time||""));
-  evts.push({t:c.created_at,html:'<div class="card evt"><b>🎁 New creation</b> — '+esc(c.sender)+' → '+esc(c.recipient)+'<br><span class="when">🕐 '+fmtWhen(c.created_at)+'</span><p><b>Kya add kiya:</b> '+added.join(" · ")+'</p><p class="muted">Sawal: '+esc(c.question)+'</p></div>'})});
- rs.forEach(function(r){evts.push({t:r.created_at,html:'<div class="card evt reply"><b>💬 Reply aaya</b> — '+esc(r.recipient)+' ne '+esc(r.sender)+' ko ('+esc(r.occasion)+')<br><span class="when">🕐 '+fmtWhen(r.created_at)+'</span><pre>'+esc(r.reply)+'</pre></div>'})});
+  evts.push({t:c.created_at,html:'<div class="card evt"><div class="title">New creation — '+esc(c.sender)+' → '+esc(c.recipient)+'</div><div class="when">'+fmtWhen(c.created_at)+'</div><p style="margin:10px 0 0"><span class="meta">Added:</span> '+added.join(" · ")+'</p><p class="meta" style="margin:4px 0 0">Question: '+esc(c.question)+'</p>'+thumbsHtml(c,x.i)+'</div>'});});
+ rs.forEach(function(r){evts.push({t:r.created_at,html:'<div class="card evt reply"><div class="title">Reply — '+esc(r.recipient)+' to '+esc(r.sender)+' ('+esc(r.occasion)+')</div><div class="when">'+fmtWhen(r.created_at)+'</div><pre>'+esc(r.reply)+'</pre></div>'});});
  ms.forEach(function(m){evts.push({t:m.created_at,html:messageCard(m)})});
  evts.sort(function(a,b){return new Date(b.t)-new Date(a.t)});
  document.getElementById("hCount").textContent=evts.length;
 
  var loveTotal=LS.reduce(function(s,x){return s+(x.taps||0)},0);
  document.getElementById("lCount").textContent=loveTotal;
- document.getElementById("tab-love").innerHTML="<div class=\"card\"><h2>❤️ Love Counter — total "+loveTotal+" taps · "+LS.length+" log</h2></div>"+(loveErr?'<p class="muted">Love table abhi setup nahi hui — setup.sql ka love hissa Supabase mein chalao. ('+esc(loveErr)+')</p>':"")+(LS.map(function(x){return '<div class="card evt"><b>'+esc(x.name||"Naam nahi diya")+'</b> — ❤️ <b>'+(x.taps||0)+'</b> taps<div class="muted">Visitor: '+esc(x.visitor_id||"")+'</div><div class="when">Last tap: '+fmtWhen(x.updated_at)+'</div></div>'}).join("")||"<p>Abhi koi love tap nahi.</p>");
- document.getElementById("tab-history").innerHTML=evts.map(function(e){return e.html}).join("")||"<p>Abhi koi history nahi.</p>";
+ document.getElementById("tab-love").innerHTML=
+ '<div class="card"><div class="stats"><div><div class="big">'+loveTotal+'</div><div class="meta">total taps · '+LS.length+' people</div></div>'+
+ '<button class="btn-danger" onclick="clearLove(this)">Clear love count</button></div></div>'+
+ (loveErr?'<p class="empty">Love counter is not set up yet. ('+esc(loveErr)+')</p>':"")+
+ (LS.map(function(x){return '<div class="card evt"><div class="title">'+esc(x.name||"No name")+' — '+ (x.taps||0)+' taps</div><div class="meta">Visitor: '+esc(x.visitor_id||"")+'</div><div class="when">Last tap: '+fmtWhen(x.updated_at)+'</div></div>'}).join("")||'<p class="empty">No taps yet.</p>');
+ document.getElementById("tab-history").innerHTML=evts.map(function(e){return e.html}).join("")||'<p class="empty">No history yet.</p>';
 }
 async function load(){
  CS=await api("/rest/v1/surprise_creations?select=*&order=created_at.desc&limit=200");
@@ -115,14 +179,14 @@ document.getElementById("q").oninput=render;
 document.getElementById("occ").onchange=render;
 function jwtEmail(){try{var b=token.split(".")[1].replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";return JSON.parse(atob(b)).email||""}catch(e){return""}}
 async function show(){document.getElementById("login").style.display="none";document.getElementById("panel").style.display="block";
- var em=jwtEmail();document.getElementById("who").textContent="Login: "+(em||"(email nahi mila)");
- if(em.toLowerCase()!=="sqaagency@gmail.com")document.getElementById("loadErr").textContent="⚠️ Ye admin email nahi hai — data sirf sqaagency@gmail.com se login par dikhega. Logout karke usi email se login karo.";
+ var em=jwtEmail();document.getElementById("who").textContent="Logged in as "+(em||"unknown");
+ if(em.toLowerCase()!=="sqaagency@gmail.com")document.getElementById("loadErr").textContent="This is not the admin email. Log out and log in as sqaagency@gmail.com.";
  try{await load();
-  if(!CS.length&&!RS.length&&!MS.length&&em.toLowerCase()==="sqaagency@gmail.com")document.getElementById("loadErr").textContent="Data khaali aaya — agar entries honi chahiyein to database read permission (RLS) check karni hogi.";
- }catch(e){document.getElementById("loadErr").textContent="Load fail: "+e.message+" — Logout karke dobara login karo."}}
+  if(!CS.length&&!RS.length&&!MS.length&&em.toLowerCase()==="sqaagency@gmail.com")document.getElementById("loadErr").textContent="No data returned. Check database read permission.";
+ }catch(e){document.getElementById("loadErr").textContent="Load failed: "+e.message+". Log out and log in again."}}
 document.getElementById("loginBtn").onclick=async function(){
  var r=await fetch(SB+"/auth/v1/token?grant_type=password",{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify({email:document.getElementById("email").value.trim().toLowerCase(),password:document.getElementById("pass").value})});
- var d=await r.json();if(!r.ok){document.getElementById("err").textContent="Login fail — email/password check karo";return}
+ var d=await r.json();if(!r.ok){document.getElementById("err").textContent="Login failed. Check email and password.";return}
  token=d.access_token;sessionStorage.setItem("sb_token",token);show()};
 document.getElementById("refresh").onclick=function(){show()};
 document.getElementById("logout").onclick=function(){sessionStorage.removeItem("sb_token");location.reload()};

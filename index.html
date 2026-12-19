@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
-<title>Surprise Website — Made With Love</title>
+<title>Surprise Website</title>
 <style>
 :root{
   --plum:#4a1030; --plum2:#701a45; --rose:#e91e63; --rose2:#ff5c8a; --blush:#ffe3ec;
@@ -278,6 +278,203 @@ footer b{color:var(--plum2)}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   html{scroll-behavior:auto}
 }
+
+/* ===== Design system v2: one font, one palette, clean ===== */
+:root{
+  --ink:#2a1220; --muted:#7c6470; --line:#f0dbe4; --bg:#fffaf8; --card:#fff;
+  --rose:#d81b60; --rose-soft:#fff0f5; --plum:#4a1030; --gold:#c9922e;
+  --shadow:0 10px 30px rgba(74,16,48,.07);
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --serif:var(--sans);
+}
+*{font-family:var(--sans)!important}
+body{background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:4px;z-index:70;
+  background:linear-gradient(90deg,var(--rose),#ff7aa2,var(--gold))}
+#heartsBg span{color:#f3b8cd;opacity:.28}
+b,strong{font-weight:600}
+em,i{font-style:normal}
+h1,h2,h3{font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.wrap{max-width:760px;padding:28px 16px 56px}
+.hero{padding:26px 4px 4px;text-align:center}
+.hero .badge{background:none;border:none;color:var(--rose);font-size:12px;font-weight:700;
+  letter-spacing:.22em;text-transform:uppercase;padding:0}
+.hero h1{font-size:clamp(36px,9vw,54px);line-height:1.08;margin:14px 0 12px;color:var(--ink)}
+.hero h1 em{color:var(--rose)}
+.hero p{color:var(--muted);font-size:16px;max-width:440px}
+.steps-strip{gap:6px;margin:22px 0 2px}
+.steps-strip span{background:#fff;border:1px solid var(--line);color:var(--muted);
+  font-size:12.5px;font-weight:500;padding:7px 12px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;
+  box-shadow:var(--shadow);padding:22px 18px;margin-top:16px}
+.panel h2{font-size:19px;display:flex;align-items:center;gap:10px}
+.panel h2 .num{background:var(--rose-soft);color:var(--rose);border:1px solid var(--line);
+  width:28px;height:28px;flex-basis:28px;font-size:13px;font-weight:700}
+.panel .sub{color:var(--muted);font-size:14px;margin:8px 0 0}
+.field label{font-size:13px;font-weight:600;color:var(--ink);margin:0 0 6px;display:block}
+.field input,.field select,.field textarea,.wish-row input{
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;
+  font-size:16px;font-weight:400;color:var(--ink);width:100%}
+.field input:focus,.field select:focus,.field textarea:focus,.wish-row input:focus{
+  outline:none;border-color:var(--rose);box-shadow:0 0 0 3px rgba(216,27,96,.12)}
+::placeholder{color:#b99aa8}
+.occasions{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:16px}
+.occ{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 4px 12px;
+  font-size:13.5px;font-weight:600;color:var(--ink);position:relative}
+.occ .ico{font-size:24px;display:block;margin-bottom:6px}
+.occ.sel{background:var(--rose-soft);border-color:var(--rose);color:var(--rose)}
+.occ.locked{opacity:.55}
+.occ .lock-badge{position:absolute;top:6px;right:6px;font-size:9.5px;font-weight:700;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.occ .soon{display:block;font-size:10.5px;font-weight:500;color:var(--muted);margin-top:2px}
+@media(max-width:560px){.occasions{grid-template-columns:repeat(3,1fr)}
+  .occasions .occ:last-child{grid-column:auto}}
+.live-preview{background:var(--rose-soft);border:1px dashed #efb9cd;border-radius:14px;
+  padding:14px;margin-top:16px;text-align:center;font-size:15px}
+.live-preview .lp-label{display:block;font-size:11px;font-weight:700;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.live-preview b{font-weight:600}.live-preview b.fallback{color:var(--muted);font-weight:400}
+.sign-preview{color:var(--muted);font-size:14px;text-align:right;margin:10px 2px 0}
+.wish-row{display:flex;gap:8px;margin-top:10px}
+.icon-btn{background:#fff;border:1px solid var(--line);border-radius:12px;color:var(--muted);
+  width:46px;flex:0 0 46px;font-size:18px}
+.add-btn{width:100%;margin-top:12px;background:#fff;border:1px dashed #efb9cd;color:var(--rose);
+  border-radius:12px;padding:12px;font-size:14px;font-weight:600}
+.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+@media(max-width:480px){.photo-grid{grid-template-columns:repeat(2,1fr)}}
+.photo-slot{background:var(--rose-soft);border:1px dashed #efb9cd;border-radius:16px;
+  color:var(--rose);font-size:14px;font-weight:600;padding:22px 8px}
+.photo-slot small{display:block;color:var(--muted);font-weight:400;font-size:12px;margin-top:4px}
+.photo-card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.photo-card img{width:100%;height:110px;object-fit:cover;display:block}
+.photo-card .pc-body{display:flex;gap:6px;padding:8px}
+.photo-card input{border:1px solid var(--line);border-radius:8px;padding:8px;font-size:13px;min-width:0;flex:1}
+.photo-card button{background:none;border:none;color:var(--muted);font-size:18px;padding:0 4px}
+.note{background:#fff8fa;border:1px solid var(--line);border-radius:12px;color:var(--muted);
+  font-size:13.5px;padding:12px 14px;margin-top:14px;line-height:1.5}
+.note.warn{background:#fff7e8;border-color:#f0dcae;color:#7a5a14}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 16px;
+  font-size:14px;font-weight:500;color:var(--ink)}
+.chip.sel{background:var(--rose);border-color:var(--rose);color:#fff}
+.toggle-row{display:flex;align-items:center;gap:14px;margin-top:16px}
+.toggle-row b{font-size:15px}
+.switch{width:52px;height:30px;border-radius:999px;background:#e8d5dd;border:none;flex:0 0 52px;position:relative}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s}
+.switch.on{background:var(--rose)}.switch.on::after{left:25px}
+audio{width:100%;margin-top:12px}
+.cta-bar{margin-top:18px}
+.cta-row{display:flex;gap:10px;flex-wrap:wrap}
+.cta-row .btn{flex:1}
+.btn{border-radius:999px;padding:14px 22px;font-size:15px;font-weight:600;border:1px solid transparent;
+  display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.btn-primary{background:var(--rose);color:#fff}
+.btn-ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+.btn-wa{background:#1faa55;color:#fff}
+.link-out{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow)}
+.link-out textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13px;min-height:74px}
+.toast{background:var(--ink);color:#fff;border-radius:999px;padding:12px 20px;font-size:14px;font-weight:500}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:8px 16px 40px}
+footer b{color:var(--ink)}
+/* love counter */
+.love-wrap{max-width:760px;margin:0 auto;padding:16px 16px 0;position:relative;z-index:2}
+.love-card{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);
+  padding:26px 18px 22px;text-align:center}
+.love-card h2{font-size:19px;margin:0}
+.love-card .love-sub{color:var(--muted);font-size:14px;margin:6px 0 2px}
+#loveHeart{background:none;border:none;font-size:92px;line-height:1.15;padding:4px;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;user-select:none;transition:transform .15s ease}
+#loveTotal{font-size:36px;font-weight:700;color:var(--rose);line-height:1.1}
+.love-meta{color:var(--muted);font-size:13.5px;margin-top:2px}
+.love-meta b{color:var(--ink)}
+.love-name{max-width:300px;margin:16px auto 0;text-align:left}
+/* custom message */
+.custom-wrap{max-width:760px;margin:0 auto;padding:16px 16px 8px;position:relative;z-index:2}
+.custom-card{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:22px 18px}
+.custom-card h2{font-size:19px;margin:0}
+.custom-card .sub{color:var(--muted);font-size:14px;margin:6px 0 16px}
+.custom-card .field{margin-top:12px}
+#cmStatus{color:var(--muted);font-size:13.5px;margin:12px 0 0}
+/* surprise screens */
+.stage{max-width:760px;margin:0 auto;padding:24px 16px 56px;position:relative;z-index:2;text-align:center}
+.progress{display:flex;gap:6px;justify-content:center;margin-bottom:8px}
+.progress span{font-size:13px;opacity:.25;filter:grayscale(1)}
+.progress span.done{opacity:1;filter:none}
+.screen{padding:18px 2px}
+.for-name{color:var(--rose);font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;margin:0 0 12px}
+.big-q{font-size:clamp(30px,8vw,44px);line-height:1.15;margin:0 0 14px}
+.sub-text{color:var(--muted);font-size:15.5px;margin:0 auto 8px;max-width:460px}
+.envelope{width:250px;height:168px;margin:30px auto;background:#fff;border:1px solid var(--line);
+  border-radius:16px;box-shadow:var(--shadow);position:relative;cursor:pointer}
+.envelope::before{content:"";position:absolute;inset:0;border-radius:16px;
+  background:linear-gradient(160deg,var(--rose-soft),#fff)}
+.envelope .flap{position:absolute;top:0;left:0;right:0;height:84px;background:var(--rose-soft);
+  clip-path:polygon(0 0,100% 0,50% 100%);border-radius:16px 16px 0 0;transform-origin:top;transition:transform .6s}
+.envelope.open .flap{transform:rotateX(180deg)}
+.envelope .seal{position:absolute;left:50%;top:62px;transform:translateX(-50%);width:46px;height:46px;
+  border-radius:50%;background:var(--rose);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px}
+.arena{position:relative;min-height:300px;margin-top:10px}
+#yesBtn{position:absolute;left:50%;top:8px;transform:translateX(-50%);background:var(--rose);color:#fff;
+  border:none;border-radius:999px;padding:16px 44px;font-size:20px;font-weight:700;z-index:2;white-space:nowrap}
+#noBtn{position:absolute;background:#fff;color:var(--muted);border:1px solid var(--line);
+  border-radius:999px;padding:12px 28px;font-size:15px;font-weight:500;white-space:nowrap;transition:left .25s,top .25s}
+.dodge-count{color:var(--muted);font-size:14px;min-height:22px}
+.celebrate-emoji{font-size:64px;display:block;margin-bottom:10px}
+.polaroids{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}
+@media(max-width:560px){.polaroids{grid-template-columns:repeat(2,1fr)}}
+.polaroid{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:var(--shadow)}
+.polaroid img,.polaroid .ph{width:100%;height:130px;object-fit:cover;border-radius:9px;display:flex;
+  align-items:center;justify-content:center;font-size:40px}
+.polaroid figcaption{font-size:12.5px;color:var(--muted);padding:8px 2px 4px}
+.wish-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:22px 0}
+.wish-card{background:none;border:none;padding:0;perspective:700px;min-height:150px}
+.wish-inner{display:block;position:relative;width:100%;height:150px;transition:transform .55s;transform-style:preserve-3d}
+.wish-card.flipped .wish-inner{transform:rotateY(180deg)}
+.wish-face{position:absolute;inset:0;border-radius:16px;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:8px;padding:16px;backface-visibility:hidden;font-size:15px;line-height:1.45}
+.wish-front{background:var(--rose-soft);border:1px solid var(--line);color:var(--rose)}
+.wish-front .w-ico{font-size:30px}
+.wish-front small{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.wish-back{background:#fff;border:1px solid var(--line);color:var(--ink);transform:rotateY(180deg)}
+.letter{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);
+  padding:28px 24px;text-align:left;max-width:560px;margin:20px auto}
+.letter .dear{font-size:17px;font-weight:600;margin-bottom:14px}
+.letter .body{font-size:16px;line-height:1.75;white-space:pre-wrap;min-height:120px}
+.letter .sign{margin-top:18px;color:var(--muted);font-size:15px}
+.caret{display:inline-block;width:2px;height:1em;background:var(--rose);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.plan-card{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);
+  padding:22px 18px;text-align:left;max-width:560px;margin:20px auto}
+.plan-card .field{margin-top:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:480px){.grid2{grid-template-columns:1fr}}
+.next-btn{background:var(--rose);color:#fff;border:none;border-radius:999px;padding:15px 36px;
+  font-size:16px;font-weight:600;margin-top:14px}
+.cal-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.cal-row .btn{flex:1}
+.summary{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);
+  padding:26px 22px;max-width:560px;margin:0 auto 18px;text-align:left}
+.summary h2{font-size:26px;text-align:center;margin:0 0 6px}
+.summary .names{text-align:center;color:var(--muted);margin:0 0 16px;font-size:15px}
+.summary .row{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.summary .row b{color:var(--muted);font-weight:500}
+.summary .row span{text-align:right;font-weight:500}
+.reply-box{max-width:560px;margin:18px auto 0;text-align:left}
+.reply-box label{font-size:13px;font-weight:600;display:block;margin-bottom:6px}
+.reply-box textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px;background:#fff}
+.reply-box .privacy{color:var(--muted);font-size:12.5px;margin:10px 0 0}
+.promise-line{text-align:center;font-size:15px;font-weight:600;margin:18px 0 2px}
+.music-fab{position:fixed;right:16px;bottom:16px;width:52px;height:52px;border-radius:50%;border:1px solid var(--line);
+  background:#fff;color:var(--rose);font-size:20px;box-shadow:var(--shadow);z-index:65}
+.music-fab.playing{background:var(--rose);color:#fff}
+.back-link,.make-own{background:none;border:none;color:var(--rose);font-size:14px;font-weight:600;
+  text-decoration:none;display:inline-block;margin-top:18px;cursor:pointer}
+.hidden{display:none!important}
+
+/* final consistency */
+*{font-style:normal!important}
+.cta-bar{position:static;background:#fff;border:1px solid var(--line);border-radius:20px;
+  box-shadow:var(--shadow);padding:16px;backdrop-filter:none}
 </style>
 </head>
 <body>
@@ -287,108 +484,108 @@ footer b{color:var(--plum2)}
 <!-- ================= CREATOR ================= -->
 <main id="creator" class="wrap">
   <div class="hero">
-    <span class="badge">💌 A personal web gift, made by you</span>
+    <span class="badge">Surprise Website</span>
     <h1>Make someone's<br><em>heart skip a beat</em></h1>
-    <p>Create a surprise website for someone special — proposal, confession, a date, or a dil-se sorry. Birthday surprise jald aa raha hai 🔒 A question they can't say no to, your memories, wish cards and a letter, all in one link.</p>
+    <p>Create a surprise link for someone special.</p>
     <div class="steps-strip">
-      <span>1 · Fill it in</span><span>2 · Create the code</span><span>3 · Send on WhatsApp</span><span>4 · They tap Yes 💖</span>
+      <span>1 · Fill in</span><span>2 · Create code</span><span>3 · Send on WhatsApp</span><span>4 · They tap Yes</span>
     </div>
   </div>
 
 
   <!-- ================= LOVE COUNTER ================= -->
-  <section id="loveCounter" style="text-align:center;padding:26px 16px 8px;position:relative;z-index:2">
-    <div style="max-width:520px;margin:0 auto;background:#fff;border:1.5px solid var(--line);border-radius:26px;padding:24px 18px 20px;box-shadow:0 14px 34px rgba(194,24,91,.10)">
-      <h2 style="margin:0 0 4px;color:var(--plum2)">💖 Love Counter</h2>
-      <p style="margin:0 0 10px;color:var(--muted);font-size:14.5px">Heart ko tap karo — jitni bar tap, utna love count!</p>
-      <button type="button" id="loveHeart" aria-label="Tap for love" style="background:none;border:none;cursor:pointer;font-size:104px;line-height:1;padding:6px;transition:transform .15s ease;-webkit-tap-highlight-color:transparent;user-select:none">❤️</button>
-      <div style="font-size:34px;font-weight:800;color:var(--rose,#e91e63)" id="loveTotal">0</div>
-      <div style="color:var(--muted);font-size:13.5px">total love taps 💕 · tumne <b id="loveMine">0</b> bar tap kiya</div>
-      <div class="field" style="margin:14px auto 0;max-width:320px;text-align:left"><label for="loveName">Tumhara naam (optional — admin ko dikhega kis ne kitna love diya)</label><input id="loveName" maxlength="60" placeholder="Apna naam likho" autocomplete="name"></div>
+  <section id="loveCounter" class="love-wrap">
+    <div class="love-card">
+      <h2>Love Counter</h2>
+      <p class="love-sub">Tap the heart.</p>
+      <button type="button" id="loveHeart" aria-label="Tap for love">❤️</button>
+      <div id="loveTotal">0</div>
+      <div class="love-meta">total taps · yours <b id="loveMine">0</b></div>
+      <div class="field love-name"><label for="loveName">Your name</label><input id="loveName" maxlength="60" placeholder="Your name" autocomplete="name"></div>
     </div>
   </section>
 
-  <section class="panel" style="padding:16px 18px">
+  <section class="panel">
     <div class="field">
-      <label for="codeInput">💌 Received a surprise code? Paste it here</label>
+      <label for="codeInput">Have a surprise code?</label>
       <div class="wish-row" style="margin:0">
-        <input id="codeInput" placeholder="Paste the code (or full link) you were sent" autocomplete="off">
-        <button type="button" class="btn btn-primary" id="openCodeBtn" style="flex:0 0 auto;padding:12px 20px">Open 💖</button>
+        <input id="codeInput" placeholder="Paste code or link" autocomplete="off">
+        <button type="button" class="btn btn-primary" id="openCodeBtn" style="flex:0 0 auto">Open</button>
       </div>
     </div>
   </section>
 
   <section class="panel">
     <h2><span class="num">1</span> Who is it for?</h2>
-    <p class="sub">Pick the occasion — the words below adjust themselves, and you can edit everything.</p>
+    
     <div class="occasions" id="occasions" role="radiogroup" aria-label="Occasion">
-      <button type="button" class="occ locked" data-occ="birthday" aria-disabled="true" aria-label="Birthday — coming soon, locked"><span class="lock-badge">🔒 Locked</span><span class="ico">🎂</span>Birthday<span class="soon">Coming soon</span></button>
+      <button type="button" class="occ locked" data-occ="birthday" aria-disabled="true" aria-label="Birthday — coming soon, locked"><span class="lock-badge">Locked</span><span class="ico">🎂</span>Birthday<span class="soon">Coming soon</span></button>
       <button type="button" class="occ" data-occ="proposal"><span class="ico">💍</span>Proposal</button>
       <button type="button" class="occ" data-occ="confession"><span class="ico">💌</span>Confession</button>
       <button type="button" class="occ" data-occ="date"><span class="ico">🌹</span>Date</button>
       <button type="button" class="occ" data-occ="sorry"><span class="ico">🥺</span>Sorry</button>
     </div>
     <div class="grid2" style="margin-top:16px">
-      <div class="field"><label for="fRecipient">Their name</label><input id="fRecipient" maxlength="40" autocomplete="off" placeholder="Unka naam yahan likhein"></div>
-      <div class="field"><label for="fSender">Your name</label><input id="fSender" maxlength="40" autocomplete="off" placeholder="Apna naam yahan likhein"></div>
+      <div class="field"><label for="fRecipient">Their name</label><input id="fRecipient" maxlength="40" autocomplete="off" placeholder="Their name"></div>
+      <div class="field"><label for="fSender">Your name</label><input id="fSender" maxlength="40" autocomplete="off" placeholder="Your name"></div>
     </div>
     <div class="live-preview" id="livePreview" aria-live="polite">
-      <span class="lp-label">Live preview — envelope par yahi dikhega</span>
-      💌 For <b id="prevRecipient" class="fallback">Someone Special</b> ·
-      From <b id="prevSender" class="fallback">Someone who cares</b> 💖
+      <span class="lp-label">Preview</span>
+      For <b id="prevRecipient" class="fallback">Someone Special</b> ·
+      From <b id="prevSender" class="fallback">Someone who cares</b>
     </div>
     <div class="field" style="margin-top:14px">
-      <label for="fQuestion">The big question (the “No” button will run away 😉)</label>
+      <label for="fQuestion">The question</label>
       <input id="fQuestion" maxlength="120" autocomplete="off">
     </div>
   </section>
 
   <section class="panel">
     <h2><span class="num">2</span> Your letter</h2>
-    <p class="sub">This appears like a handwritten letter, typed out word by word.</p>
+    
     <div class="field"><textarea id="fLetter" maxlength="1200" rows="6"></textarea></div>
-    <p class="sign-preview">— <span id="prevSign" class="fallback">Someone who cares</span> 💖</p>
+    <p class="sign-preview">— <span id="prevSign" class="fallback">Someone who cares</span></p>
   </section>
 
   <section class="panel">
     <h2><span class="num">3</span> Wish cards</h2>
-    <p class="sub">Up to 6 little cards they tap to flip open, one wish at a time.</p>
+    <p class="sub">Up to 6 cards.</p>
     <div id="wishList"></div>
-    <button type="button" class="add-btn" id="addWish">＋ Add a wish card</button>
+    <button type="button" class="add-btn" id="addWish">Add a card</button>
   </section>
 
   <section class="panel">
-    <h2><span class="num">4</span> Your memories</h2>
-    <p class="sub">Add up to 6 photos. They are shrunk automatically so they can travel inside the surprise code.</p>
+    <h2><span class="num">4</span> Photos</h2>
+    <p class="sub">Up to 6 photos.</p>
     <div class="photo-grid" id="photoGrid"></div>
     <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp,image/gif" multiple class="hidden">
-    <div class="note" id="photoNote">No photos? No problem — pretty occasion cards will show instead. Photos stay on your device until you create and send the link.</div>
+    <div class="note" id="photoNote"></div>
   </section>
 
   <section class="panel">
-    <h2><span class="num">5</span> The music</h2>
-    <p class="sub">A soft built-in melody plays when they open the surprise. You can also try your own song here in preview.</p>
+    <h2><span class="num">5</span> Music</h2>
+    
     <div class="toggle-row">
       <button type="button" class="switch on" id="melodyToggle" aria-label="Built-in melody on or off" aria-pressed="true"></button>
-      <div><b>Built-in gentle melody</b><div style="color:var(--muted);font-size:13.5px">Original tones, plays for them too.</div></div>
-      <button type="button" class="btn btn-ghost" id="melodyTest" style="flex:0 0 auto;padding:11px 18px">▶ Hear it</button>
+      <div><b>Built-in melody</b></div>
+      <button type="button" class="btn btn-ghost" id="melodyTest" style="flex:0 0 auto">Hear it</button>
     </div>
     <div class="field" style="margin-top:16px">
-      <label for="songInput">…or upload your song (preview on this device only)</label>
+      <label for="songInput">Your song</label>
       <input type="file" id="songInput" accept="audio/*">
     </div>
     <audio id="songPreview" controls class="hidden"></audio>
-    <div class="note">An uploaded song is too big to fit inside a code, so their surprise uses the built-in melody. Your song plays when you preview here.</div>
+    <div class="note">Preview only. Their surprise uses the built-in melody.</div>
   </section>
 
   <section class="panel">
-    <h2 id="planHeading"><span class="num">6</span> Plan the date</h2>
-    <p class="sub" id="planSub">After they tap Yes, they confirm the plan — and it downloads straight into their calendar.</p>
+    <h2 id="planHeading"><span class="num">6</span> Date plan</h2>
+    <p class="sub" id="planSub"></p>
     <div id="planControls">
     <div class="chips" id="activityChips"></div>
     <div class="field hidden" id="customActivityWrap" style="margin-top:12px">
       <label for="fCustomActivity">Your idea</label>
-      <input id="fCustomActivity" maxlength="60" placeholder="e.g. Rooftop chai under the stars" autocomplete="off">
+      <input id="fCustomActivity" maxlength="60" placeholder="Your idea" autocomplete="off">
     </div>
     <div class="grid2" style="margin-top:14px">
       <div class="field"><label for="fDate">Date</label><input type="date" id="fDate"></div>
@@ -396,27 +593,27 @@ footer b{color:var(--plum2)}
     </div>
     <div class="field" style="margin-top:14px">
       <label for="fPlace">Place</label>
-      <input id="fPlace" maxlength="80" placeholder="e.g. The little café by the park" autocomplete="off">
+      <input id="fPlace" maxlength="80" placeholder="Place" autocomplete="off">
     </div>
     </div>
   </section>
 
-  <div class="note" style="margin:14px 0">🔒 Privacy notice: jab aap surprise create karte hain to aapki creation (naam, letter, wish cards, photos, song choice, date/time) aur recipient ka reply site admin ko admin panel mein nazar aa sakta hai. Sirf wahi likhen jo admin ke dekhne par theek ho.</div>
+  <div class="note">Privacy: The admin can see creations and replies.</div>
   <div class="cta-bar">
     <div class="cta-row">
-      <button type="button" class="btn btn-ghost" id="previewBtn">👀 Preview surprise</button>
-      <button type="button" class="btn btn-primary" id="createBtn">💖 Create surprise code</button>
+      <button type="button" class="btn btn-ghost" id="previewBtn">Preview</button>
+      <button type="button" class="btn btn-primary" id="createBtn">Create code</button>
     </div>
     <div class="link-out hidden" id="linkOut">
       <div class="note" id="linkNote" style="margin:0 0 10px"></div>
       <textarea id="linkText" readonly aria-label="Your surprise code"></textarea>
       <div class="field" style="margin-top:12px">
-        <label for="baseLink">Optional: paste your shared page link to build one tap-to-open link</label>
+        <label for="baseLink">Page link (optional)</label>
         <input id="baseLink" placeholder="https://…" autocomplete="off">
       </div>
       <div class="cta-row" style="margin-top:10px">
-        <button type="button" class="btn btn-ghost" id="buildFullBtn">🔗 Build full link</button>
-        <button type="button" class="btn btn-ghost" id="copyBtn">📋 Copy</button>
+        <button type="button" class="btn btn-ghost" id="buildFullBtn">Build link</button>
+        <button type="button" class="btn btn-ghost" id="copyBtn">Copy</button>
         <button type="button" class="btn btn-wa" id="waBtn">Send on WhatsApp</button>
       </div>
     </div>
@@ -427,27 +624,27 @@ footer b{color:var(--plum2)}
 <main id="surprise" class="stage hidden">
   <div class="progress" id="progress" aria-hidden="true"></div>
   <div id="screenHost"></div>
-  <button type="button" class="back-link hidden" id="backToCreator">← Back to editing</button>
-  <div><a class="make-own hidden" id="makeOwn" href="#">💌 Make your own surprise</a></div>
+  <button type="button" class="back-link hidden" id="backToCreator">Back to editing</button>
+  <div><a class="make-own hidden" id="makeOwn" href="#">Make your own surprise</a></div>
 </main>
 
 <button type="button" class="music-fab hidden" id="musicFab" aria-label="Toggle music">♪</button>
 <div class="toast" id="toast" role="status"></div>
 
 <!-- ================= CUSTOM MESSAGE ================= -->
-<section id="customMsg" style="max-width:680px;margin:0 auto;padding:10px 16px 30px;position:relative;z-index:2">
-  <div style="background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:22px;text-align:left;box-shadow:0 14px 34px rgba(194,24,91,.10)">
-    <h2 style="margin:0 0 6px;color:var(--plum2)">💬 Admin ko custom message bhejo</h2>
-    <p style="margin:0 0 16px;color:var(--muted);font-size:14.5px;line-height:1.55">Apna naam, WhatsApp number aur message likh kar send karo. <b>Tumhara WhatsApp number sirf admin ko jayega</b> taake admin tumhein WhatsApp par reply kar sakay. Number site par public nahi hoga.</p>
-    <div class="field"><label for="cmName">Tumhara naam</label><input id="cmName" maxlength="80" placeholder="Apna naam likho" autocomplete="name"></div>
-    <div class="field" style="margin-top:12px"><label for="cmWhats">WhatsApp number</label><input id="cmWhats" type="tel" maxlength="20" placeholder="03XX XXXXXXX" autocomplete="tel" inputmode="tel"></div>
-    <div class="field" style="margin-top:12px"><label for="cmText">Message</label><textarea id="cmText" maxlength="2000" rows="4" placeholder="Admin ko apna message likho…"></textarea></div>
-    <div class="cta-row" style="margin-top:14px"><button type="button" class="btn btn-primary" id="cmSend">Send message 💌</button></div>
-    <p id="cmStatus" style="margin:10px 0 0;font-size:13.5px;color:var(--muted)" role="status"></p>
+<section id="customMsg" class="custom-wrap">
+  <div class="custom-card">
+    <h2>Message the admin</h2>
+    <p class="sub">The admin replies on WhatsApp.</p>
+    <div class="field"><label for="cmName">Your name</label><input id="cmName" maxlength="80" placeholder="Your name" autocomplete="name"></div>
+    <div class="field"><label for="cmWhats">WhatsApp number</label><input id="cmWhats" type="tel" maxlength="20" placeholder="03XX XXXXXXX" autocomplete="tel" inputmode="tel"></div>
+    <div class="field"><label for="cmText">Message</label><textarea id="cmText" maxlength="2000" rows="4" placeholder="Message"></textarea></div>
+    <div class="cta-row" style="margin-top:16px"><button type="button" class="btn btn-primary" id="cmSend">Send message</button></div>
+    <p id="cmStatus" role="status"></p>
   </div>
 </section>
 
-<footer>Made with love • <b>SQA Agency</b></footer>
+<footer>Made with love · <b>SQA Agency</b></footer>
 
 <script>
 "use strict";
@@ -478,17 +675,17 @@ var PRESETS={
     closing:"It's a date!",place:"The little café by the park"},
   sorry:{icon:"🥺",label:"Sorry",
     question:"Will you forgive me? 🥺",
-    letter:"I know I hurt you, and 'sorry' feels too small for that — but it is the truest word I have right now. You matter more to me than my ego, more than being right, more than anything I said or did.\n\nI made this little page because a plain text felt too small. Dil se sorry. I will do better — not just say it, prove it.",
-    wishes:["Dil se sorry — bina kisi bahane ke 🥺","Wada: wahi ghalti phir nahi hogi 🤝","Tumhari smile meri sab se bari khushi hai 😊","Narazgi khatam — hum phir se hum? 💖"],
-    closing:"Maafi mil gayi! 💖",place:""}
+    letter:"I know I hurt you, and 'sorry' feels too small for that — but it is the truest word I have right now. You matter more to me than my ego, more than being right, more than anything I said or did.\n\nI made this little page because a plain text felt too small. I am truly sorry. I will do better — not just say it, prove it.",
+    wishes:["I am sorry, with no excuses 🥺","I promise it will not happen again 🤝","Your smile matters most to me 😊","Can we be us again? 💖"],
+    closing:"Forgiven!",place:""}
 };
 var ACTIVITIES=[
   {id:"coffee",label:"☕ Coffee"},{id:"dinner",label:"🍽️ Dinner"},{id:"movie",label:"🎬 Movie"},
   {id:"picnic",label:"🧺 Picnic"},{id:"drive",label:"🚗 Long drive"},{id:"custom",label:"✨ Your idea"}
 ];
 var ACTIVITY_NAMES={coffee:"Coffee date",dinner:"Dinner date",movie:"Movie date",picnic:"Picnic",drive:"Long drive",custom:"Special plan"};
-var NO_LABELS=["No","Are you sure?","Pakka? 🥺","Really?","Soch lo!","Think again!","Dil tod do ge? 💔","Last chance!","Nope, try Yes →","You can't catch me 😜"];
-var NO_LABELS_SORRY=["No","Pakka? 🥺","Itna naraz?","Ek chance aur?","Dil se sorry…","Soch lo na","No button bhi sorry bol raha hai","Bas, maaf kar do 🥺","Narazgi khatam karo na","You can't catch me 😜"];
+var NO_LABELS=["No","Are you sure?","Really?","Think again!","Last chance!","Try Yes →","You can't catch me 😜"];
+var NO_LABELS_SORRY=["No","Are you sure?","One more chance?","I am sorry…","Please forgive me 🥺","You can't catch me 😜"];
 var PLACEHOLDER_GRADS=[
   "linear-gradient(150deg,#ff8fab,#e91e63)","linear-gradient(150deg,#ffb3c9,#ff5c8a)",
   "linear-gradient(150deg,#c9922e,#e91e63)","linear-gradient(150deg,#701a45,#ff5c8a)",
@@ -609,10 +806,8 @@ $("musicFab").addEventListener("click",function(){
 function updatePlanPanel(occ){
   var sorry=occ==="sorry";
   $("planControls").classList.toggle("hidden",sorry);
-  $("planHeading").innerHTML='<span class="num">6</span> '+(sorry?"A gentle ending 🥺":"Plan the date");
-  $("planSub").textContent=sorry
-    ?"No date plan for a sorry — after they forgive you, they pick how to make up (a hug, chai on you, a smile…) and it ends with a promise card."
-    :"After they tap Yes, they confirm the plan — and it downloads straight into their calendar.";
+  $("planHeading").innerHTML='<span class="num">6</span> '+(sorry?"Make-up plan":"Date plan");
+  $("planSub").textContent=sorry?"They choose how to make up.":"";
 }
 function setOccasion(occ,fromUser){
   cfg.occ=occ;
@@ -630,12 +825,12 @@ document.querySelectorAll(".occ").forEach(function(b){
   b.addEventListener("click",function(){
     if(b.dataset.occ==="birthday"||b.classList.contains("locked")){
       b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");
-      toast("🎂 Birthday surprise jald aa raha hai — Coming soon 🔒");
+      toast("Birthday is coming soon.");
       return;
     }
     setOccasion(b.dataset.occ,true);
   })});
-/* live name preview: naam likhte hi "Someone who cares" khatam */
+/* live name preview */
 var prevHadSender=false,prevHadRecipient=false;
 function popName(el){el.classList.remove("name-pop");void el.offsetWidth;el.classList.add("name-pop")}
 function updateNamePreview(){
@@ -667,7 +862,7 @@ function renderWishInputs(){
     var del=document.createElement("button");del.type="button";del.className="icon-btn";
     del.textContent="×";del.setAttribute("aria-label","Remove wish card "+(i+1));
     del.addEventListener("click",function(){
-      if(cfg.wishes.length<=1){toast("Keep at least one wish card 💖");return}
+      if(cfg.wishes.length<=1){toast("Keep at least one card.");return}
       cfg.wishes.splice(i,1);wishesDirty=true;renderWishInputs()});
     row.appendChild(inp);row.appendChild(del);host.appendChild(row);
   });
@@ -698,7 +893,7 @@ function renderPhotos(){
   });
   if(cfg.photos.length<6){
     var slot=document.createElement("button");slot.type="button";slot.className="photo-slot";
-    slot.innerHTML="<span style='font-size:30px'>📷</span>Add photos<small>"+cfg.photos.length+" of 6 added</small>";
+    slot.innerHTML="Add photos<small>"+cfg.photos.length+" of 6</small>";
     slot.addEventListener("click",function(){$("photoInput").click()});
     grid.appendChild(slot);
   }
@@ -709,23 +904,23 @@ function updatePhotoNote(){
   var note=$("photoNote"),kb=Math.round(photoBytes()/1024);
   if(!cfg.photos.length){
     note.className="note";
-    note.textContent="No photos? No problem — pretty occasion cards will show instead. Photos stay on your device until you create and send the link.";
+    note.textContent="No photos yet.";
   }else if(kb>260){
     note.className="note warn";
-    note.textContent="⚠️ Your photos add about "+kb+" KB to the link. Very long links can break in some apps — consider removing a photo or two for a safer send.";
+    note.textContent="Photos make the code long ("+kb+" KB).";
   }else{
     note.className="note";
-    note.textContent="💖 "+cfg.photos.length+" photo"+(cfg.photos.length>1?"s":"")+" ready (about "+kb+" KB inside the code). Add a sweet caption under each one.";
+    note.textContent=cfg.photos.length+" photo"+(cfg.photos.length>1?"s":"")+" added.";
   }
 }
 $("photoInput").addEventListener("change",function(e){
   var files=Array.prototype.slice.call(e.target.files||[]);
   e.target.value="";
   var room=6-cfg.photos.length;
-  if(files.length>room){toast("Only "+room+" more photo"+(room===1?"":"s")+" can fit (max 6)");files=files.slice(0,room)}
+  if(files.length>room){toast("Up to 6 photos.");files=files.slice(0,room)}
   files.forEach(function(file){
-    if(!/^image\/(jpeg|png|webp|gif)$/.test(file.type||"")){toast("Sirf image file upload karo (JPG, PNG, WebP ya GIF)");return}
-    if(file.size>5*1024*1024){toast("Photo bohat bari hai — 5 MB se chhoti photo lagao");return}
+    if(!/^image\/(jpeg|png|webp|gif)$/.test(file.type||"")){toast("Use a JPG, PNG, WebP or GIF image.");return}
+    if(file.size>5*1024*1024){toast("Photo must be under 5 MB.");return}
     var url=URL.createObjectURL(file),img=new Image();
     img.onload=function(){
       var max=440,scale=Math.min(1,max/Math.max(img.width,img.height));
@@ -734,13 +929,13 @@ $("photoInput").addEventListener("change",function(e){
       c.height=Math.max(1,Math.round(img.height*scale));
       c.getContext("2d").drawImage(img,0,0,c.width,c.height);
       URL.revokeObjectURL(url);
-      if(cfg.photos.length>=6){toast("Max 6 photos hi lag sakti hain");return}
+      if(cfg.photos.length>=6){toast("Up to 6 photos.");return}
       var dataUrl=c.toDataURL("image/jpeg",.58);
-      if(dataUrl.length>900000){toast("Ye photo compress ke baad bhi bohat bari hai — doosri photo try karo");return}
+      if(dataUrl.length>900000){toast("That photo is too large. Try another.");return}
       cfg.photos.push({src:dataUrl,cap:""});
       renderPhotos();
     };
-    img.onerror=function(){URL.revokeObjectURL(url);toast("That photo couldn't be read — try another one")};
+    img.onerror=function(){URL.revokeObjectURL(url);toast("That photo could not be read.")};
     img.src=url;
   });
 });
@@ -753,15 +948,15 @@ $("melodyToggle").addEventListener("click",function(){
   if(!cfg.melody)stopMelody();
 });
 $("melodyTest").addEventListener("click",function(){
-  if(melodyOn){stopMelody();this.textContent="▶ Hear it"}
-  else{startMelody();this.textContent="⏸ Stop"}
+  if(melodyOn){stopMelody();this.textContent="Hear it"}
+  else{startMelody();this.textContent="Stop"}
 });
 $("songInput").addEventListener("change",function(e){
   var f=e.target.files&&e.target.files[0];if(!f)return;
   if(uploadedSongUrl)URL.revokeObjectURL(uploadedSongUrl);
   uploadedSongUrl=URL.createObjectURL(f);
   var a=$("songPreview");a.src=uploadedSongUrl;a.classList.remove("hidden");
-  toast("Song added for preview 🎵");
+  toast("Song added.");
 });
 
 /* ---------- creator: activity chips ---------- */
@@ -817,51 +1012,51 @@ $("createBtn").addEventListener("click",function(){
   var note=$("linkNote");
   if(link.length>280000){
     note.className="note warn";
-    note.textContent="⚠️ This surprise code is very long ("+kb+" KB) because of the photos. It may not paste cleanly in every app — remove a photo or two and create it again for a safer send.";
+    note.textContent="This code is very long ("+kb+" KB). Remove a photo and create it again.";
   }else{
     note.className="note";
-    note.textContent="💖 Your surprise code is ready"+(c.photos.length?" (about "+kb+" KB with photos)":"")+". Share this page with "+c.recipient+" using the share button, then send them this code — they paste it at the top of the page and the surprise begins. Or paste your shared page link below to build one tap-to-open link.";
+    note.textContent="Your code is ready. Send it to "+c.recipient+".";
   }
   $("linkOut").scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});
   burst(innerWidth/2,innerHeight-160,60);
 });
 $("copyBtn").addEventListener("click",function(){
   var text=$("linkText").value;
-  function done(){toast("Copied 💖 Send it to "+cfg.recipient+"!")}
+  function done(){toast("Copied. Send it to "+cfg.recipient+".")}
   if(navigator.clipboard&&navigator.clipboard.writeText){
     navigator.clipboard.writeText(text).then(done,function(){fallback()});
   }else fallback();
   function fallback(){$("linkText").select();try{document.execCommand("copy");done()}
-    catch(e){toast("Select the text above and copy it manually")}}
+    catch(e){toast("Copy the code manually.")}}
 });
 $("waBtn").addEventListener("click",function(){
   var msg;
   if(fullLink){
-    msg="I made something for you 💖 Open this when you're ready for a surprise: "+fullLink;
+    msg="I made a surprise for you: "+fullLink;
   }else{
     var code=$("linkText").value||surpriseCode(collect());
-    msg="I made something for you 💖 Open the surprise page I shared with you, paste this code at the top, and tap Open: "+code;
+    msg="I made a surprise for you. Paste this code on the surprise page and tap Open: "+code;
   }
   window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank");
 });
 $("buildFullBtn").addEventListener("click",function(){
   var base=$("baseLink").value.trim();
-  if(!/^https?:\/\//i.test(base)){toast("Paste the shared page link first (it starts with https://)");return}
+  if(!/^https?:\/\//i.test(base)){toast("Paste the page link first.");return}
   var code=$("linkText").value;
   if(code.indexOf("#s=")!==0)code=surpriseCode(collect());
   fullLink=base.split("#")[0]+code;
   $("linkText").value=fullLink;
-  toast("One tap-to-open link ready 💖 Copy it or send on WhatsApp");
+  toast("Link ready.");
 });
 $("openCodeBtn").addEventListener("click",function(){
   var v=$("codeInput").value.trim();
   var m=v.match(/#s=([A-Za-z0-9\-_]+)/)||v.match(/^s=([A-Za-z0-9\-_]+)$/)||v.match(/^([A-Za-z0-9\-_]{20,})$/);
-  if(!m){toast("Paste the full surprise code you received 💌");return}
+  if(!m){toast("Paste the full code.");return}
   try{
     var decoded=decodeCfg(m[1]);
     if(decoded&&decoded.recipient){isPreview=false;startSurprise(decoded);return}
   }catch(e){}
-  toast("That code looks incomplete — ask for it again 💌");
+  toast("That code is incomplete.");
 });
 $("previewBtn").addEventListener("click",function(){
   isPreview=true;startSurprise(JSON.parse(JSON.stringify(collect())));
@@ -933,13 +1128,13 @@ function nextBtn(label,id){
 function showEnvelope(){
   step=0;
   var el=screen(
-    "<p class='for-name'>"+PRESETS[S.occ].icon+" A surprise for "+esc(S.recipient)+"</p>"+
+    "<p class='for-name'>For "+esc(S.recipient)+"</p>"+
     "<h1 class='big-q'>Someone made<br>this just for you</h1>"+
     "<div class='envelope' id='envelope' role='button' tabindex='0' aria-label='Open your surprise'>"+
       "<div class='flap'></div><div class='seal'>♥</div></div>"+
-    "<p class='sub-text'>Tap the envelope to open it 💌</p>"+
+    "<p class='sub-text'>Tap to open.</p>"+
     "<p class='sub-text' style='font-size:13.5px;margin-top:8px'>"+
-    (isSorry()?"From "+esc(S.sender)+", dil se sorry 🥺":"From "+esc(S.sender)+", with love")+"</p>");
+    "From "+esc(S.sender)+"</p>");
   var opened=false;
   function open(){
     if(opened)return;opened=true;
@@ -961,13 +1156,11 @@ function showEnvelope(){
 function showQuestion(){
   step=1;dodges=0;
   screen(
-    "<p class='for-name'>For "+esc(S.recipient)+" 💖</p>"+
+    "<p class='for-name'>For "+esc(S.recipient)+"</p>"+
     "<h1 class='big-q'>"+esc(S.question)+"</h1>"+
-    "<p class='sub-text'>"+(isSorry()
-      ?"No button bhag raha hai… aur main dil se sorry hoon 🥺"
-      :"Choose wisely… one of these buttons is a little shy 😉")+"</p>"+
+    "<p class='sub-text'>There is more inside.</p>"+
     "<div class='arena' id='arena'>"+
-      "<button type='button' id='yesBtn'>"+(isSorry()?"Maaf kiya 💖":"Yes 💖")+"</button>"+
+      "<button type='button' id='yesBtn'>"+(isSorry()?"I forgive you":"Yes")+"</button>"+
       "<button type='button' id='noBtn'>No</button>"+
     "</div>"+
     "<p class='dodge-count' id='dodgeCount' aria-live='polite'></p>");
@@ -998,11 +1191,7 @@ function showQuestion(){
     var grow=Math.min(30,21+dodges*1.4);
     yes.style.fontSize=grow+"px";
     yes.style.padding=(18+dodges)+"px "+(46+dodges*2)+"px";
-    var msgs=isSorry()
-      ?["Oops — No bhag gaya 😜","Narazgi wala button bhi thak gaya…","Soch lo, maafi mein sukoon hai 🥺",
-        "Dil se sorry, ek chance de do…","Qismat bhi maafi ki taraf hai ✨","Bas, ab Maaf kiya dabao 😄"]
-      :["Oops — it ran away 😜","The No button has other plans…","Soch lo, Yes looks lovely 💖",
-        "It's getting tired of running…","Fate is pointing at Yes ✨","Bas, ab Yes dabao 😄"];
+    var msgs=isSorry()?["It ran away.","Please forgive me.","One more chance?","I am sorry."]:["It ran away.","Yes looks better.","Still running…","Try Yes."];
     $("dodgeCount").textContent=msgs[Math.min(dodges-1,msgs.length-1)];
   }
   no.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse")dodge(e)});
@@ -1024,14 +1213,10 @@ function showCelebration(){
   var el=screen(
     "<span class='celebrate-emoji'>"+(isSorry()?"🤗":"🥳")+"</span>"+
     "<h1 class='big-q'>"+(isSorry()
-      ?"Maafi qabool ho gayi! 💖"
-      :esc(S.recipient)+" said YES!")+"</h1>"+
-    "<p class='sub-text'>"+(isSorry()
-      ?esc(S.recipient)+" ne maaf kar diya — "+esc(S.sender)+" ka dil halka ho gaya. "+
-       "Lekin rukho, is surprise mein abhi aur bhi hai…"
-      :esc(S.sender)+" is officially the happiest person alive right now. "+
-       "But wait — there's more inside this surprise…")+"</p>"+
-    nextBtn("Keep going 💖"));
+      ?"Forgiven!"
+      :esc(S.recipient)+" said yes!")+"</h1>"+
+    
+    nextBtn("Continue"));
   el.querySelector("#nextBtn").addEventListener("click",showMemories);
 }
 
@@ -1042,26 +1227,19 @@ function showMemories(){
   if(S.photos.length){
     cards=S.photos.map(function(ph,i){
       return "<figure class='polaroid' style='margin:0'><img src='"+esc(ph.src)+"' alt='Memory "+(i+1)+"'>"+
-        "<figcaption>"+esc(ph.cap||"A favourite moment 💖")+"</figcaption></figure>"}).join("");
+        "<figcaption>"+esc(ph.cap||"A favourite moment")+"</figcaption></figure>"}).join("");
   }else{
-    var caps=isSorry()
-      ?["Achay lamhay, hamesha yaad","Ye smile, phir se chahiye","Narazgi se baray hain ye pal",
-        "Hum, har mushkil ke baad bhi","Galti meri, yaadein humari","Aise aur lamhay, wada raha"]
-      :["A moment worth keeping","This smile, always","Us, in every universe",
-        "My favourite view","Golden hour, golden us","To many more like this"];
+    var caps=["A moment worth keeping","This smile, always","Us, in every universe","My favourite view","Golden hour, golden us","To many more like this"];
     cards=caps.map(function(c,i){
       return "<figure class='polaroid' style='margin:0'><div class='ph' style='background:"+
         PLACEHOLDER_GRADS[i%PLACEHOLDER_GRADS.length]+"'>"+PRESETS[S.occ].icon+"</div>"+
         "<figcaption>"+c+" 💖</figcaption></figure>"}).join("");
   }
   var el=screen(
-    "<p class='for-name'>Our memories</p>"+
-    "<h1 class='big-q'>"+(isSorry()?"Yaadein jo qeemti hain":"Little pieces of us")+"</h1>"+
-    "<p class='sub-text'>"+(isSorry()
-      ?"Ye achay lamhay narazgi se kahin baray hain."
-      :"Every moment with you becomes a favourite.")+"</p>"+
+    "<p class='for-name'>Memories</p>"+
+    "<h1 class='big-q'>Little pieces of us</h1>"+
     "<div class='polaroids'>"+cards+"</div>"+
-    nextBtn("Your wish cards ✨"));
+    nextBtn("Wish cards"));
   el.querySelector("#nextBtn").addEventListener("click",showWishes);
 }
 
@@ -1076,12 +1254,11 @@ function showWishes(){
       "<span class='wish-face wish-back'>"+esc(w)+"</span>"+
       "</span></button>"}).join("");
   var el=screen(
-    "<p class='for-name'>"+(isSorry()?"Promises for you":"Wishes for you")+"</p>"+
+    "<p class='for-name'>"+(isSorry()?"Promises":"Wishes")+"</p>"+
     "<h1 class='big-q'>Tap each card, "+esc(S.recipient)+"</h1>"+
-    "<p class='sub-text' id='wishHint'>"+S.wishes.length+
-      (isSorry()?" little promises, dil se 🥺":" little wishes, sealed with love.")+"</p>"+
+    "<p class='sub-text' id='wishHint'>"+S.wishes.length+" cards.</p>"+
     "<div class='wish-grid'>"+cards+"</div>"+
-    nextBtn("Read my letter 💌"));
+    nextBtn("Read the letter"));
   var opened=0;
   el.querySelectorAll(".wish-card").forEach(function(card){
     card.addEventListener("click",function(){
@@ -1091,8 +1268,8 @@ function showWishes(){
       burst(r.left+r.width/2,r.top+r.height/2,26);
       if(opened===S.wishes.length)
         $("wishHint").textContent=isSorry()
-          ?"Saaray waday khul gaye 🥺 Ab, letter…"
-          :"All wishes opened 💖 Now, the letter…";
+          ?"All opened. Now the letter."
+           :"All opened. Now the letter.";
     });
   });
   el.querySelector("#nextBtn").addEventListener("click",showLetter);
@@ -1102,11 +1279,11 @@ function showWishes(){
 function showLetter(){
   step=5;
   var el=screen(
-    "<p class='for-name'>A letter for you</p>"+
+    "<p class='for-name'>Letter</p>"+
     "<div class='letter'><div class='dear'>Dear "+esc(S.recipient)+",</div>"+
     "<div class='body' id='letterBody'></div>"+
-    "<div class='sign'>— "+esc(S.sender)+(isSorry()?", dil se sorry 🥺":" 💖")+"</div></div>"+
-    nextBtn(isSorry()?"Ek aakhri baat 🥺":"Now, the plan 🌹"));
+    "<div class='sign'>— "+esc(S.sender)+"</div></div>"+
+    nextBtn(isSorry()?"One last thing":"The plan"));
   var body=$("letterBody"),full=S.letter||"";
   if(reduced){body.textContent=full}
   else{
@@ -1127,22 +1304,20 @@ function showLetter(){
 }
 
 /* step 6 (sorry): make-up ending instead of a date plan */
-var sorryChoice="🤗 Ek hug";
+var sorryChoice="A hug";
 function showSorryEnding(){
   step=6;
-  var options=["🤗 Ek hug","☕ Chai meri taraf se","😊 Ek smile","💬 Baat kar lete hain"];
+  var options=["A hug","Tea on me","A smile","Talk it out"];
   if(options.indexOf(sorryChoice)<0)sorryChoice=options[0];
   var el=screen(
-    "<p class='for-name'>Narazgi khatam?</p>"+
-    "<h1 class='big-q'>Ab kaise manaoon?</h1>"+
-    "<p class='sub-text'>"+esc(S.recipient)+", tum ne maaf kar diya — ab bas ek choti si khushi baaki hai. "+
-    "Choose karo, "+esc(S.sender)+" ki taraf se, bina kisi shart ke.</p>"+
+    "<p class='for-name'>Make up</p>"+
+    "<h1 class='big-q'>How shall we make up?</h1>"+
+    "<p class='sub-text'>Choose one.</p>"+
     "<div class='plan-card' style='text-align:center'>"+
       "<div class='chips sorry-opts' id='sorryOpts'></div>"+
-      "<p style='margin:18px 0 2px;font-family:var(--serif);font-size:17px;color:var(--plum)'>"+
-      "🤝 Wada: wahi ghalti phir nahi hogi.</p>"+
+      "<p class='promise-line'>I promise: it will not happen again.</p>"+
     "</div>"+
-    nextBtn("Pakka, narazgi khatam 💖"));
+    nextBtn("Done"));
   var host=$("sorryOpts");
   function renderOpts(){
     host.innerHTML="";
@@ -1162,26 +1337,26 @@ function showSorryEnding(){
 function showPlanner(){
   step=6;
   var el=screen(
-    "<p class='for-name'>One last thing</p>"+
-    "<h1 class='big-q'>Let's make it real</h1>"+
+    "<p class='for-name'>Plan</p>"+
+    "<h1 class='big-q'>The plan</h1>"+
     "<p class='sub-text'>Pick the plan, "+esc(S.recipient)+" — then save it to your calendar so neither of us can forget.</p>"+
     "<div class='plan-card'>"+
-      "<div class='field'><label>What shall we do?</label><div class='chips' id='planChips'></div></div>"+
+      "<div class='field'><label>Plan</label><div class='chips' id='planChips'></div></div>"+
       "<div class='field hidden' id='planCustomWrap'><label for='planCustom'>Your idea</label>"+
-        "<input id='planCustom' maxlength='60' placeholder='e.g. Rooftop chai under the stars'></div>"+
+        "<input id='planCustom' maxlength='60' placeholder='Your idea'></div>"+
       "<div class='grid2'>"+
         "<div class='field'><label for='planDate'>Date</label><input type='date' id='planDate'></div>"+
         "<div class='field'><label for='planTime'>Time</label><input type='time' id='planTime'></div>"+
       "</div>"+
       "<div class='field'><label for='planPlace'>Place</label>"+
-        "<input id='planPlace' maxlength='80' placeholder='Where shall we meet?'></div>"+
+        "<input id='planPlace' maxlength='80' placeholder='Place'></div>"+
       "<div class='cal-row'>"+
-        "<button type='button' class='btn btn-primary' id='icsBtn'>📅 Add to calendar (.ics)</button>"+
+        "<button type='button' class='btn btn-primary' id='icsBtn'>Add to calendar</button>"+
         "<a class='btn btn-ghost' id='gcalBtn' target='_blank' rel='noopener' href='#'>Google Calendar</a>"+
       "</div>"+
-      "<p class='sub-text' style='font-size:13px;margin-top:12px;text-align:center'>The .ics file opens in Apple, Google and Outlook calendars.</p>"+
+      
     "</div>"+
-    nextBtn("Lock it in 💖","lockBtn"));
+    nextBtn("Confirm plan","lockBtn"));
   function syncChips(){
     renderActivityChips("planChips",plan.activity,function(id){
       plan.activity=id;syncChips();
@@ -1208,7 +1383,7 @@ function showPlanner(){
   refreshGcal();
   $("icsBtn").addEventListener("click",function(){
     readPlan();downloadIcs();
-    toast("Saved to your calendar 📅💖");
+    toast("Saved to your calendar.");
     rain(90);
   });
   el.querySelector("#lockBtn").addEventListener("click",function(){
@@ -1228,7 +1403,7 @@ function planDates(){
   return{start:start,end:new Date(start.getTime()+2*60*60*1000)};
 }
 function eventTitle(){
-  return activityName(plan)+" with "+S.sender+" 💖";
+  return activityName(plan)+" with "+S.sender;
 }
 function eventDetails(){
   return S.recipient+" said yes! "+activityName(plan)+" planned by "+S.sender+
@@ -1275,30 +1450,24 @@ function showFinal(){
     "<span class='celebrate-emoji'>💖</span>"+
     "<div class='summary'>"+
       "<h2>"+esc(PRESETS[S.occ].closing)+"</h2>"+
-      "<p style='opacity:.9;margin:0 0 14px'>"+esc(S.recipient)+" &amp; "+esc(S.sender)+
-        (isSorry()?" — narazgi khatam, dil saaf 💖":" — officially a plan.")+"</p>"+
+      "<p class='names'>"+esc(S.recipient)+" &amp; "+esc(S.sender)+"</p>"+
       (isSorry()
-        ?"<div class='row'><b>Maafi</b><span>Qabool 💖</span></div>"+
-         "<div class='row'><b>Wada</b><span>Phir nahi hoga 🤝</span></div>"+
-         "<div class='row'><b>Ab kya</b><span>"+esc(sorryChoice)+"</span></div>"+
-         "<div class='row' style='border-bottom:none'><b>Answer</b><span>Dil se sorry, dil se shukriya 🥺</span></div>"
+        ?"<div class='row'><b>Forgiveness</b><span>Accepted</span></div>"+"<div class='row'><b>Promise</b><span>Never again</span></div>"+"<div class='row'><b>Choice</b><span>"+esc(sorryChoice)+"</span></div>"+"<div class='row' style='border-bottom:none'><b>Answer</b><span>Thank you</span></div>"
         :"<div class='row'><b>What</b><span>"+esc(activityName(plan))+"</span></div>"+
          "<div class='row'><b>When</b><span>"+esc(prettyDate(plan.date,plan.time))+"</span></div>"+
          "<div class='row'><b>Where</b><span>"+esc(plan.place||"To be decided together")+"</span></div>"+
-         "<div class='row' style='border-bottom:none'><b>Answer</b><span>Yes, obviously 💖</span></div>")+
+         "<div class='row' style='border-bottom:none'><b>Answer</b><span>Yes</span></div>")+
     "</div>"+
-    "<p class='sub-text'>Screenshot this and send it to "+esc(S.sender)+
-      (isSorry()?" — narazgi officially khatam 😄"
-                :" — proof that the No button never stood a chance 😄")+"</p>"+
-    "<div style='max-width:540px;margin:18px auto 0;text-align:left'><label style='font-weight:700'>💌 Reply bhejo "+esc(S.sender)+" ko</label><textarea id='replyText' rows='3' maxlength='1000' placeholder='Apna jawab likho…' style='width:100%;margin-top:8px;border-radius:14px;padding:12px;border:1px solid #f3c6d3;font:inherit'></textarea><button type='button' class='btn btn-primary' id='replyBtn' style='margin-top:8px'>Send reply 💖</button><p style='font-size:12px;opacity:.75'>Reply site admin ko bhi nazar aa sakta hai.</p></div>"+
+    "<p class='sub-text'>Screenshot this for "+esc(S.sender)+".</p>"+
+    "<div class='reply-box'><label>Reply to "+esc(S.sender)+"</label><textarea id='replyText' rows='3' maxlength='1000' placeholder='Your reply'></textarea><button type='button' class='btn btn-primary' id='replyBtn' style='margin-top:10px'>Send reply</button><p class='privacy'>The admin can see replies.</p></div>"+
     "<div class='cal-row' style='max-width:540px;margin:18px auto 0'>"+
-      (isSorry()?"":"<button type='button' class='btn btn-primary' id='finalIcs'>📅 Add to calendar</button>")+
-      "<button type='button' class='btn btn-ghost' id='replayBtn'>↺ Replay surprise</button>"+
+      (isSorry()?"":"<button type='button' class='btn btn-primary' id='finalIcs'>Add to calendar</button>")+
+      "<button type='button' class='btn btn-ghost' id='replayBtn'>Replay</button>"+
     "</div>");
   rain(200);
   var finalIcs=el.querySelector("#finalIcs");
   if(finalIcs)finalIcs.addEventListener("click",function(){
-    downloadIcs();toast("Saved to your calendar 📅💖")});
+    downloadIcs();toast("Saved to your calendar.")});
   var rb=el.querySelector("#replyBtn");if(rb)rb.addEventListener("click",function(){window.__sendReply&&window.__sendReply(el)});
   el.querySelector("#replayBtn").addEventListener("click",function(){
     step=0;showEnvelope();window.scrollTo(0,0)});
@@ -1338,7 +1507,7 @@ function boot(){
       var decoded=decodeCfg(m[1]);
       if(decoded&&decoded.recipient){isPreview=false;startSurprise(decoded);return}
     }catch(e){/* fall through to creator */}
-    toast("That surprise link looks incomplete — create a fresh one below 💌");
+    toast("That link is incomplete.");
   }
 }
 $("makeOwn").addEventListener("click",function(e){
@@ -1370,16 +1539,16 @@ document.getElementById("cmSend").addEventListener("click",function(){
   if(digits.indexOf("00")===0)digits=digits.slice(2);
   if(digits.indexOf("0")===0)digits="92"+digits.slice(1);
   else if(digits.length===10&&digits.indexOf("3")===0)digits="92"+digits;
-  if(!name){st.textContent="Pehle apna naam likho.";return}
-  if(digits.length<10||digits.length>15){st.textContent="Sahi WhatsApp number likho, masalan 03XX XXXXXXX.";return}
-  if(!msg){st.textContent="Pehle message likho.";return}
-  btn.disabled=true;btn.textContent="Bhej raha hai…";st.textContent="";
+  if(!name){st.textContent="Enter your name.";return}
+  if(digits.length<10||digits.length>15){st.textContent="Enter a valid WhatsApp number.";return}
+  if(!msg){st.textContent="Enter a message.";return}
+  btn.disabled=true;btn.textContent="Sending…";st.textContent="";
   sbInsert("surprise_messages",{name:name,whatsapp:digits,message:msg})
   .then(function(r){
-    if(r.ok){st.textContent="Message admin ko bhej diya gaya 💖 Admin tumhein WhatsApp par reply karega.";document.getElementById("cmText").value="";toast("Message bhej diya 💌")}
-    else{st.textContent="Message save nahi hua, thodi dair baad dobara try karo."}
-  }).catch(function(){st.textContent="Net masla hai, dobara try karo."})
-  .then(function(){btn.disabled=false;btn.textContent="Send message 💌"});
+    if(r.ok){st.textContent="Message sent.";document.getElementById("cmText").value="";toast("Message sent.")}
+    else{st.textContent="Could not send. Try again."}
+  }).catch(function(){st.textContent="No connection. Try again."})
+  .then(function(){btn.disabled=false;btn.textContent="Send message"});
 });
 
 /* ---------- Love counter: live total + per-person taps ---------- */
@@ -1393,7 +1562,7 @@ document.getElementById("cmSend").addEventListener("click",function(){
   nameEl.addEventListener("input",function(){localStorage.setItem("surprise_love_name",nameEl.value.trim())});
   function show(){document.getElementById("loveTotal").textContent=total.toLocaleString();document.getElementById("loveMine").textContent=mine.toLocaleString()}
   function rpc(fn,body){return fetch(SB_URL+"/rest/v1/rpc/"+fn,{method:"POST",headers:{"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"},body:JSON.stringify(body||{})})}
-  function loadTotal(){rpc("love_total").then(function(r){return r.ok?r.json():null}).then(function(v){if(typeof v==="number"&&v>=total){total=v;show()}}).catch(function(){})}
+  function loadTotal(){rpc("love_total").then(function(r){return r.ok?r.json():null}).then(function(v){if(typeof v!=="number")return;if(!pending){total=v;if(v<mine){mine=v;localStorage.setItem("surprise_love_mine",String(mine))}show()}else if(v>total){total=v;show()}}).catch(function(){})}
   function sync(){
     if(!pending)return;var d=pending;pending=0;
     var nm=nameEl.value.trim()||(document.getElementById("fSender")||{}).value||"";
@@ -1419,9 +1588,9 @@ document.getElementById("cmSend").addEventListener("click",function(){
 })();
 
 window.__sendReply=function(el){
-  var t=el.querySelector("#replyText").value.trim();if(!t){toast("Pehle reply likho 💌");return}
+  var t=el.querySelector("#replyText").value.trim();if(!t){toast("Enter a reply.");return}
   sbInsert("surprise_replies",{creation_id:(S&&S.id)||null,recipient:(S&&S.recipient)||"",sender:(S&&S.sender)||"",occasion:(S&&S.occ)||"",reply:t,plan_date:(plan&&plan.date)||null,plan_time:(plan&&plan.time)||"",place:(plan&&plan.place)||"",activity:(plan&&activityName(plan))||""})
-  .then(function(r){toast(r.ok?"Reply bhej diya 💖":"Reply save nahi hua, dobara try karo")}).catch(function(){toast("Net masla hai, dobara try karo")});
+  .then(function(r){toast(r.ok?"Reply sent.":"Could not send. Try again.")}).catch(function(){toast("No connection. Try again.")});
 };
 </script>
 </body>
