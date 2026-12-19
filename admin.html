@@ -8,7 +8,7 @@
 <button id="loginBtn">Login</button><p id="err" class="muted"></p></div>
 <div id="lightbox" onclick="this.style.display='none'"><img id="lightImg"><p>Band karne ke liye kahin bhi tap karo</p></div>
 <div id="panel" style="display:none">
-<div class="bar"><button id="refresh">↻ Refresh</button><button id="logout">Logout</button></div>
+<p id="who" class="muted"></p><p id="loadErr" style="color:#b00020;font-weight:700"></p><div class="bar"><button id="refresh">↻ Refresh</button><button id="logout">Logout</button></div>
 <div class="bar" style="margin-top:10px">
 <button class="tab on" data-tab="history">🕐 History (<span id="hCount">0</span>)</button>
 <button class="tab" data-tab="creations">🎁 Creations (<span id="cCount">0</span>)</button>
@@ -104,12 +104,18 @@ document.querySelectorAll(".tab").forEach(function(b){b.onclick=function(){
  ["history","creations","replies","messages","love"].forEach(function(t){document.getElementById("tab-"+t).style.display=t===b.dataset.tab?"block":"none"});}});
 document.getElementById("q").oninput=render;
 document.getElementById("occ").onchange=render;
-async function show(){document.getElementById("login").style.display="none";document.getElementById("panel").style.display="block";try{await load()}catch(e){document.getElementById("err").textContent="Load fail: "+e.message}}
+function jwtEmail(){try{var b=token.split(".")[1].replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";return JSON.parse(atob(b)).email||""}catch(e){return""}}
+async function show(){document.getElementById("login").style.display="none";document.getElementById("panel").style.display="block";
+ var em=jwtEmail();document.getElementById("who").textContent="Login: "+(em||"(email nahi mila)");
+ if(em.toLowerCase()!=="sqaagency@gmail.com")document.getElementById("loadErr").textContent="⚠️ Ye admin email nahi hai — data sirf sqaagency@gmail.com se login par dikhega. Logout karke usi email se login karo.";
+ try{await load();
+  if(!CS.length&&!RS.length&&!MS.length&&em.toLowerCase()==="sqaagency@gmail.com")document.getElementById("loadErr").textContent="Data khaali aaya — agar entries honi chahiyein to database read permission (RLS) check karni hogi.";
+ }catch(e){document.getElementById("loadErr").textContent="Load fail: "+e.message+" — Logout karke dobara login karo."}}
 document.getElementById("loginBtn").onclick=async function(){
- var r=await fetch(SB+"/auth/v1/token?grant_type=password",{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify({email:document.getElementById("email").value,password:document.getElementById("pass").value})});
+ var r=await fetch(SB+"/auth/v1/token?grant_type=password",{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify({email:document.getElementById("email").value.trim().toLowerCase(),password:document.getElementById("pass").value})});
  var d=await r.json();if(!r.ok){document.getElementById("err").textContent="Login fail — email/password check karo";return}
  token=d.access_token;sessionStorage.setItem("sb_token",token);show()};
-document.getElementById("refresh").onclick=load;
+document.getElementById("refresh").onclick=function(){show()};
 document.getElementById("logout").onclick=function(){sessionStorage.removeItem("sb_token");location.reload()};
 if(token)show();
 </script></body></html>
