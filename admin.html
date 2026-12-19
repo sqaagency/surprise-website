@@ -29,6 +29,10 @@
 <script>
 var SB="https://vrguzimexivngemtffxe.supabase.co",KEY="sb_publishable_y8SE08yxx42L0ZnGAH-yxg_i87uZpO0",token=sessionStorage.getItem("sb_token")||"",CS=[],RS=[],MS=[],msgErr="",LS=[],loveErr="";
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function asArray(v){if(Array.isArray(v))return v;if(typeof v==="string"&&v.trim()){try{var x=JSON.parse(v);return Array.isArray(x)?x:[x]}catch(e){return[]}}if(v&&typeof v==="object")return[v];return[]}
+function photosOf(c){return asArray(c&&c.photos).map(function(p){if(typeof p==="string")return{src:p,cap:""};p=p||{};return{src:p.src||p.url||p.data||p.dataUrl||"",cap:p.cap||p.caption||""}}).filter(function(p){return p.src})}
+function wishesOf(c){return asArray(c&&c.wishes)}
+window.picErr=function(img){img.style.display="none";var n=img.parentNode&&img.parentNode.querySelector(".picerr");if(n)n.style.display="block"};
 function fmtWhen(iso){if(!iso)return"—";var d=new Date(iso);if(isNaN(d))return esc(iso);
  var days=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
  var months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -47,18 +51,23 @@ window.dlPic=async function(src,name){try{var a=document.createElement("a");
  else{var r=await fetch(src);var b=await r.blob();a.href=URL.createObjectURL(b)}
  a.download=name;a.click();setTimeout(function(){if(a.href.indexOf("blob:")===0)URL.revokeObjectURL(a.href)},4000);
 }catch(e){window.open(src,"_blank")}};
-window.dlAll=function(idx){var c=CS[idx];if(!c||!(c.photos||[]).length)return;
- (c.photos||[]).forEach(function(p,i){setTimeout(function(){dlPic(p.src,"surprise-"+(c.sender||"pic")+"-"+(i+1)+"."+extOf(p.src))},i*600)});};
+window.dlAll=function(idx){var c=CS[idx];if(!c||!photosOf(c).length)return;
+ photosOf(c).forEach(function(p,i){setTimeout(function(){dlPic(p.src,"surprise-"+(c.sender||"pic")+"-"+(i+1)+"."+extOf(p.src))},i*600)});};
 function match(x){var q=document.getElementById("q").value.trim().toLowerCase(),o=document.getElementById("occ").value;
  if(o&&String(x.occasion||"").toLowerCase()!==o.toLowerCase())return false;
  if(!q)return true;
  return ((x.sender||"")+" "+(x.recipient||"")).toLowerCase().indexOf(q)>-1}
+function thumbsHtml(c,idx){
+ var ph=photosOf(c);
+ if(!ph.length)return '<p><b>Pics (0):</b> koi pic nahi</p>';
+ return '<p><b>Pics ('+ph.length+'):</b> thumbnail tap karo bari dekhne ke liye</p><div class="thumbs">'+ph.map(function(p,i){
+  return '<figure><img class="thumb" src="'+esc(p.src)+'" onerror="picErr(this)" onclick="zoom(this.src)" alt="uploaded pic"><div class="picerr" style="display:none;color:#b00020;font-weight:700">⚠️ Pic load nahi hui<br><span class="muted">'+esc(String(p.src).slice(0,40))+'… ('+String(p.src).length+' chars)</span></div><figcaption>'+esc(p.cap||"")+'</figcaption><button class="dl" onclick="dlPic(photosOf(CS['+idx+'])['+i+'].src,\'surprise-pic-'+(i+1)+'.'+extOf(p.src)+'\')">⬇ Save pic</button></figure>'}).join("")+'</div>'}
 function creationCard(c,idx){
- var photos='<p><b>Pics ('+(c.photos||[]).length+'):</b> '+(c.photos&&c.photos.length?'thumbnail tap karo bari dekhne ke liye':'koi pic nahi')+'</p><div class="thumbs">'+(c.photos||[]).map(function(p,i){var src=esc(p.src);return '<figure><img class="thumb" loading="lazy" src="'+src+'" onclick="zoom(this.src)" alt="uploaded pic"><figcaption>'+esc(p.cap||"")+'</figcaption><button class="dl" onclick="dlPic(CS['+idx+'].photos['+i+'].src,\'surprise-pic-'+(i+1)+'.'+extOf(p.src)+'\')">⬇ Save pic</button></figure>'}).join("")+'</div>';
- var allBtn=(c.photos&&c.photos.length>1)?' <button class="dl" onclick="dlAll('+idx+')">⬇ Sab pics save karo ('+c.photos.length+')</button>':"";
+ var ph=photosOf(c);
+ var allBtn=(ph.length>1)?' <button class="dl" onclick="dlAll('+idx+')">⬇ Sab pics save karo ('+ph.length+')</button>':"";
  return '<div class="card"><b>'+esc(c.occasion)+'</b> — '+esc(c.sender)+' → '+esc(c.recipient)+'<br><span class="when">🕐 Upload: '+fmtWhen(c.created_at)+'</span>'+
  '<p><b>Sawal:</b> '+esc(c.question)+'</p><pre>'+esc(c.letter)+'</pre>'+
- '<p><b>Wish cards:</b> '+esc((c.wishes||[]).join(" | "))+'</p>'+photos+
+ '<p><b>Wish cards:</b> '+esc(wishesOf(c).join(" | "))+'</p>'+thumbsHtml(c,idx)+
  '<p><b>Song:</b> '+esc(c.song_name||(c.melody?"Built-in melody":"—"))+'<br><b>Plan:</b> '+esc(c.activity)+' '+esc(c.custom_activity||"")+' · '+esc(c.plan_date)+' '+esc(c.plan_time)+' · '+esc(c.place)+'</p><p>'+allBtn+' <button class="danger" onclick="delCreation(\''+esc(c.id)+'\',this)">🗑 Delete creation</button> <button class="hideBtn" onclick="hideCard(this)">🙈 Hide</button></p></div>'}
 function replyCard(r){
  return '<div class="card"><b>'+esc(r.occasion)+'</b> — '+esc(r.recipient)+' ka reply ('+esc(r.sender)+' ke liye)<br><span class="when">🕐 Reply: '+fmtWhen(r.created_at)+'</span><pre>'+esc(r.reply)+'</pre><p class="muted">Plan: '+esc(r.activity)+' · '+esc(r.plan_date)+' '+esc(r.plan_time)+' · '+esc(r.place)+'</p></div>'}
@@ -73,12 +82,12 @@ function render(){
  var q=document.getElementById("q").value.trim().toLowerCase();
  var ms=MS.filter(function(m){return !q||((m.name||"")+" "+(m.whatsapp||"")+" "+(m.message||"")).toLowerCase().indexOf(q)>-1});
  document.getElementById("cCount").textContent=cs.length;document.getElementById("rCount").textContent=rs.length;document.getElementById("mCount").textContent=ms.length;
- document.getElementById("tab-creations").innerHTML=cs.map(function(x){return creationCard(x.c,x.i)}).join("")||"<p>Koi creation nahi mili.</p>";
+ document.getElementById("tab-creations").innerHTML=cs.map(function(x){try{return creationCard(x.c,x.i)}catch(e){return '<div class="card" style="color:#b00020"><b>⚠️ Ye creation render nahi hui:</b> '+esc(e.message)+'</div>'}}).join("")||"<p>Koi creation nahi mili.</p>";
  document.getElementById("tab-replies").innerHTML=rs.map(replyCard).join("")||"<p>Koi reply nahi mila.</p>";
  document.getElementById("tab-messages").innerHTML=(msgErr?'<p class="muted">Messages table abhi setup nahi hui — setup.sql ka naya hissa Supabase mein chalao. ('+esc(msgErr)+')</p>':"")+(ms.map(messageCard).join("")||"<p>Koi custom message nahi mila.</p>");
  var evts=[];
- cs.forEach(function(x){var c=x.c;var added=[esc(c.occasion)+" surprise",(c.photos||[]).length+" pics"];
-  if(c.letter)added.push("letter");if((c.wishes||[]).length)added.push((c.wishes||[]).length+" wish cards");
+ cs.forEach(function(x){var c=x.c;var added=[esc(c.occasion)+" surprise",photosOf(c).length+" pics"];
+  if(c.letter)added.push("letter");if(wishesOf(c).length)added.push(wishesOf(c).length+" wish cards");
   if(c.song_name||c.melody)added.push("song: "+esc(c.song_name||"built-in melody"));
   if(c.plan_date||c.activity)added.push("plan: "+esc(c.activity||"")+" "+esc(c.plan_date||"")+" "+esc(c.plan_time||""));
   evts.push({t:c.created_at,html:'<div class="card evt"><b>🎁 New creation</b> — '+esc(c.sender)+' → '+esc(c.recipient)+'<br><span class="when">🕐 '+fmtWhen(c.created_at)+'</span><p><b>Kya add kiya:</b> '+added.join(" · ")+'</p><p class="muted">Sawal: '+esc(c.question)+'</p></div>'})});
