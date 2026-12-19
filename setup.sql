@@ -250,3 +250,13 @@ grant execute on function public.admin_clear_all() to authenticated;
 grant execute on function public.admin_restore_trash() to authenticated;
 grant execute on function public.admin_empty_trash() to authenticated;
 notify pgrst, 'reload schema';
+
+-- Anniversary + frames/stickers/effects/love meter/timeline/promises (2026-12-19)
+alter table public.surprise_creations
+ add column if not exists frame text,
+ add column if not exists stickers jsonb default '[]'::jsonb,
+ add column if not exists effect text,
+ add column if not exists love_meter boolean default true,
+ add column if not exists timeline jsonb default '[]'::jsonb,
+ add column if not exists promises jsonb default '[]'::jsonb;
+notify pgrst, 'reload schema';
