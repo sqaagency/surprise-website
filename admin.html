@@ -13,6 +13,7 @@
 <button class="tab on" data-tab="history">🕐 History (<span id="hCount">0</span>)</button>
 <button class="tab" data-tab="creations">🎁 Creations (<span id="cCount">0</span>)</button>
 <button class="tab" data-tab="replies">💬 Replies (<span id="rCount">0</span>)</button>
+<button class="tab" data-tab="messages">📩 Messages (<span id="mCount">0</span>)</button>
 </div>
 <div class="bar">
 <input id="q" type="search" placeholder="🔍 Naam search karo (sender / recipient)…">
@@ -21,9 +22,10 @@
 <div id="tab-history"></div>
 <div id="tab-creations" style="display:none"></div>
 <div id="tab-replies" style="display:none"></div>
+<div id="tab-messages" style="display:none"></div>
 </div>
 <script>
-var SB="https://vrguzimexivngemtffxe.supabase.co",KEY="sb_publishable_y8SE08yxx42L0ZnGAH-yxg_i87uZpO0",token=sessionStorage.getItem("sb_token")||"",CS=[],RS=[];
+var SB="https://vrguzimexivngemtffxe.supabase.co",KEY="sb_publishable_y8SE08yxx42L0ZnGAH-yxg_i87uZpO0",token=sessionStorage.getItem("sb_token")||"",CS=[],RS=[],MS=[],msgErr="";
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function fmtWhen(iso){if(!iso)return"—";var d=new Date(iso);if(isNaN(d))return esc(iso);
  var days=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
@@ -36,6 +38,7 @@ async function api(path,method){var r=await fetch(SB+path,{method:method||"GET",
 window.zoom=function(src){document.getElementById("lightImg").src=src;document.getElementById("lightbox").style.display="flex"};
 window.delCreation=async function(id,btn){if(!confirm("Ye creation hamesha ke liye delete kar dein? Pics samet sab hat jayega."))return;btn.disabled=true;btn.textContent="Delete ho raha hai…";try{await api("/rest/v1/surprise_replies?creation_id=eq."+encodeURIComponent(id),"DELETE");await api("/rest/v1/surprise_creations?id=eq."+encodeURIComponent(id),"DELETE");await load()}catch(e){btn.disabled=false;btn.textContent="🗑 Delete creation";alert("Delete fail: "+e.message)}};
 window.hideCard=function(btn){btn.closest(".card").style.display="none"};
+window.delMessage=async function(id,btn){if(!confirm("Ye message delete kar dein?"))return;btn.disabled=true;btn.textContent="Delete ho raha hai…";try{await api("/rest/v1/surprise_messages?id=eq."+encodeURIComponent(id),"DELETE");await load()}catch(e){btn.disabled=false;btn.textContent="🗑 Delete";alert("Delete fail: "+e.message)}};
 function extOf(src){var m=/^data:image\/(png|jpe?g|webp|gif)/i.exec(src||"");if(m)return m[1].toLowerCase().replace("jpeg","jpg");var u=/\.(png|jpe?g|webp|gif)(\?|$)/i.exec(src||"");return u?u[1].toLowerCase().replace("jpeg","jpg"):"jpg"}
 window.dlPic=async function(src,name){try{var a=document.createElement("a");
  if(src.indexOf("data:")===0){a.href=src}
@@ -57,12 +60,20 @@ function creationCard(c,idx){
  '<p><b>Song:</b> '+esc(c.song_name||(c.melody?"Built-in melody":"—"))+'<br><b>Plan:</b> '+esc(c.activity)+' '+esc(c.custom_activity||"")+' · '+esc(c.plan_date)+' '+esc(c.plan_time)+' · '+esc(c.place)+'</p><p>'+allBtn+' <button class="danger" onclick="delCreation(\''+esc(c.id)+'\',this)">🗑 Delete creation</button> <button class="hideBtn" onclick="hideCard(this)">🙈 Hide</button></p></div>'}
 function replyCard(r){
  return '<div class="card"><b>'+esc(r.occasion)+'</b> — '+esc(r.recipient)+' ka reply ('+esc(r.sender)+' ke liye)<br><span class="when">🕐 Reply: '+fmtWhen(r.created_at)+'</span><pre>'+esc(r.reply)+'</pre><p class="muted">Plan: '+esc(r.activity)+' · '+esc(r.plan_date)+' '+esc(r.plan_time)+' · '+esc(r.place)+'</p></div>'}
+function waDigits(n){var d=String(n||"").replace(/\D/g,"");if(d.indexOf("00")===0)d=d.slice(2);if(d.indexOf("0")===0)d="92"+d.slice(1);else if(d.length===10&&d.indexOf("3")===0)d="92"+d;return d}
+function messageCard(m){
+ var d=waDigits(m.whatsapp);
+ var wa=d?'<a href="https://wa.me/'+d+'?text='+encodeURIComponent("Assalam-o-Alaikum "+(m.name||"")+", SQA Agency ki taraf se aapke message ka reply: ")+'" target="_blank" rel="noopener"><button class="dl">💬 WhatsApp par reply karo</button></a>':"";
+ return '<div class="card evt" style="border-left-color:#25d366"><b>📩 Custom message</b> — '+esc(m.name)+'<br><span class="when">🕐 '+fmtWhen(m.created_at)+'</span><p><b>WhatsApp:</b> '+esc(m.whatsapp)+'</p><pre>'+esc(m.message)+'</pre><p>'+wa+' <button class="danger" onclick="delMessage(\''+esc(m.id)+'\',this)">🗑 Delete</button> <button class="hideBtn" onclick="hideCard(this)">🙈 Hide</button></p></div>'}
 function render(){
  var cs=CS.map(function(c,i){return{c:c,i:i}}).filter(function(x){return match(x.c)});
  var rs=RS.filter(match);
- document.getElementById("cCount").textContent=cs.length;document.getElementById("rCount").textContent=rs.length;
+ var q=document.getElementById("q").value.trim().toLowerCase();
+ var ms=MS.filter(function(m){return !q||((m.name||"")+" "+(m.whatsapp||"")+" "+(m.message||"")).toLowerCase().indexOf(q)>-1});
+ document.getElementById("cCount").textContent=cs.length;document.getElementById("rCount").textContent=rs.length;document.getElementById("mCount").textContent=ms.length;
  document.getElementById("tab-creations").innerHTML=cs.map(function(x){return creationCard(x.c,x.i)}).join("")||"<p>Koi creation nahi mili.</p>";
  document.getElementById("tab-replies").innerHTML=rs.map(replyCard).join("")||"<p>Koi reply nahi mila.</p>";
+ document.getElementById("tab-messages").innerHTML=(msgErr?'<p class="muted">Messages table abhi setup nahi hui — setup.sql ka naya hissa Supabase mein chalao. ('+esc(msgErr)+')</p>':"")+(ms.map(messageCard).join("")||"<p>Koi custom message nahi mila.</p>");
  var evts=[];
  cs.forEach(function(x){var c=x.c;var added=[esc(c.occasion)+" surprise",(c.photos||[]).length+" pics"];
   if(c.letter)added.push("letter");if((c.wishes||[]).length)added.push((c.wishes||[]).length+" wish cards");
@@ -70,6 +81,7 @@ function render(){
   if(c.plan_date||c.activity)added.push("plan: "+esc(c.activity||"")+" "+esc(c.plan_date||"")+" "+esc(c.plan_time||""));
   evts.push({t:c.created_at,html:'<div class="card evt"><b>🎁 New creation</b> — '+esc(c.sender)+' → '+esc(c.recipient)+'<br><span class="when">🕐 '+fmtWhen(c.created_at)+'</span><p><b>Kya add kiya:</b> '+added.join(" · ")+'</p><p class="muted">Sawal: '+esc(c.question)+'</p></div>'})});
  rs.forEach(function(r){evts.push({t:r.created_at,html:'<div class="card evt reply"><b>💬 Reply aaya</b> — '+esc(r.recipient)+' ne '+esc(r.sender)+' ko ('+esc(r.occasion)+')<br><span class="when">🕐 '+fmtWhen(r.created_at)+'</span><pre>'+esc(r.reply)+'</pre></div>'})});
+ ms.forEach(function(m){evts.push({t:m.created_at,html:messageCard(m)})});
  evts.sort(function(a,b){return new Date(b.t)-new Date(a.t)});
  document.getElementById("hCount").textContent=evts.length;
  document.getElementById("tab-history").innerHTML=evts.map(function(e){return e.html}).join("")||"<p>Abhi koi history nahi.</p>";
@@ -77,11 +89,12 @@ function render(){
 async function load(){
  CS=await api("/rest/v1/surprise_creations?select=*&order=created_at.desc&limit=200");
  RS=await api("/rest/v1/surprise_replies?select=*&order=created_at.desc&limit=200");
+ try{MS=await api("/rest/v1/surprise_messages?select=*&order=created_at.desc&limit=200");msgErr=""}catch(e){MS=[];msgErr=e.message}
  render();
 }
 document.querySelectorAll(".tab").forEach(function(b){b.onclick=function(){
  document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("on")});b.classList.add("on");
- ["history","creations","replies"].forEach(function(t){document.getElementById("tab-"+t).style.display=t===b.dataset.tab?"block":"none"});}});
+ ["history","creations","replies","messages"].forEach(function(t){document.getElementById("tab-"+t).style.display=t===b.dataset.tab?"block":"none"});}});
 document.getElementById("q").oninput=render;
 document.getElementById("occ").onchange=render;
 async function show(){document.getElementById("login").style.display="none";document.getElementById("panel").style.display="block";try{await load()}catch(e){document.getElementById("err").textContent="Load fail: "+e.message}}

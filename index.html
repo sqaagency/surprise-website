@@ -420,6 +420,20 @@ footer b{color:var(--plum2)}
 
 <button type="button" class="music-fab hidden" id="musicFab" aria-label="Toggle music">♪</button>
 <div class="toast" id="toast" role="status"></div>
+
+<!-- ================= CUSTOM MESSAGE ================= -->
+<section id="customMsg" style="max-width:680px;margin:0 auto;padding:10px 16px 30px;position:relative;z-index:2">
+  <div style="background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:22px;text-align:left;box-shadow:0 14px 34px rgba(194,24,91,.10)">
+    <h2 style="margin:0 0 6px;color:var(--plum2)">💬 Admin ko custom message bhejo</h2>
+    <p style="margin:0 0 16px;color:var(--muted);font-size:14.5px;line-height:1.55">Apna naam, WhatsApp number aur message likh kar send karo. <b>Tumhara WhatsApp number sirf admin ko jayega</b> taake admin tumhein WhatsApp par reply kar sakay. Number site par public nahi hoga.</p>
+    <div class="field"><label for="cmName">Tumhara naam</label><input id="cmName" maxlength="80" placeholder="Apna naam likho" autocomplete="name"></div>
+    <div class="field" style="margin-top:12px"><label for="cmWhats">WhatsApp number</label><input id="cmWhats" type="tel" maxlength="20" placeholder="03XX XXXXXXX" autocomplete="tel" inputmode="tel"></div>
+    <div class="field" style="margin-top:12px"><label for="cmText">Message</label><textarea id="cmText" maxlength="2000" rows="4" placeholder="Admin ko apna message likho…"></textarea></div>
+    <div class="cta-row" style="margin-top:14px"><button type="button" class="btn btn-primary" id="cmSend">Send message 💌</button></div>
+    <p id="cmStatus" style="margin:10px 0 0;font-size:13.5px;color:var(--muted)" role="status"></p>
+  </div>
+</section>
+
 <footer>Made with love • <b>SQA Agency</b></footer>
 
 <script>
@@ -1333,6 +1347,26 @@ var SB_KEY="sb_publishable_y8SE08yxx42L0ZnGAH-yxg_i87uZpO0";
 function sbInsert(table,row){return fetch(SB_URL+"/rest/v1/"+table,{method:"POST",headers:{"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify(row)})}
 document.getElementById("createBtn").addEventListener("click",function(){
   try{var c=cfg;sbInsert("surprise_creations",{id:c.id,occasion:c.occ,recipient:c.recipient,sender:c.sender,question:c.question,letter:c.letter,wishes:c.wishes,photos:c.photos,song_name:c.songName||"",melody:!!c.melody,activity:c.activity,custom_activity:c.customActivity||"",plan_date:c.date,plan_time:c.time,place:c.place}).catch(function(){});}catch(e){}
+});
+document.getElementById("cmSend").addEventListener("click",function(){
+  var btn=this,st=document.getElementById("cmStatus");
+  var name=document.getElementById("cmName").value.trim();
+  var raw=document.getElementById("cmWhats").value.trim();
+  var msg=document.getElementById("cmText").value.trim();
+  var digits=raw.replace(/\D/g,"");
+  if(digits.indexOf("00")===0)digits=digits.slice(2);
+  if(digits.indexOf("0")===0)digits="92"+digits.slice(1);
+  else if(digits.length===10&&digits.indexOf("3")===0)digits="92"+digits;
+  if(!name){st.textContent="Pehle apna naam likho.";return}
+  if(digits.length<10||digits.length>15){st.textContent="Sahi WhatsApp number likho, masalan 03XX XXXXXXX.";return}
+  if(!msg){st.textContent="Pehle message likho.";return}
+  btn.disabled=true;btn.textContent="Bhej raha hai…";st.textContent="";
+  sbInsert("surprise_messages",{name:name,whatsapp:digits,message:msg})
+  .then(function(r){
+    if(r.ok){st.textContent="Message admin ko bhej diya gaya 💖 Admin tumhein WhatsApp par reply karega.";document.getElementById("cmText").value="";toast("Message bhej diya 💌")}
+    else{st.textContent="Message save nahi hua, thodi dair baad dobara try karo."}
+  }).catch(function(){st.textContent="Net masla hai, dobara try karo."})
+  .then(function(){btn.disabled=false;btn.textContent="Send message 💌"});
 });
 window.__sendReply=function(el){
   var t=el.querySelector("#replyText").value.trim();if(!t){toast("Pehle reply likho 💌");return}
