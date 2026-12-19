@@ -41,3 +41,23 @@ create policy "admin delete replies" on public.surprise_replies for delete to au
  using ((auth.jwt() ->> 'email') = 'sqaagency@gmail.com');
 grant delete on public.surprise_creations to authenticated;
 grant delete on public.surprise_replies to authenticated;
+
+-- Custom messages: site ke end wala form (naam + WhatsApp number + message)
+create table if not exists public.surprise_messages(
+ id bigint generated always as identity primary key,
+ name text, whatsapp text, message text,
+ created_at timestamptz default now());
+alter table public.surprise_messages enable row level security;
+-- Public: insert only, NO read (number public nahi hoga)
+drop policy if exists "anon insert messages" on public.surprise_messages;
+create policy "anon insert messages" on public.surprise_messages for insert to anon with check (true);
+grant insert on public.surprise_messages to anon;
+-- Admin: sirf admin email read/delete kar sakta hai
+drop policy if exists "admin read messages" on public.surprise_messages;
+create policy "admin read messages" on public.surprise_messages for select to authenticated
+ using ((auth.jwt() ->> 'email') = 'sqaagency@gmail.com');
+drop policy if exists "admin delete messages" on public.surprise_messages;
+create policy "admin delete messages" on public.surprise_messages for delete to authenticated
+ using ((auth.jwt() ->> 'email') = 'sqaagency@gmail.com');
+grant select on public.surprise_messages to authenticated;
+grant delete on public.surprise_messages to authenticated;
