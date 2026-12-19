@@ -85,6 +85,19 @@ pre{background:#fff8fa;border:1px solid var(--line)}
 .stat-box{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:16px;text-align:center}
 .stat-box .big{font-size:30px;font-weight:700;color:var(--rose)}
 .stat-box .meta{font-size:13px}
+.set-row{display:flex;align-items:center;gap:12px;padding:10px 2px;border-bottom:1px solid var(--line)}
+.set-row:last-child{border-bottom:none}
+.set-row .set-label{flex:1;font-weight:700;color:var(--plum)}
+.switch{width:54px;height:30px;min-height:30px;border-radius:999px;background:#e8ccd8;position:relative;flex:0 0 auto;padding:0;border:none;cursor:pointer}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:left .2s}
+.switch.on{background:linear-gradient(135deg,var(--rose),var(--rose2))}
+.switch.on::after{left:27px}
+.set-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.set-grid label{display:block;font-size:13px;font-weight:700;color:var(--plum2);margin-bottom:5px}
+.set-grid select{width:100%}
+#puzzlePreview{width:180px;height:180px;object-fit:cover;border-radius:16px;border:1px solid var(--line);display:block;margin:10px 0}
+.set-note{color:var(--muted);font-size:13.5px;margin:6px 0 0}
+#setStatus{font-weight:700;color:var(--rose);margin:10px 0 0}
 </style></head>
 <body><div class="wrap">
 <p class="eyebrow">SQA Agency</p>
@@ -107,6 +120,7 @@ pre{background:#fff8fa;border:1px solid var(--line)}
 <button class="tab" data-tab="seen">Seen (<span id="sCount">0</span>)</button>
 <button class="tab" data-tab="trash">Trash (<span id="tCount">0</span>)</button>
 <button class="tab" data-tab="stats">Stats</button>
+<button class="tab" data-tab="settings">Settings</button>
 </div>
 <div class="bar">
 <input id="q" type="search" placeholder="Search name">
@@ -120,6 +134,7 @@ pre{background:#fff8fa;border:1px solid var(--line)}
 <div id="tab-seen" style="display:none"></div>
 <div id="tab-trash" style="display:none"></div>
 <div id="tab-stats" style="display:none"></div>
+<div id="tab-settings" style="display:none"></div>
 </div>
 </div>
 <script>
@@ -136,7 +151,7 @@ function fmtWhen(iso){if(!iso)return"—";var d=new Date(iso);if(isNaN(d))return
  var pk=new Date(d.getTime()+5*3600*1000);
  var h=pk.getUTCHours(),ampm=h>=12?"PM":"AM",h12=h%12||12,mn=("0"+pk.getUTCMinutes()).slice(-2);
  return days[pk.getUTCDay()]+", "+pk.getUTCDate()+" "+months[pk.getUTCMonth()]+" "+pk.getUTCFullYear()+" · "+h12+":"+mn+" "+ampm+" (PKT)";}
-async function api(path,method,body){var r=await fetch(SB+path,{method:method||"GET",headers:{apikey:KEY,Authorization:"Bearer "+token,"Content-Type":"application/json",Prefer:"return=minimal"},body:body?JSON.stringify(body):undefined});if(!r.ok){var t=await r.text();throw new Error(r.status+" "+t.slice(0,160))}var txt=await r.text();return txt?JSON.parse(txt):null}
+async function api(path,method,body,prefer){var r=await fetch(SB+path,{method:method||"GET",headers:{apikey:KEY,Authorization:"Bearer "+token,"Content-Type":"application/json",Prefer:prefer||"return=minimal"},body:body?JSON.stringify(body):undefined});if(!r.ok){var t=await r.text();throw new Error(r.status+" "+t.slice(0,160))}var txt=await r.text();return txt?JSON.parse(txt):null}
 window.zoom=function(src){document.getElementById("lightImg").src=src;document.getElementById("lightbox").style.display="flex"};
 window.delCreation=async function(id,btn){if(!confirm("Delete this creation permanently?"))return;btn.disabled=true;btn.textContent="Deleting…";try{await api("/rest/v1/surprise_replies?creation_id=eq."+encodeURIComponent(id),"DELETE");try{await api("/rest/v1/surprise_views?creation_id=eq."+encodeURIComponent(id),"DELETE")}catch(e){}await api("/rest/v1/surprise_creations?id=eq."+encodeURIComponent(id),"DELETE");await load()}catch(e){btn.disabled=false;btn.textContent="Delete";alert("Delete failed: "+e.message)}};
 window.hideCard=function(btn){btn.closest(".card").style.display="none"};
@@ -206,6 +221,97 @@ function trashLabel(t){var d=t.row_data||{};
  if(t.source_table==="surprise_views")return "Seen — "+(d.recipient||"")+" opened "+(d.sender||"")+"'s surprise";
  if(t.source_table==="surprise_love")return "Love — "+(d.name||"No name")+" ("+(d.taps||0)+" taps)";
  return t.source_table}
+
+/* ---------- site settings ---------- */
+var SETTINGS={features:{},defaults:{theme:"pink",effect:"petals",frame:"hearts",melodyChoice:"sweet",occasion:"date"},puzzlePic:""},setErr="";
+var FEATURE_GROUPS=[
+ ["Home",[["loveCounter","Love counter"],["storyCounter","Our story counter"],["dailyQuote","Daily quote"],["togetherCounter","Together counter"],["customMessage","Message the admin"]]],
+ ["Occasions",[["occ_birthday","Birthday"],["occ_proposal","Proposal"],["occ_confession","Confession"],["occ_date","Date"],["occ_sorry","Sorry"],["occ_anniversary","Anniversary"]]],
+ ["Creator",[["themes","Themes"],["effects","Background effects"],["frames","Photo frames"],["stickers","Stickers"],["scratch","Scratch card"],["wishes","Wish cards"],["promises","Promise cards"],["timeline","Memory timeline"],["loveMeter","Love meter"],["photos","Photos"],["music","Music"],["voiceNote","Voice note"],["songUpload","Your song"],["datePlan","Date plan"],["countdown","Countdown"],["qrCode","QR code"],["statusImage","Status image"]]],
+ ["Surprise",[["quiz","Quiz"],["spin","Spin wheel"],["fortune","Fortune cookie"],["starMap","Star map"],["balloons","Balloons"],["puzzle","Photo puzzle"],["secretCode","Secret code"],["giftBox","Gift box"],["fireworks","Fireworks"],["typewriter","Typewriter letter"],["namesHeart","Names heart"],["replyBox","Reply box"]]]
+];
+function featOn(k){return SETTINGS.features[k]!==false}
+window.toggleFeat=function(k,btn){SETTINGS.features[k]=!featOn(k);
+ btn.classList.toggle("on",SETTINGS.features[k]);
+ btn.setAttribute("aria-pressed",SETTINGS.features[k]?"true":"false");
+ setStatus("Not saved yet.")};
+function setStatus(t){var el=document.getElementById("setStatus");if(el)el.textContent=t}
+window.setDefault=function(k,v){SETTINGS.defaults[k]=v;setStatus("Not saved yet.")};
+function renderSettings(){
+ var host=document.getElementById("tab-settings");if(!host)return;
+ var d=SETTINGS.defaults||{};
+ function sel(id,label,opts,val){
+  return '<div><label for="'+id+'">'+label+'</label><select id="'+id+'" onchange="setDefault(\''+id.replace("def_","")+'\',this.value)">'+
+   opts.map(function(o){return '<option value="'+o[0]+'"'+(val===o[0]?" selected":"")+'>'+o[1]+'</option>'}).join("")+'</select></div>'}
+ var html='<div class="card"><div class="title">Puzzle photo</div>'+
+  '<p class="set-note">This photo is used in the puzzle.</p>'+
+  (SETTINGS.puzzlePic?'<img id="puzzlePreview" src="'+SETTINGS.puzzlePic+'" alt="Puzzle photo">':
+   '<p class="set-note">No photo yet. The first uploaded photo is used.</p>')+
+  '<input type="file" id="puzzleFile" accept="image/jpeg,image/png,image/webp" style="width:100%">'+
+  '<div class="actions">'+(SETTINGS.puzzlePic?'<button class="btn-danger btn-small" onclick="removePuzzlePic()">Remove photo</button>':"")+'</div></div>';
+ html+='<div class="card"><div class="title">Defaults</div><div class="set-grid" style="margin-top:12px">'+
+  sel("def_theme","Theme",[["pink","Pink"],["red","Red"],["purple","Purple"],["golden","Golden"]],d.theme||"pink")+
+  sel("def_effect","Background",[["hearts","Hearts"],["rain","Rain"],["stars","Stars"],["petals","Petals"],["none","None"]],d.effect||"petals")+
+  sel("def_frame","Photo frame",[["none","None"],["hearts","Hearts"],["flowers","Flowers"],["gold","Gold"]],d.frame||"hearts")+
+  sel("def_melodyChoice","Melody",[["sweet","Sweet"],["dreamy","Dreamy"],["happy","Happy"],["romantic","Romantic"]],d.melodyChoice||"sweet")+
+  sel("def_occasion","Occasion",[["proposal","Proposal"],["confession","Confession"],["date","Date"],["sorry","Sorry"]],d.occasion||"date")+
+  '</div></div>';
+ FEATURE_GROUPS.forEach(function(g){
+  html+='<div class="card"><div class="title">'+g[0]+'</div>'+
+   g[1].map(function(f){
+    return '<div class="set-row"><span class="set-label">'+f[1]+'</span>'+
+     '<button type="button" class="switch'+(featOn(f[0])?" on":"")+'" aria-label="'+f[1]+' on or off" aria-pressed="'+featOn(f[0])+'" onclick="toggleFeat(\''+f[0]+'\',this)"></button></div>'}).join("")+
+   '</div>'});
+ html+='<div class="card">'+(setErr?'<p class="set-note" style="color:#b00020">Settings are not set up yet. Run the setup SQL. ('+esc(setErr)+')</p>':"")+
+  '<button onclick="saveSettings(this)">Save settings</button><p id="setStatus"></p></div>';
+ host.innerHTML=html;
+ var file=document.getElementById("puzzleFile");
+ if(file)file.onchange=function(){uploadPuzzlePic(file)};
+}
+window.removePuzzlePic=function(){SETTINGS.puzzlePic="";renderSettings();setStatus("Not saved yet.")};
+function uploadPuzzlePic(input){
+ var f=input.files&&input.files[0];if(!f)return;
+ if(["image/jpeg","image/png","image/webp"].indexOf(f.type)<0){alert("Use a JPG, PNG or WebP photo.");input.value="";return}
+ if(f.size>5*1024*1024){alert("Photo is too big. Max 5 MB.");input.value="";return}
+ var img=new Image(),url=URL.createObjectURL(f);
+ img.onload=function(){
+  URL.revokeObjectURL(url);
+  var max=900,scale=Math.min(1,max/Math.max(img.width,img.height));
+  var c=document.createElement("canvas");
+  c.width=Math.max(1,Math.round(img.width*scale));
+  c.height=Math.max(1,Math.round(img.height*scale));
+  c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+  var src=c.toDataURL("image/jpeg",0.82);
+  if(src.length>900000)src=c.toDataURL("image/jpeg",0.6);
+  if(src.length>900000){alert("Photo is still too big. Try a smaller photo.");return}
+  SETTINGS.puzzlePic=src;renderSettings();setStatus("Photo ready. Save settings.");
+ };
+ img.onerror=function(){URL.revokeObjectURL(url);alert("Photo could not be read.")};
+ img.src=url;
+}
+window.saveSettings=async function(btn){
+ btn.disabled=true;btn.textContent="Saving…";
+ try{
+  await api("/rest/v1/surprise_settings?on_conflict=key","POST",
+   {key:"site",value:SETTINGS,updated_at:new Date().toISOString()},
+   "resolution=merge-duplicates,return=minimal");
+  setErr="";setStatus("Saved. The site will use these settings.");
+ }catch(e){setStatus("Save failed. Run the setup SQL first. ("+e.message+")")}
+ btn.disabled=false;btn.textContent="Save settings";
+};
+async function loadSettings(){
+ try{
+  var rows=await api("/rest/v1/surprise_settings?select=key,value&key=eq.site");
+  setErr="";
+  var v=rows&&rows[0]&&rows[0].value;
+  if(v&&typeof v==="object"){
+   if(v.features&&typeof v.features==="object")SETTINGS.features=v.features;
+   if(v.defaults&&typeof v.defaults==="object")SETTINGS.defaults=Object.assign({},SETTINGS.defaults,v.defaults);
+   if(typeof v.puzzlePic==="string")SETTINGS.puzzlePic=v.puzzlePic;
+  }
+ }catch(e){setErr=e.message}
+ renderSettings();
+}
 function render(){
  var cs=CS.map(function(c,i){return{c:c,i:i}}).filter(function(x){return match(x.c)});
  var rs=RS.filter(match);
@@ -297,10 +403,11 @@ async function load(){
  try{VS=await api("/rest/v1/surprise_views?select=*&order=created_at.desc&limit=500");viewErr=""}catch(e){VS=[];viewErr=e.message}
  try{TS=await api("/rest/v1/surprise_trash?select=*&order=trashed_at.desc&limit=1000");trashErr=""}catch(e){TS=[];trashErr=e.message}
  render();
+ await loadSettings();
 }
 document.querySelectorAll(".tab").forEach(function(b){b.onclick=function(){
  document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("on")});b.classList.add("on");
- ["history","creations","replies","messages","love","seen","trash","stats"].forEach(function(t){document.getElementById("tab-"+t).style.display=t===b.dataset.tab?"block":"none"});}});
+ ["history","creations","replies","messages","love","seen","trash","stats","settings"].forEach(function(t){document.getElementById("tab-"+t).style.display=t===b.dataset.tab?"block":"none"});}});
 document.getElementById("q").oninput=render;
 document.getElementById("occ").onchange=render;
 function jwtEmail(){try{var b=token.split(".")[1].replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";return JSON.parse(atob(b)).email||""}catch(e){return""}}
