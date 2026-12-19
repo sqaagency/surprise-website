@@ -87,7 +87,7 @@ pre{background:#fff8fa;border:1px solid var(--line)}
 <div id="lightbox" onclick="this.style.display='none'"><img id="lightImg"><p>Tap anywhere to close</p></div>
 <div id="panel" style="display:none">
 <p id="who"></p><p id="loadErr"></p>
-<div class="bar"><button id="refresh" class="btn-ghost">Refresh</button><button id="logout" class="btn-ghost">Logout</button></div>
+<div class="bar"><button id="refresh" class="btn-ghost">Refresh</button><button id="logout" class="btn-ghost">Logout</button><button class="btn-danger" onclick="clearAll(this)">Clear all</button></div>
 <div class="tabs">
 <button class="tab on" data-tab="history">History (<span id="hCount">0</span>)</button>
 <button class="tab" data-tab="creations">Creations (<span id="cCount">0</span>)</button>
@@ -95,6 +95,7 @@ pre{background:#fff8fa;border:1px solid var(--line)}
 <button class="tab" data-tab="messages">Messages (<span id="mCount">0</span>)</button>
 <button class="tab" data-tab="love">Love (<span id="lCount">0</span>)</button>
 <button class="tab" data-tab="seen">Seen (<span id="sCount">0</span>)</button>
+<button class="tab" data-tab="trash">Trash (<span id="tCount">0</span>)</button>
 </div>
 <div class="bar">
 <input id="q" type="search" placeholder="Search name">
@@ -106,10 +107,11 @@ pre{background:#fff8fa;border:1px solid var(--line)}
 <div id="tab-messages" style="display:none"></div>
 <div id="tab-love" style="display:none"></div>
 <div id="tab-seen" style="display:none"></div>
+<div id="tab-trash" style="display:none"></div>
 </div>
 </div>
 <script>
-var SB="https://vrguzimexivngemtffxe.supabase.co",KEY="sb_publishable_y8SE08yxx42L0ZnGAH-yxg_i87uZpO0",token=sessionStorage.getItem("sb_token")||"",CS=[],RS=[],MS=[],msgErr="",LS=[],loveErr="",VS=[],viewErr="";
+var SB="https://vrguzimexivngemtffxe.supabase.co",KEY="sb_publishable_y8SE08yxx42L0ZnGAH-yxg_i87uZpO0",token=sessionStorage.getItem("sb_token")||"",CS=[],RS=[],MS=[],msgErr="",LS=[],loveErr="",VS=[],viewErr="",TS=[],trashErr="";
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function asArray(v){if(Array.isArray(v))return v;if(typeof v==="string"&&v.trim()){try{var x=JSON.parse(v);return Array.isArray(x)?x:[x]}catch(e){return[]}}if(v&&typeof v==="object")return[v];return[]}
 function photosOf(c){return asArray(c&&c.photos).map(function(p){if(typeof p==="string")return{src:p,cap:""};p=p||{};return{src:p.src||p.url||p.data||p.dataUrl||"",cap:p.cap||p.caption||""}}).filter(function(p){return p.src})}
@@ -127,6 +129,9 @@ window.zoom=function(src){document.getElementById("lightImg").src=src;document.g
 window.delCreation=async function(id,btn){if(!confirm("Delete this creation permanently?"))return;btn.disabled=true;btn.textContent="Deleting…";try{await api("/rest/v1/surprise_replies?creation_id=eq."+encodeURIComponent(id),"DELETE");try{await api("/rest/v1/surprise_views?creation_id=eq."+encodeURIComponent(id),"DELETE")}catch(e){}await api("/rest/v1/surprise_creations?id=eq."+encodeURIComponent(id),"DELETE");await load()}catch(e){btn.disabled=false;btn.textContent="Delete";alert("Delete failed: "+e.message)}};
 window.hideCard=function(btn){btn.closest(".card").style.display="none"};
 window.clearLove=async function(btn){if(!confirm("Clear the love count? The site count will go back to 0."))return;btn.disabled=true;btn.textContent="Clearing…";try{await api("/rest/v1/rpc/love_clear","POST",{});await load()}catch(e){btn.disabled=false;btn.textContent="Clear love count";alert("Clear failed. Run the setup SQL first. ("+e.message+")")}};
+window.clearAll=async function(btn){if(!confirm("Move everything to Trash? Creations, replies, messages, seen and love data will leave the site and admin. You can restore from Trash."))return;btn.disabled=true;btn.textContent="Clearing…";try{await api("/rest/v1/rpc/admin_clear_all","POST",{});await load()}catch(e){alert("Clear failed. Run the setup SQL first. ("+e.message+")")}btn.disabled=false;btn.textContent="Clear all"};
+window.restoreTrash=async function(btn){if(!confirm("Restore everything from Trash?"))return;btn.disabled=true;btn.textContent="Restoring…";try{await api("/rest/v1/rpc/admin_restore_trash","POST",{});await load()}catch(e){alert("Restore failed. Run the setup SQL first. ("+e.message+")")}btn.disabled=false;btn.textContent="Restore all"};
+window.emptyTrash=async function(btn){if(!confirm("Empty Trash forever? This cannot be undone."))return;if(!confirm("Are you sure? All trashed data will be deleted permanently."))return;btn.disabled=true;btn.textContent="Emptying…";try{await api("/rest/v1/rpc/admin_empty_trash","POST",{});await load()}catch(e){alert("Empty failed. Run the setup SQL first. ("+e.message+")")}btn.disabled=false;btn.textContent="Empty trash"};
 window.delMessage=async function(id,btn){if(!confirm("Delete this message?"))return;btn.disabled=true;btn.textContent="Deleting…";try{await api("/rest/v1/surprise_messages?id=eq."+encodeURIComponent(id),"DELETE");await load()}catch(e){btn.disabled=false;btn.textContent="Delete";alert("Delete failed: "+e.message)}};
 function extOf(src){var m=/^data:image\/(png|jpe?g|webp|gif)/i.exec(src||"");if(m)return m[1].toLowerCase().replace("jpeg","jpg");var u=/\.(png|jpe?g|webp|gif)(\?|$)/i.exec(src||"");return u?u[1].toLowerCase().replace("jpeg","jpg"):"jpg"}
 window.dlPic=async function(src,name){try{var a=document.createElement("a");
@@ -170,6 +175,13 @@ function messageCard(m){
 }
 function seenCard(v){
  return '<div class="card evt seen"><div class="title">Seen — '+esc(v.recipient)+' opened '+esc(v.sender)+'\'s surprise ('+esc(v.occasion)+')</div><div class="when">'+fmtWhen(v.created_at)+'</div></div>'}
+function trashLabel(t){var d=t.row_data||{};
+ if(t.source_table==="surprise_creations")return "Creation — "+(d.sender||"")+" → "+(d.recipient||"")+" ("+(d.occasion||"")+")";
+ if(t.source_table==="surprise_replies")return "Reply — "+(d.recipient||"")+" to "+(d.sender||"");
+ if(t.source_table==="surprise_messages")return "Message — "+(d.name||"");
+ if(t.source_table==="surprise_views")return "Seen — "+(d.recipient||"")+" opened "+(d.sender||"")+"'s surprise";
+ if(t.source_table==="surprise_love")return "Love — "+(d.name||"No name")+" ("+(d.taps||0)+" taps)";
+ return t.source_table}
 function render(){
  var cs=CS.map(function(c,i){return{c:c,i:i}}).filter(function(x){return match(x.c)});
  var rs=RS.filter(match);
@@ -204,6 +216,13 @@ function render(){
  '<button class="btn-danger" onclick="clearLove(this)">Clear love count</button></div></div>'+
  (loveErr?'<p class="empty">Love counter is not set up yet. ('+esc(loveErr)+')</p>':"")+
  (LS.map(function(x){return '<div class="card evt"><div class="title">'+esc(x.name||"No name")+' — '+ (x.taps||0)+' taps</div><div class="meta">Visitor: '+esc(x.visitor_id||"")+'</div><div class="when">Last tap: '+fmtWhen(x.updated_at)+'</div></div>'}).join("")||'<p class="empty">No taps yet.</p>');
+ document.getElementById("tCount").textContent=TS.length;
+ document.getElementById("tab-trash").innerHTML=
+ '<div class="card"><div class="stats"><div><div class="big">'+TS.length+'</div><div class="meta">items in Trash</div></div>'+
+ '<div class="actions" style="margin:0"><button class="btn-green" onclick="restoreTrash(this)">Restore all</button>'+
+ '<button class="btn-danger" onclick="emptyTrash(this)">Empty trash</button></div></div></div>'+
+ (trashErr?'<p class="empty">Trash is not set up yet. Run the setup SQL. ('+esc(trashErr)+')</p>':"")+
+ (TS.map(function(t){return '<div class="card evt"><div class="title">'+esc(trashLabel(t))+'</div><div class="when">Trashed: '+fmtWhen(t.trashed_at)+'</div></div>'}).join("")||'<p class="empty">Trash is empty.</p>');
  document.getElementById("tab-history").innerHTML=evts.map(function(e){return e.html}).join("")||'<p class="empty">No history yet.</p>';
 }
 async function load(){
@@ -212,11 +231,12 @@ async function load(){
  try{MS=await api("/rest/v1/surprise_messages?select=*&order=created_at.desc&limit=200");msgErr=""}catch(e){MS=[];msgErr=e.message}
  try{LS=await api("/rest/v1/surprise_love?select=*&order=taps.desc&limit=500");loveErr=""}catch(e){LS=[];loveErr=e.message}
  try{VS=await api("/rest/v1/surprise_views?select=*&order=created_at.desc&limit=500");viewErr=""}catch(e){VS=[];viewErr=e.message}
+ try{TS=await api("/rest/v1/surprise_trash?select=*&order=trashed_at.desc&limit=1000");trashErr=""}catch(e){TS=[];trashErr=e.message}
  render();
 }
 document.querySelectorAll(".tab").forEach(function(b){b.onclick=function(){
  document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("on")});b.classList.add("on");
- ["history","creations","replies","messages","love","seen"].forEach(function(t){document.getElementById("tab-"+t).style.display=t===b.dataset.tab?"block":"none"});}});
+ ["history","creations","replies","messages","love","seen","trash"].forEach(function(t){document.getElementById("tab-"+t).style.display=t===b.dataset.tab?"block":"none"});}});
 document.getElementById("q").oninput=render;
 document.getElementById("occ").onchange=render;
 function jwtEmail(){try{var b=token.split(".")[1].replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";return JSON.parse(atob(b)).email||""}catch(e){return""}}

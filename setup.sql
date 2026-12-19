@@ -152,3 +152,101 @@ create policy "admin delete views" on public.surprise_views for delete to authen
 grant select on public.surprise_views to authenticated;
 grant delete on public.surprise_views to authenticated;
 notify pgrst, 'reload schema';
+
+-- Trash: Clear all moves everything here; restore brings it back; empty deletes forever
+create table if not exists public.surprise_trash(
+ id bigint generated always as identity primary key,
+ batch_id uuid, source_table text, row_data jsonb,
+ trashed_at timestamptz default now());
+alter table public.surprise_trash enable row level security;
+drop policy if exists "admin read trash" on public.surprise_trash;
+create policy "admin read trash" on public.surprise_trash for select to authenticated
+ using ((auth.jwt() ->> 'email') = 'sqaagency@gmail.com');
+grant select on public.surprise_trash to authenticated;
+
+create or replace function public.admin_clear_all() returns bigint
+ language plpgsql security definer set search_path=public as $$
+declare b uuid := gen_random_uuid(); n bigint := 0; c bigint;
+begin
+ if coalesce(auth.jwt() ->> 'email','') <> 'sqaagency@gmail.com' then
+   raise exception 'admin only'; end if;
+ insert into public.surprise_trash(batch_id,source_table,row_data)
+   select b,'surprise_creations',to_jsonb(t) from public.surprise_creations t;
+ get diagnostics c = row_count; n := n + c;
+ insert into public.surprise_trash(batch_id,source_table,row_data)
+   select b,'surprise_replies',to_jsonb(t) from public.surprise_replies t;
+ get diagnostics c = row_count; n := n + c;
+ insert into public.surprise_trash(batch_id,source_table,row_data)
+   select b,'surprise_messages',to_jsonb(t) from public.surprise_messages t;
+ get diagnostics c = row_count; n := n + c;
+ insert into public.surprise_trash(batch_id,source_table,row_data)
+   select b,'surprise_views',to_jsonb(t) from public.surprise_views t;
+ get diagnostics c = row_count; n := n + c;
+ insert into public.surprise_trash(batch_id,source_table,row_data)
+   select b,'surprise_love',to_jsonb(t) from public.surprise_love t;
+ get diagnostics c = row_count; n := n + c;
+ delete from public.surprise_replies;
+ delete from public.surprise_views;
+ delete from public.surprise_creations;
+ delete from public.surprise_messages;
+ delete from public.surprise_love;
+ return n;
+end $$;
+
+create or replace function public.admin_restore_trash() returns bigint
+ language plpgsql security definer set search_path=public as $$
+declare n bigint;
+begin
+ if coalesce(auth.jwt() ->> 'email','') <> 'sqaagency@gmail.com' then
+   raise exception 'admin only'; end if;
+ insert into public.surprise_creations
+   select r.* from public.surprise_trash t,
+     jsonb_populate_record(null::public.surprise_creations, t.row_data) r
+   where t.source_table='surprise_creations'
+   on conflict (id) do nothing;
+ insert into public.surprise_replies overriding system value
+   select r.* from public.surprise_trash t,
+     jsonb_populate_record(null::public.surprise_replies, t.row_data) r
+   where t.source_table='surprise_replies'
+   on conflict (id) do nothing;
+ insert into public.surprise_messages overriding system value
+   select r.* from public.surprise_trash t,
+     jsonb_populate_record(null::public.surprise_messages, t.row_data) r
+   where t.source_table='surprise_messages'
+   on conflict (id) do nothing;
+ insert into public.surprise_views overriding system value
+   select r.* from public.surprise_trash t,
+     jsonb_populate_record(null::public.surprise_views, t.row_data) r
+   where t.source_table='surprise_views'
+   on conflict (id) do nothing;
+ insert into public.surprise_love
+   select r.* from public.surprise_trash t,
+     jsonb_populate_record(null::public.surprise_love, t.row_data) r
+   where t.source_table='surprise_love'
+   on conflict (visitor_id) do nothing;
+ select count(*) into n from public.surprise_trash;
+ delete from public.surprise_trash;
+ return n;
+end $$;
+
+create or replace function public.admin_empty_trash() returns bigint
+ language plpgsql security definer set search_path=public as $$
+declare n bigint;
+begin
+ if coalesce(auth.jwt() ->> 'email','') <> 'sqaagency@gmail.com' then
+   raise exception 'admin only'; end if;
+ select count(*) into n from public.surprise_trash;
+ delete from public.surprise_trash;
+ return n;
+end $$;
+
+revoke all on function public.admin_clear_all() from public;
+revoke all on function public.admin_clear_all() from anon;
+revoke all on function public.admin_restore_trash() from public;
+revoke all on function public.admin_restore_trash() from anon;
+revoke all on function public.admin_empty_trash() from public;
+revoke all on function public.admin_empty_trash() from anon;
+grant execute on function public.admin_clear_all() to authenticated;
+grant execute on function public.admin_restore_trash() to authenticated;
+grant execute on function public.admin_empty_trash() to authenticated;
+notify pgrst, 'reload schema';
