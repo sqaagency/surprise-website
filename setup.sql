@@ -127,3 +127,28 @@ revoke all on function public.love_clear() from public;
 revoke all on function public.love_clear() from anon;
 grant execute on function public.love_clear() to authenticated;
 notify pgrst, 'reload schema';
+
+-- New free features 2026-12-19: themes, melody choice, scratch, voice, countdown, seen
+alter table public.surprise_creations
+ add column if not exists theme text,
+ add column if not exists melody_choice text,
+ add column if not exists scratch text,
+ add column if not exists voice text,
+ add column if not exists unlock_at timestamptz;
+create table if not exists public.surprise_views(
+ id bigint generated always as identity primary key,
+ creation_id text, recipient text, sender text, occasion text,
+ created_at timestamptz default now());
+alter table public.surprise_views enable row level security;
+drop policy if exists "anon insert views" on public.surprise_views;
+create policy "anon insert views" on public.surprise_views for insert to anon with check (true);
+grant insert on public.surprise_views to anon;
+drop policy if exists "admin read views" on public.surprise_views;
+create policy "admin read views" on public.surprise_views for select to authenticated
+ using ((auth.jwt() ->> 'email') = 'sqaagency@gmail.com');
+drop policy if exists "admin delete views" on public.surprise_views;
+create policy "admin delete views" on public.surprise_views for delete to authenticated
+ using ((auth.jwt() ->> 'email') = 'sqaagency@gmail.com');
+grant select on public.surprise_views to authenticated;
+grant delete on public.surprise_views to authenticated;
+notify pgrst, 'reload schema';
